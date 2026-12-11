@@ -59,7 +59,7 @@ def run(p, page_path):
     page.click("#tab-notes"); page.wait_for_timeout(200)
     check(page.locator("#view-notes").is_visible(), "onglet Notes")
     page.click("#tab-hist"); page.wait_for_timeout(200)
-    check(page.locator("#view-hist").is_visible(), "onglet Historique")
+    check(page.locator("#view-hist").is_visible() and page.locator("#year-grid").count() == 1, "onglet Carnet (grille annuelle)")
 
     page.set_viewport_size({"width": 390, "height": 800}); page.click("#tab-focus"); page.wait_for_timeout(300)
     over = page.evaluate("document.documentElement.scrollWidth - document.documentElement.clientWidth")

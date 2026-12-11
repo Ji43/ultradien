@@ -6,6 +6,7 @@ Appli web personnelle de concentration (méthode ultradienne d'Andrew Huberman).
 
 - Bloc de concentration ≤ 90 min (plafond, pas durée imposée), précédé d'un échauffement de 5 à 10 min ; « Je me recentre » note un décrochage sans culpabiliser ; la pause de défocalisation (10–30 min, sans écran) est une consigne, pas un compte à rebours.
 - Modes profond / léger, rituel d'entrée, son d'ambiance, budget profond quotidien, totaux par tâche et par projet, note de concentration en direct (touche N), mode zen (touche Z, seulement pendant un bloc), notes (onglet Notes), prochaine étape saisie à la clôture de session (`t.next`).
+- Gamification douce (choisie par l'utilisatrice, rien d'autre) : accueil « Tu en étais là » à la 1re ouverture du jour et « Bon retour » après 3 jours pleins sans bloc (`renderWelcome`) ; onglet **Carnet** (ids `tab-hist`/`view-hist` conservés) avec grille « année en pixels » et page du jour en tampons (`renderYear`, `dayPageHTML`), page du jour affichée aussi à la clôture de session (`renderTodayPage`). Tout est **déduit de l'historique** : ne rien écrire de nouveau dans les documents synchronisés pour ces fonctions. À venir : tampon « bloc mené à terme » (durée choisie tenue, quelle qu'elle soit), bilan de la semaine et mémoire longue. Exclus par l'utilisatrice : séries/streaks, points, classements, notifications, pastille d'icône, rendez-vous d'agenda.
 - Lancer un bloc = 2 gestes au plus. **Les données de l'utilisatrice ne se perdent jamais** : toute suppression doit se refléter dans les stats, toute fusion de synchro doit être sans perte.
 - **Doit marcher hors ligne en toute circonstance.** Le réseau n'est qu'un bonus.
 
@@ -58,7 +59,7 @@ Pièges déjà rencontrés : le chiffre du minuteur (`.clock`) se dimensionne en
 
 ## Tests
 
-`python3 tests/smoke.py` (Playwright + Chrome) : cohérence source/build, absence d'erreur JS, ajout de tâche, persistance au rechargement, démarrage d'un bloc, onglets, largeur téléphone. **Il ne couvre pas la synchro Supabase ni le hors-ligne du service worker** : pour toute modification de `sync.part.js` ou `sw.js`, ajouter un test avec un faux serveur Supabase local (REST `/rest/v1/ultradien_docs` + `/auth/v1/token`) et simuler deux appareils (deux contextes de navigateur) — les anciens scripts de ce type n'ont pas été conservés.
+`python3 tests/smoke.py`, `python3 tests/welcome.py` (accueil) et `python3 tests/carnet.py` (carnet, page du jour) — Playwright + Chrome. Le test de fumée vérifie : cohérence source/build, absence d'erreur JS, ajout de tâche, persistance au rechargement, démarrage d'un bloc, onglets, largeur téléphone. **Il ne couvre pas la synchro Supabase ni le hors-ligne du service worker** : pour toute modification de `sync.part.js` ou `sw.js`, ajouter un test avec un faux serveur Supabase local (REST `/rest/v1/ultradien_docs` + `/auth/v1/token`) et simuler deux appareils (deux contextes de navigateur) — les anciens scripts de ce type n'ont pas été conservés.
 
 ## Qualité d'interface — plugin Impeccable
 
