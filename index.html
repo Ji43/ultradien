@@ -105,6 +105,18 @@ body.is-running .panel:focus-within,body.is-running .settings:focus-within{opaci
 @media (hover:hover){body.is-running .panel:hover,body.is-running .settings:hover{opacity:1}}
 .settings{transition:opacity .3s ease-out}
 
+.welcome{position:relative;display:flex;flex-direction:column;gap:10px;padding:16px 20px 18px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);box-shadow:var(--sh-hard)}
+.welcome h2{margin:0;font-size:28px;line-height:32px;font-weight:400;padding-right:var(--hit)}
+.welcome .w-lead{margin:0;font-size:18px;line-height:24px;color:var(--ink-2);text-wrap:pretty}
+.welcome .w-task{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;line-height:24px;overflow-wrap:anywhere}
+.welcome .w-proj{color:var(--ink-2)}
+.welcome .w-next{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:24px;line-height:30px;overflow-wrap:anywhere}
+.welcome .w-next svg{width:22px;height:22px;flex:none;margin-top:5px}
+.welcome .w-none{margin:0;font-size:18px;line-height:24px;color:var(--ink-2)}
+.welcome .controls{justify-content:flex-start;margin-top:4px}
+.welcome .w-x{position:absolute;top:8px;right:8px}
+.welcome .w-x svg{width:18px;height:18px}
+body.zen .welcome{display:none!important}
 .picker{display:flex;flex-direction:column;gap:6px}
 .picker label,.field-label{font-size:16px;color:var(--ink-2)}
 .picker-row{display:flex;gap:10px;align-items:stretch}
@@ -446,6 +458,7 @@ body.zen .qnote{max-width:520px;width:100%;align-self:center}
     <div class="main">
       <div class="stage">
         <h2 class="sr">Minuteur</h2>
+        <section class="welcome" id="welcome" aria-labelledby="welcome-h" hidden></section>
         <div class="picker">
           <label for="task-pick">Tâche en cours</label>
           <div class="picker-row"><select class="select" id="task-pick"></select><span class="seg mode-seg" id="mode-switch" role="group" aria-label="Mode de travail"></span></div>
@@ -1332,6 +1345,42 @@ function renderHist(){
 /* Annonce pour les lecteurs d'écran (région polie partagée avec les changements de phase) */
 function announce(msg){ const l = $("#live"); if(!l) return; l.textContent = ""; requestAnimationFrame(() => { l.textContent = msg; }); }
 
+/* Accueil : « Tu en étais là » à la 1re ouverture du jour (par appareil),
+   et un mot de retour quand 3 jours pleins se sont écoulés sans bloc (tous appareils confondus). */
+const WKEY = "ultradien.welcome", AWAY_FULL_DAYS = 3;
+const dayKey = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+function welcomeSeen(){ const k = dayKey(Date.now()); if(ui.welcomeDay === k) return true; try{ return localStorage.getItem(WKEY) === k; }catch(e){ return false; } }
+function markWelcome(){ const k = dayKey(Date.now()); ui.welcomeDay = k; try{ localStorage.setItem(WKEY, k); }catch(e){} }
+function welcomeInfo(){
+  const ss = allSessions(); if(!ss.length) return null;
+  const byEnd = [...ss].sort((a,b) => (b.end || b.start) - (a.end || a.start));
+  const lastEnd = byEnd[0].end || byEnd[0].start;
+  const gap = Math.round((new Date().setHours(0,0,0,0) - new Date(lastEnd).setHours(0,0,0,0)) / 864e5) - 1;   // jours pleins sans bloc
+  let t = null; for(const s of byEnd){ const x = taskById(s.taskId); if(x && !x.archived){ t = x; break; } }
+  if(!t) t = taskById(S.currentTaskId);
+  return t ? { t, back: gap >= AWAY_FULL_DAYS } : null;
+}
+function renderWelcome(){
+  const box = $("#welcome"); if(!box) return;
+  const busy = !!(S.active || S.rite || S.review || S.pause || (S.dayEnd && !S.dayEnd.closed));
+  if(busy && !welcomeSeen()) markWelcome();                         // un bloc lancé autrement vaut « vu » pour aujourd'hui
+  const info = !busy && !welcomeSeen() ? welcomeInfo() : null;
+  if(!info){ if(!box.hidden){ box.hidden = true; box.innerHTML = ""; delete box.dataset.k; } return; }
+  const { t, back } = info, p = projById(t.projectId), key = `${t.id}|${back}|${t.next || ""}|${t.name}`;
+  box.hidden = false;
+  if(box.dataset.k === key) return;
+  box.dataset.k = key;
+  box.innerHTML = `<button class="icon-btn w-x" type="button" id="w-x" aria-label="Fermer, je verrai plus tard">${ICON.x}</button>
+    <h2 id="welcome-h">${back ? "Bon retour" : "Tu en étais là"}</h2>
+    ${back ? `<p class="w-lead">Une coupure, ça arrive. On reprend tranquillement, un bloc à la fois. Voici où tu en étais :</p>` : ""}
+    <p class="w-task"><i class="pinhead" style="--c:var(--${p ? p.ink : "none"})"></i><span>${esc(t.name)}</span>${p ? `<span class="w-proj">· ${esc(p.name)}</span>` : ""}</p>
+    ${t.next ? `<p class="w-next"><span class="sr">Prochaine étape : </span>${ICON.next}<span>${esc(t.next)}</span></p>` : `<p class="w-none">Aucune prochaine étape notée pour cette tâche.</p>`}
+    <div class="controls"><button class="btn fill blue md" type="button" id="w-go">${ICON.play}Reprendre cette tâche</button><button class="btn quiet md" type="button" id="w-later">Autre chose</button></div>`;
+  $("#w-go").onclick = () => { if(S.active) return; markWelcome(); S.currentTaskId = t.id; S.mode = t.mode || "deep"; S.dayEnd = null; beginBlock(); };
+  const later = () => { markWelcome(); renderWelcome(); $("#task-pick").focus(); };
+  $("#w-later").onclick = later; $("#w-x").onclick = later;
+}
+
 /* Onglet Notes */
 function renderNextSteps(){
   const list = S.tasks.filter(t => t.next && !t.archived), sec = $("#next-sec"); sec.hidden = !list.length; if(!list.length) return;
@@ -1451,7 +1500,7 @@ const keepFocus = fn => function(...args){
   if(k && (document.activeElement === document.body || !document.activeElement)){ const el = document.querySelector(k); if(el && !el.disabled) el.focus({ preventScroll:true }); }
   return r;
 };
-function render(){ $("#zen-btn").hidden = !S.active; if(ui.zen && !S.active) setZen(false, true); renderPicker(); renderPillow(); renderControls(); renderGroups(); renderAddProj(); renderNotes(); if(ui.tab==="hist") renderHist(); }
+function render(){ $("#zen-btn").hidden = !S.active; if(ui.zen && !S.active) setZen(false, true); renderWelcome(); renderPicker(); renderPillow(); renderControls(); renderGroups(); renderAddProj(); renderNotes(); if(ui.tab==="hist") renderHist(); }
 renderNotes = keepFocus(renderNotes); render = keepFocus(render); renderControls = keepFocus(renderControls); renderGroups = keepFocus(renderGroups); renderHist = keepFocus(renderHist);
 function tick(){
   if(S.rite){ if(Date.now() - S.rite.start >= RITE_MS){ chime("warm"); startBlock(); return; } renderPillow(); return; }
@@ -1511,7 +1560,7 @@ let rz, lastW = innerWidth; window.addEventListener("resize", () => { clearTimeo
 loadLocal(); setStatus(); render();
 try{ if(localStorage.getItem("ultradien.zen") && S.active) setZen(true, true); }catch(e){}
 setInterval(tick, 1000);
-document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
+document.addEventListener("visibilitychange", () => { if(!document.hidden){ tick(); renderWelcome(); } });
 
 /* ---------- Appli installable : synchronisation Supabase (hors ligne d'abord) ---------- */
 const CFG = window.ULTRADIEN_CONFIG || {};
