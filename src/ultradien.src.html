@@ -229,8 +229,15 @@ body.zen .dial-sub{display:none}
 .input::placeholder,textarea::placeholder{color:var(--ink-2)}
 .newproj{display:flex;gap:10px;padding-bottom:12px;flex-wrap:wrap}
 .newproj .input{flex:1 1 180px}
+#groups{max-height:min(58vh,520px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--rule) transparent}
+#groups::-webkit-scrollbar{width:10px}
+#groups::-webkit-scrollbar-thumb{background:var(--rule);border-radius:6px;border:3px solid var(--ground);background-clip:padding-box}
+#groups.scroll-top{mask-image:linear-gradient(to bottom,transparent 0,#000 22px)}
+#groups.scroll-bot{mask-image:linear-gradient(to top,transparent 0,#000 22px)}
+#groups.scroll-mid{mask-image:linear-gradient(to bottom,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}
 .group{padding-block:6px 10px}
 .group+.group{border-top:2px solid var(--ink)}
+.group:first-child{padding-top:0}
 .group-head{display:flex;align-items:center;gap:8px;padding:16px 10px 6px 14px}
 .group-head .slot{width:var(--hit);flex:none}
 .group-name{font-size:22px;line-height:28px;flex:1;min-width:0;overflow-wrap:anywhere}
@@ -1185,7 +1192,8 @@ function renderGroups(){
   }).join("");
   G.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>{ if(S.active){ toast("Termine le bloc en cours pour changer de tâche."); return; }
     S.currentTaskId = b.dataset.sel; S.mode = (taskById(S.currentTaskId)||{}).mode || "deep"; saveState(); render(); });
-  G.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{ ui.menu = ui.menu===b.dataset.menu ? null : b.dataset.menu; renderGroups(); });
+  G.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{ const open = ui.menu !== b.dataset.menu; ui.menu = open ? b.dataset.menu : null; renderGroups();
+    if(open){ const m = G.querySelector(".task.open + .menu"); if(m) m.scrollIntoView({ block:"nearest", behavior:smooth() }); } });
   G.querySelectorAll("[data-pmenu]").forEach(b=>b.onclick=()=>{ ui.pmenu = ui.pmenu===b.dataset.pmenu ? null : b.dataset.pmenu; renderGroups(); });
   G.querySelectorAll("[data-del-p]").forEach(b=>b.onclick=()=>arm(b, "Confirmer la suppression", () => deleteProject(b.dataset.delP)));
   G.querySelectorAll("[data-del-t]").forEach(b=>b.onclick=()=>{ const id = b.dataset.delT, n = allSessions().filter(x => x.taskId === id).length;
@@ -1207,6 +1215,16 @@ function renderGroups(){
   G.querySelectorAll("[data-edit-t]").forEach(b=>b.onclick=()=>{ ui.editing = "t:"+b.dataset.editT; renderGroups(); });
   bindRename("[data-rename-p]", i=>projById(i.dataset.renameP));
   bindRename("[data-rename-t]", i=>taskById(i.dataset.renameT));
+  if(!G.dataset.fade){ G.dataset.fade = "1"; G.addEventListener("scroll", fadeGroups, { passive:true }); addEventListener("resize", fadeGroups); }
+  fadeGroups();
+}
+/* Fondu haut/bas quand la liste de tâches dépasse sa hauteur, pour signaler qu'on peut faire défiler */
+function fadeGroups(){
+  const G = $("#groups"); if(!G) return;
+  const over = G.scrollHeight - G.clientHeight;
+  G.classList.toggle("scroll-top", over > 1 && G.scrollTop <= 1);
+  G.classList.toggle("scroll-bot", over > 1 && G.scrollTop >= over - 1);
+  G.classList.toggle("scroll-mid", over > 1 && G.scrollTop > 1 && G.scrollTop < over - 1);
 }
 function renderAddProj(sel){ const s = $("#add-proj"); const v = sel !== undefined ? sel : s.value; s.innerHTML = projOptions(v); }
 function showNewProj(){ $("#newproj-form").hidden = false; $("#newproj-name").value = ""; $("#newproj-name").focus(); }
