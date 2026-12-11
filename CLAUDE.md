@@ -5,7 +5,7 @@ Appli web personnelle de concentration (méthode ultradienne d'Andrew Huberman).
 ## Principe produit (à ne pas casser)
 
 - Bloc de concentration ≤ 90 min (plafond, pas durée imposée), précédé d'un échauffement de 5 à 10 min ; « Je me recentre » note un décrochage sans culpabiliser ; la pause de défocalisation (10–30 min, sans écran) est une consigne, pas un compte à rebours.
-- Modes profond / léger, rituel d'entrée, NSDR (audio), son d'ambiance, budget profond quotidien, totaux par tâche et par projet, note de concentration en direct (touche N), mode zen (touche Z, seulement pendant un bloc), notes (onglet Notes), prochaine étape saisie à la clôture de session (`t.next`).
+- Modes profond / léger, rituel d'entrée, son d'ambiance, budget profond quotidien, totaux par tâche et par projet, note de concentration en direct (touche N), mode zen (touche Z, seulement pendant un bloc), notes (onglet Notes), prochaine étape saisie à la clôture de session (`t.next`).
 - Lancer un bloc = 2 gestes au plus. **Les données de l'utilisatrice ne se perdent jamais** : toute suppression doit se refléter dans les stats, toute fusion de synchro doit être sans perte.
 - **Doit marcher hors ligne en toute circonstance.** Le réseau n'est qu'un bonus.
 
@@ -23,7 +23,7 @@ src/head.html              <head> de la version PWA (manifest, icônes, config.j
 build.py                   assemble tout → ./index.html  (ou --offline, --bump, --check)
 index.html                 SORTIE DU BUILD, déployée telle quelle (ne jamais l'éditer à la main)
 sw.js                      service worker (cache hors ligne) — VERSION à incrémenter à chaque mise en ligne
-manifest.webmanifest, icons/, audio/nsdr.mp3, config.js, supabase.sql   fichiers servis tels quels
+manifest.webmanifest, icons/, config.js, supabase.sql   fichiers servis tels quels
 tests/smoke.py             test de fumée Playwright
 dist/                      sorties annexes (hors ligne), ignorées par git
 ```
@@ -48,7 +48,7 @@ La source contient encore un bloc `if(IN_ARTIFACT) (async () => {…})()` (en to
 
 ## Service worker (`sw.js`)
 
-Page, `config.js`, manifeste : réseau d'abord (4 s) puis cache. Icônes : cache d'abord. `audio/nsdr.mp3` (5 Mo) : cache séparé `ultradien-media`, conservé d'une version à l'autre. La synchro Supabase (autre origine) ne passe jamais par le SW. `updateViaCache:"none"` + rechargement automatique au changement de contrôleur (sauf pendant une saisie). **Toujours incrémenter `VERSION` quand un fichier servi change** (`build.py --bump`).
+Page, `config.js`, manifeste : réseau d'abord (4 s) puis cache. Icônes : cache d'abord. La synchro Supabase (autre origine) ne passe jamais par le SW. `updateViaCache:"none"` + rechargement automatique au changement de contrôleur (sauf pendant une saisie). **Toujours incrémenter `VERSION` quand un fichier servi change** (`build.py --bump`).
 
 ## Conception visuelle (résumé — détail dans `DESIGN.md`)
 

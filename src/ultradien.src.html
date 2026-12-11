@@ -185,9 +185,6 @@ body.zen .dial-sub{display:none}
 .rest-note h3{font-size:24px;line-height:30px;margin:0 0 6px}
 .rest-note ul{margin:0;padding-left:20px}
 .rest-note li{margin:3px 0}
-.nsdr{border-style:dashed;box-shadow:none;display:flex;flex-direction:column;gap:12px}
-.nsdr p{margin:0}
-.nsdr .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
 .player{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .player input[type=range]{flex:1 1 140px;accent-color:var(--ink);min-height:var(--hit)}
 .player .num{font-size:16px;color:var(--ink-2)}
@@ -371,7 +368,7 @@ tr.sub td:first-child{padding-left:52px}
 .zen-btn svg{width:18px;height:18px}
 .zen-btn[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
 @media (hover:hover){.zen-btn:hover{box-shadow:var(--sh-hard);transform:translateY(-1px)}}
-body.zen .bar,body.zen .picker,body.zen #controls,body.zen #rest-note,body.zen #nsdr-box,body.zen #settings,body.zen .panel,body.zen #view-hist,body.zen #view-notes{display:none!important}
+body.zen .bar,body.zen .picker,body.zen #controls,body.zen #rest-note,body.zen #settings,body.zen .panel,body.zen #view-hist,body.zen #view-notes{display:none!important}
 body.zen #view-focus{display:block!important}
 body.zen{padding-bottom:0}
 body.zen .main{grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh;align-content:center;padding-block:64px 24px}
@@ -389,7 +386,7 @@ body.zen .qnote{max-width:520px;width:100%;align-self:center}
 .qnote-row .input{flex:1;min-width:0}
 .qnote .input{border-style:dashed;border-color:var(--rule)}
 .qnote .input:focus{border:2px solid var(--ink)}
-#view-focus .qnote{max-width:460px;width:100%;align-self:center}
+#view-focus .qnote{width:min(390px,88vw);max-width:100%;align-self:center}
 .qnote-meta.flash{color:var(--ink)}
 .qnote-meta{margin:0;transition:color .4s;font-size:16px;line-height:22px;color:var(--ink-2);min-height:22px}
 .qnote-meta button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
@@ -465,7 +462,6 @@ body.zen .qnote{max-width:520px;width:100%;align-self:center}
             <li>Une tâche machinale, ou rien du tout : laisse l'esprit au ralenti.</li>
           </ul>
         </div>
-        <div class="rest-note nsdr" id="nsdr-box" hidden></div>
         <div class="settings" id="settings"></div>
       </div>
 
@@ -729,7 +725,7 @@ function lightPause(){
   if(ms < MIN){ toast("Moins d'une minute : non enregistré."); saveState(); render(); return; }
   addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, mode:"light" });
   const mins = flowBreak(ms);
-  S.pause = { start:end, minutes:mins, chimed:false, nsdr:false, nsdrHidden:false, light:true, rev:{ sid:a.id, month:monthKey(a.start), rating:null } };
+  S.pause = { start:end, minutes:mins, chimed:false, light:true, rev:{ sid:a.id, month:monthKey(a.start), rating:null } };
   setZen(false, true);
   saveState(); render(); toast(`${fmt(ms)} de travail léger : pause de ${mins} min, calculée sur ton temps.`);
 }
@@ -737,7 +733,7 @@ function endDay(){
   const a = S.active;
   if(a && a.light){ const end = Date.now(), ms = end - a.start; if(ms >= MIN) addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, mode:"light" }); }
   else if(a){ const end = Math.min(Date.now(), a.start + a.cap*MIN), ms = end - a.start; if(ms >= MIN) addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, cap:a.cap, mode:"deep", chained:(a.base||0) > 0 }); }
-  S.active = null; S.rite = null; S.review = null; S.pause = null; S.chain = null; ambient.stop(); nsdrAudio.stop();
+  S.active = null; S.rite = null; S.review = null; S.pause = null; S.chain = null; ambient.stop();
   S.dayEnd = { at:Date.now(), closed:false }; setZen(false, true); saveState(); render();
 }
 function closeDay(){
@@ -809,7 +805,7 @@ function discardReview(){
 function chainNext(){ if(!canChain(S.review)) return; startBlock(); }
 function takePause(){
   const r = S.review, total = r ? r.total : seriesMs();
-  S.pause = { start:r ? r.end : Date.now(), minutes:pauseMinutes(total), chimed:false, nsdr:total >= 30*MIN, nsdrHidden:false };
+  S.pause = { start:r ? r.end : Date.now(), minutes:pauseMinutes(total), chimed:false };
   S.review = null; S.chain = null;
   saveState(); render();
 }
@@ -874,51 +870,6 @@ const ambient = (() => {
   return { start, stop, blockStart, playing:() => !!nodes, setVolume(v){ if(nodes) nodes.out.gain.setTargetAtTime(v/100*.5, actx.currentTime, .2); } };
 })();
 
-/* Séance NSDR : fichier audio choisi une fois et gardé sur cet appareil (jamais envoyé en ligne) */
-const media = (() => {
-  const open = () => new Promise((res, rej) => { const r = indexedDB.open("ultradien-media", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
-  const tx = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction("files", mode), st = t.objectStore("files"), q = fn(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
-  return { get:k => tx("readonly", st => st.get(k)), put:(k, v) => tx("readwrite", st => st.put(v, k)), del:k => tx("readwrite", st => st.delete(k)) };
-})();
-const nsdrAudio = (() => {
-  const el = document.createElement("audio"); el.preload = "metadata"; document.body.appendChild(el);
-  let url = null, info = null, loaded = false;
-  async function load(){
-    try{ const rec = await media.get("nsdr"); if(rec && rec.blob){ if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(rec.blob); el.src = url; info = { name:rec.name, size:rec.blob.size }; } else info = null; }catch(e){ info = null; }
-    if(!info && !IN_ARTIFACT && window.ULTRADIEN_CONFIG && /^https?:$/.test(location.protocol)){
-      try{ const r = await fetch("audio/nsdr.mp3"); if(r.ok){ const b = await r.blob(); if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); el.src = url; info = { name:"Séance NSDR intégrée à l'appli", size:b.size, builtin:true }; } }catch(e){}
-    }
-    loaded = true;
-  }
-  async function save(file){ await media.put("nsdr", { blob:file, name:file.name }); await load(); }
-  async function remove(){ stop(); await media.del("nsdr"); if(url) URL.revokeObjectURL(url); url = null; el.removeAttribute("src"); info = null; }
-  function stop(){ try{ el.pause(); el.currentTime = 0; }catch(e){} }
-  el.addEventListener("timeupdate", () => { const p = $("#nsdr-prog"), t = $("#nsdr-time"); if(p && el.duration) p.value = el.currentTime/el.duration*100; if(t) t.textContent = `${clock(el.currentTime*1000)} / ${clock((el.duration||0)*1000)}`; });
-  el.addEventListener("play", () => renderNsdr()); el.addEventListener("pause", () => renderNsdr()); el.addEventListener("ended", () => { renderNsdr(); chime("rest"); });
-  return { el, load, save, remove, stop, info:() => info, ready:() => loaded };
-})();
-function nsdrPicker(id, label, cls = "btn md"){ return `<label class="${cls} file-btn" for="${id}">${label}<input type="file" id="${id}" accept="audio/*,.mp3"></label>`; }
-function bindNsdrPicker(id){ const inp = document.getElementById(id); if(!inp) return; inp.onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if(!f) return;
-  if(!/^audio\//.test(f.type) && !/\.mp3$/i.test(f.name)){ toast("Choisis un fichier audio (MP3)."); return; }
-  try{ await nsdrAudio.save(f); toast("Audio NSDR enregistré sur cet appareil."); renderNsdr(); renderControls(); }catch(err){ toast("Impossible d'enregistrer l'audio sur cet appareil (espace insuffisant ?)."); } }; }
-function renderNsdr(){
-  const box = $("#nsdr-box"); if(!box) return;
-  const pz = S.pause, el = nsdrAudio.el, playing = !el.paused && !el.ended;
-  if(!pz || !pz.nsdr || pz.nsdrHidden){ box.hidden = true; box.innerHTML = ""; if(!pz) nsdrAudio.stop(); return; }
-  box.hidden = false;
-  const info = nsdrAudio.info();
-  box.innerHTML = `<h3>Séance NSDR, en option</h3>
-    <p>Allongé ou assis, yeux fermés : 11 min de repos profond guidé. Huberman la conseille dans l'heure qui suit un long bloc.</p>
-    ${info ? `<div class="player"><button class="btn md" id="nsdr-play" type="button">${playing ? ICON.pauseI : ICON.play}${playing ? "Pause" : (el.currentTime > 0 ? "Reprendre" : "Lancer la séance")}</button>
-        <input type="range" id="nsdr-prog" min="0" max="100" step=".1" value="${el.duration ? el.currentTime/el.duration*100 : 0}" aria-label="Avancement de la séance"><span class="num" id="nsdr-time">${clock(el.currentTime*1000)} / ${el.duration ? clock(el.duration*1000) : "11:00"}</span></div>`
-      : `<p class="muted">Choisis une fois le fichier MP3 de la séance : il reste sur cet appareil, même hors ligne.</p><div class="row">${nsdrPicker("nsdr-file", "Choisir le fichier audio")}</div>`}
-    <button class="link-btn" id="nsdr-skip" type="button" style="align-self:flex-start">Pas cette fois</button>`;
-  const play = $("#nsdr-play");
-  if(play) play.onclick = () => { if(el.paused){ el.play().catch(() => toast("Lecture impossible : touche à nouveau le bouton.")); const need = Math.ceil((Date.now() - pz.start)/MIN + (el.duration || 660)/60 - el.currentTime/60); if(pz.minutes < need){ pz.minutes = Math.min(60, need); pz.chimed = false; saveState(); renderPillow(); } } else el.pause(); };
-  const prog = $("#nsdr-prog"); if(prog) prog.oninput = () => { if(el.duration) el.currentTime = prog.value/100*el.duration; };
-  bindNsdrPicker("nsdr-file");
-  $("#nsdr-skip").onclick = () => { nsdrAudio.stop(); pz.nsdrHidden = true; saveState(); renderNsdr(); };
-}
 
 /* Cadran : anneau gris (barre de progression du kit), surligné au pastel de la phase */
 const fresh = { pin:0 }, last = { phase:"", bg:"", running:null };
@@ -1137,7 +1088,6 @@ function renderControls(){
   const bd = c.querySelector("#b-discard"); if(bd) bd.onclick = () => arm(bd, "Confirmer la suppression de ce bloc", discardReview);
   if(c.querySelector(".review")) wireRate(c);
   $("#rest-note").hidden = !S.pause;
-  renderNsdr();
   renderSettings();
   renderQnote();
 }
@@ -1153,8 +1103,7 @@ function renderSettings(){
   const summary = light ? `Chrono libre · ${ambName}` : `${st.cap} min · ${short ? "sans échauffement" : `échauffement ${st.warm} min`} · ${ambName}`;
   const seg = (attr, opts, cur, dis, label) => `<span class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-${attr}="${v}" aria-pressed="${String(cur)===String(v)}" ${dis?"disabled":""}>${l}</button>`).join("")}</span>`;
   const item = (label, control, note, id) => `<div class="set-item"><div class="set-label"><span${id ? ` id="${id}"` : ""}>${label}</span>${note ? `<small>${note}</small>` : ""}</div>${control ? `<div class="set-ctl">${control}</div>` : ""}</div>`;
-  const amb = st.ambient || "off", ni = nsdrAudio.info();
-  const nsdrCtl = ni && ni.builtin ? "" : ni ? nsdrPicker("nsdr-file2", "Remplacer", "ghost") + `<button class="ghost" id="nsdr-del" type="button">Retirer</button>` : nsdrPicker("nsdr-file2", "Choisir le fichier", "ghost");
+  const amb = st.ambient || "off";
   $("#settings").innerHTML = `<details class="acc" id="set-panel" ${ui.setOpen ? "open" : ""}><summary><span>Réglages du bloc</span><span class="set-sum">${summary}</span></summary>
     <div class="set-list">
       ${light ? item("Mode léger", "", "Chrono qui monte, sans plafond. À l'arrêt, la pause vaut 1/4 du temps travaillé.") : `
@@ -1165,7 +1114,6 @@ function renderSettings(){
       ${item("Son d'ambiance", seg("amb", [["off","Aucun"],["brown","Bruit brun"],["b40","40 Hz"]], amb, false, "Son d'ambiance"), amb === "b40" ? "Au casque : l'effet vient de l'écart entre les oreilles" : "")}
       ${amb !== "off" ? item("Durée et volume du son", seg("amb-stop", [["5","5 premières min"],["bloc","Tout le bloc"]], st.ambStop || "bloc", false, "Durée du son") + `<input type="range" id="amb-vol" min="5" max="100" value="${st.ambVol ?? 50}" aria-label="Volume"><span class="unit num" id="amb-vol-v">${st.ambVol ?? 50} %</span>`) : ""}
       ${item("Causes de décrochage", `<span class="chips" style="justify-content:flex-start">${ownCauses().map(c => `<button type="button" class="chip tag" data-cause-del="${esc(c)}" aria-label="Retirer la cause ${esc(c)}">${esc(c)}${ICON.x}</button>`).join("")}<form class="cause-add-form" id="cause-set-form" autocomplete="off"><input class="input" id="cause-set-in" maxlength="30" placeholder="Ajouter une cause" aria-label="Ajouter une cause de décrochage"><button class="btn quiet md" type="submit">Ajouter</button></form></span>`, "Proposées à la fin de chaque bloc, suivies de « Autre ». Touche une cause pour la retirer.")}
-      ${item("Séance NSDR", nsdrCtl, ni ? `${ni.builtin ? "Séance intégrée à l'appli" : esc(ni.name)} (${Math.max(1, Math.round(ni.size/1048576))} Mo), gardée sur cet appareil, jamais envoyée en ligne.` : "Aucun audio sur cet appareil. Il n'est jamais envoyé en ligne : charge-le sur chaque appareil.")}
     </div></details>`;
   $("#set-panel").ontoggle = e => { ui.setOpen = e.target.open; };
   const set = (k, v) => { st[k] = v; saveState(); renderPillow(); renderControls(); };
@@ -1182,8 +1130,6 @@ function renderSettings(){
     else if(k !== "off"){ ambient.start(k); clearTimeout(ui.ambPrev); ui.ambPrev = setTimeout(() => { if(!S.active) ambient.stop(); }, 4000); toast("Aperçu de 4 secondes. Le son démarrera avec le bloc."); }
     else ambient.stop(); });
   const vol = $("#amb-vol"); if(vol){ vol.oninput = () => { ambient.setVolume(+vol.value); $("#amb-vol-v").textContent = `${vol.value} %`; }; vol.onchange = () => { st.ambVol = +vol.value; saveState(); }; }
-  bindNsdrPicker("nsdr-file2");
-  const nd = $("#nsdr-del"); if(nd) nd.onclick = async () => { await nsdrAudio.remove(); toast("Audio retiré de cet appareil."); renderControls(); };
 }
 
 /* Tâches */
@@ -1537,7 +1483,6 @@ let rz, lastW = innerWidth; window.addEventListener("resize", () => { clearTimeo
 
 loadLocal(); setStatus(); render();
 try{ if(localStorage.getItem("ultradien.zen") && S.active) setZen(true, true); }catch(e){}
-nsdrAudio.load().then(() => { renderNsdr(); renderControls(); });
 setInterval(tick, 1000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
 

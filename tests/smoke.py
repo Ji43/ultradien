@@ -37,8 +37,7 @@ def run(p, page_path):
     page = ctx.new_page(); errs = []
     page.on("pageerror", lambda e: errs.append(f"pageerror: {e}"))
     page.on("console", lambda m: errs.append(f"console.error: {m.text}") if m.type == "error" and "favicon" not in m.text and "Failed to load resource" not in m.text else None)
-    # ressources introuvables : seul l'audio NSDR (facultatif) peut manquer dans la variante hors ligne
-    page.on("response", lambda r: errs.append(f"HTTP {r.status}: {r.url}") if r.status >= 400 and "favicon" not in r.url and not r.url.endswith("audio/nsdr.mp3") else None)
+    page.on("response", lambda r: errs.append(f"HTTP {r.status}: {r.url}") if r.status >= 400 and "favicon" not in r.url else None)
     page.goto(f"{base}/{page_path}"); page.wait_for_selector("#tab-focus")
     check(page.title() != "" , "la page s'ouvre")
     check(page.locator("#tab-notes").count() == 1 and page.locator("#tab-hist").count() == 1, "onglets Concentration / Notes / Historique")
