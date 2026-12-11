@@ -1,0 +1,1572 @@
+<title>Ultradien</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*%%FONTS%%*/
+/* Ultradien — Paper Wireframe Kit (Figma), valeurs relevées sur les composants du kit :
+   encre #1B1B1B, gris #EEEEEE/#D8D8D8/#B4B4B4/#929292/#696969/#454545, trait 2 px, rayons 6-8 px (pilules 32 px),
+   ombre « small » 0 4 4 rgba(0,0,0,.16), ombre « hard edge » 0 4 0 rgba(51,51,51,.16), Patrick Hand 14→64 px.
+   Couleur : pastels tirés des accents du kit, réservés au minuteur (phases) et aux projets.
+   Les autres actions restent en noir et blanc : contour (Outline), aplat encre (Solid) ou texte (Ghost).
+   Survol : jamais d'aplat gris ; on soulève l'élément (ombre hard edge) ou on souligne le texte. */
+:root{
+  --ground:#FFFFFF; --ground-2:#EEEEEE; --gray-2:#D8D8D8; --rule:#B4B4B4; --dot:#E5E5E5;
+  --ink:#1B1B1B; --ink-2:#696969;
+  /* phases : pastel (surligneur) / survol / teinte claire du kit (fond) / accent du kit (trait) */
+  --warm:#FFDE75;
+  --focus:#A9C6F1; --focus-h:#97B9EC; --focus-l:#EDF4FF;
+  --rest:#A5EBD9; --rest-h:#8FE3CE; --rest-l:#DAFCF3; --rest-a:#37D4AD;
+  --pin:#F4B9F5; --pin-h:#EFA6F0;
+  --lite:#FDC79F; --rite:#D8D8D8;
+  /* projets */
+  --lav:#C9B8E6; --butter:#FFDE75; --aqua:#A2E7E7; --mauve:#F4B9F5; --pista:#D7EC97; --sable:#93CCD9; --none:#D8D8D8;
+  --on-fill:#1B1B1B; --danger:#C8204A;
+  --plan-op:.45; --sh-s:0 4px 4px rgba(0,0,0,.16); --sh-hard:0 4px 0 rgba(51,51,51,.16); --sh-press:0 1px 0 rgba(51,51,51,.16);
+  --f-display:"Patrick Hand","Segoe Print","Comic Neue","Bradley Hand",cursive;
+  --f-body:"Patrick Hand","Segoe Print","Comic Neue","Bradley Hand",cursive;
+  --r:8px; --r-s:6px;
+  --gap:clamp(16px,2.4vw,28px);
+  --hit:36px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#1B1B1B; --ground-2:#333333; --gray-2:#454545; --rule:#696969; --dot:#2C2C2C;
+  --ink:#FFFFFF; --ink-2:#B4B4B4;
+  --focus-l:#22293A; --rest-l:#1F3631;
+  --none:#454545; --danger:#FF8FA8;
+  --plan-op:.85; --sh-s:0 4px 4px rgba(0,0,0,.5); --sh-hard:0 4px 0 rgba(0,0,0,.6); --sh-press:0 1px 0 rgba(0,0,0,.6);
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#1B1B1B; --ground-2:#333333; --gray-2:#454545; --rule:#696969; --dot:#2C2C2C;
+  --ink:#FFFFFF; --ink-2:#B4B4B4;
+  --focus-l:#22293A; --rest-l:#1F3631;
+  --none:#454545; --danger:#FF8FA8;
+  --plan-op:.85; --sh-s:0 4px 4px rgba(0,0,0,.5); --sh-hard:0 4px 0 rgba(0,0,0,.6); --sh-press:0 1px 0 rgba(0,0,0,.6);
+  color-scheme:dark}
+/* Tablette, téléphone : cibles tactiles de 44 px */
+@media (pointer:coarse){:root{--hit:44px}}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background-color:var(--ground);background-image:radial-gradient(var(--dot) 1.4px,transparent 1.6px);background-size:24px 24px;color:var(--ink);font-family:var(--f-body);font-size:18px;line-height:24px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px;
+  -webkit-font-smoothing:antialiased;caret-color:var(--ink);accent-color:var(--ink)}
+::selection{background:var(--warm);color:var(--on-fill)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0}
+.num{font-variant-numeric:tabular-nums}
+.d{display:inline-block;width:.56em;text-align:center}
+.wrap{max-width:1180px;margin:0 auto}
+.sr{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+@media (hover:none),(pointer:coarse){.kbd,.kbd-only{display:none}}
+
+/* Barre haute : onglets « Padded » du kit (gris #696969, actif = encre + filet bas 3 px) */
+.bar{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;padding-block:16px 0;border-bottom:2px solid var(--ink)}
+.brand{font-size:34px;line-height:1;display:flex;align-items:center;gap:10px;padding-bottom:12px}
+.brand svg{width:34px;height:34px;flex:none}
+.tabs{display:flex;align-self:stretch;align-items:stretch}
+.tab{border:0;background:none;padding:12px 14px 13px;font-size:18px;line-height:24px;color:var(--ink-2);cursor:pointer;margin-bottom:-2px;border-bottom:3px solid transparent}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.status{margin-left:auto;margin-bottom:10px;display:flex;align-items:center;gap:8px;font-size:16px;line-height:22px;color:var(--ink);background:var(--ground);border:2px solid var(--ink);border-radius:32px;padding:5px 14px 5px 10px;cursor:pointer;text-align:left;min-height:var(--hit)}
+.status::after{content:"";width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-left:2px;flex:none}
+.install-btn{margin-left:auto;margin-bottom:10px;display:inline-flex;align-items:center;gap:8px;font-size:16px;line-height:22px;color:var(--ground);background:var(--ink);border:2px solid var(--ink);border-radius:32px;padding:5px 14px 5px 10px;cursor:pointer;min-height:var(--hit)}
+.install-btn svg{width:18px;height:18px}
+.install-btn:not([hidden])+.status{margin-left:0}
+.pinhead{width:12px;height:12px;border-radius:50%;flex:none;border:2px solid var(--ink);background:var(--c,var(--none))}
+@media (max-width:620px){
+  .bar{border-bottom:0}
+  .tabs{order:2;width:100%;border-bottom:2px solid var(--ink)}
+  .status{order:3;margin:10px 0 0;font-size:16px;max-width:100%}
+  .install-btn{order:3;margin:10px 0 0}
+  .status span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+
+/* Survols (souris seulement : sur tablette, un survol resterait collé après le toucher) */
+@media (hover:hover){
+  .tab:hover{color:var(--ink)}
+  .status:hover,.chip:hover,.ghost:hover,.btn:not(.fill):not(.quiet):not(:disabled):hover{box-shadow:var(--sh-hard);transform:translateY(-1px)}
+  .btn.blue:hover{background:var(--focus-h)} .btn.rose:hover{background:var(--pin-h)} .btn.sage:hover{background:var(--rest-h)}
+  .btn.quiet:hover,.link-btn:hover{text-decoration-color:currentColor;color:var(--ink)}
+  .icon-btn:hover{box-shadow:inset 0 0 0 2px var(--ink)}
+  .task:hover{border-color:var(--rule)}
+  .task.current:hover{border-color:var(--ink)}
+}
+
+/* Grille */
+.main{display:grid;grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:calc(var(--gap) + 20px);padding-top:calc(var(--gap) + 12px)}
+@media (max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding-block:4px 32px;min-width:0}
+.stage>.pillow{align-self:center}
+.panel{min-width:0;transition:opacity .3s ease-out}
+h2{font-size:28px;text-wrap:balance;line-height:1.2}
+/* Pendant un bloc, l'interface s'efface : la liste et les réglages passent en retrait */
+body.is-running .panel,body.is-running .settings{opacity:.32}
+body.is-running .panel:focus-within,body.is-running .settings:focus-within{opacity:1}
+@media (hover:hover){body.is-running .panel:hover,body.is-running .settings:hover{opacity:1}}
+.settings{transition:opacity .3s ease-out}
+
+.picker{display:flex;flex-direction:column;gap:6px}
+.picker label,.field-label{font-size:16px;color:var(--ink-2)}
+.picker-row{display:flex;gap:10px;align-items:stretch}
+.picker-row .select{flex:1;min-width:0}
+@media (max-width:420px){.picker-row{flex-wrap:wrap}.mode-seg{width:100%}.mode-seg button{flex:1}}
+/* Dropdown du kit : 2 px, rayon 8, 12/36/12/16, Body 18 */
+.select{appearance:none;-webkit-appearance:none;width:100%;padding:12px 40px 12px 16px;border:2px solid var(--ink);border-radius:var(--r);
+  background-color:var(--ground);background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 22px) 52%,calc(100% - 15px) 52%;background-size:7px 7px;background-repeat:no-repeat;font-size:18px;line-height:24px;cursor:pointer;min-height:48px}
+.select:disabled{cursor:not-allowed;border-style:dashed;color:var(--ink-2)}
+
+/* Minuteur */
+.pillow{position:relative;width:min(390px,88vw);aspect-ratio:1;max-width:100%;container-type:inline-size}
+@media (min-width:901px) and (max-height:860px){.pillow{width:min(390px,88vw,calc(100vh - 430px));min-width:280px}}
+.pillow svg{width:100%;height:100%;display:block;overflow:visible}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2cqw;text-align:center;pointer-events:none;padding:0 16%}
+.clock{font-family:var(--f-display);font-size:clamp(34px,17cqw,96px);line-height:1;white-space:nowrap}
+.clock.small{font-size:clamp(28px,11cqw,96px)}
+.dial-sub{margin:-8px 0 0;font-size:16px;line-height:22px;color:var(--ink-2);text-align:center;text-wrap:balance;align-self:center;min-height:22px}
+body.zen .dial-sub{display:none}
+.phase{font-family:var(--f-display);font-size:16px;line-height:22px;margin-top:8px;color:var(--on-fill);padding:3px 10px 5px;border:2px solid var(--on-fill);border-radius:var(--r);background:var(--phase-bg,#D8D8D8)}
+
+
+/* Boutons du kit : Large 12/16 rayon 8 Body Lg 22 ; Medium 8/16 rayon 6 Body 18.
+   .fill = aplat pastel du minuteur + ombre hard edge ; .ink = Solid ; .btn seul = Outline ; .quiet = Ghost. */
+.controls{display:flex;gap:12px 14px;flex-wrap:wrap;justify-content:center;align-items:center}
+.btn{border:2px solid var(--ink);border-radius:var(--r);padding:10px 16px;font-size:22px;line-height:28px;cursor:pointer;background:var(--ground);color:var(--ink);min-height:52px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .12s ease-out,box-shadow .12s ease-out,background-color .12s}
+.btn:active{transform:translateY(2px)}
+.btn.fill{color:var(--on-fill);box-shadow:var(--sh-hard)}
+.btn.fill:active{transform:translateY(3px);box-shadow:var(--sh-press)}
+.btn.blue{background:var(--focus)} .btn.rose{background:var(--pin)} .btn.sage{background:var(--rest)}
+.btn.ink{background:var(--ink);color:var(--ground);box-shadow:var(--sh-hard)}
+.btn:disabled,.btn:disabled:hover{background:var(--ground);color:var(--ink-2);border:2px dashed var(--rule);box-shadow:none;cursor:not-allowed;transform:none}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-color:transparent;text-underline-offset:5px;text-decoration-thickness:2px}
+.btn.md,.btn.quiet.md{font-size:18px;line-height:24px;min-height:max(44px,var(--hit));padding:8px 16px;border-radius:var(--r-s)}
+.btn.md svg{width:16px;height:16px}
+.kbd{font-size:14px;border:1.5px solid currentColor;border-radius:4px;padding:0 5px;line-height:1.3}
+/* Filter Button du kit en groupe : pilule 2 px, actif = encre */
+.seg{display:inline-flex;border:2px solid var(--ink);border-radius:32px;overflow:hidden;vertical-align:middle;background:var(--ground);flex-wrap:nowrap}
+.seg button{border:0;background:transparent;padding:5px 12px;cursor:pointer;color:var(--ink);font-size:16px;line-height:22px;min-height:max(34px,var(--hit));min-width:var(--hit)}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.seg button:disabled{cursor:not-allowed}
+.seg button:disabled:not([aria-pressed="true"]){color:var(--ink-2)}
+.seg button:focus-visible{outline-offset:-5px}
+.mode-seg{flex:none}
+.mode-seg button{padding:0 16px;font-size:18px;min-height:48px}
+
+/* Accordion du kit : fermé = carte 2 px + ombre small ; ouvert = en-tête #EEEEEE */
+.acc{border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);box-shadow:var(--sh-s);overflow:hidden}
+.acc>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:14px 16px;font-size:22px;line-height:28px;min-height:var(--hit)}
+.acc[open]>summary{background:var(--ground-2)}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg);margin:-4px 2px 0 auto;transition:transform .2s;flex:none}
+.acc[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+.acc>summary>span:first-child{white-space:nowrap}
+.acc>summary:focus-visible{outline-offset:-5px}
+.set-sum{font-size:16px;line-height:22px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.set-list{display:flex;flex-direction:column;padding:0 16px 14px}
+.set-item{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:14px 0}
+.set-item+.set-item{border-top:2px solid var(--ground-2)}
+.set-label{display:flex;flex-direction:column;gap:2px;min-width:0}
+.set-label small{font-size:16px;line-height:20px;color:var(--ink-2)}
+.set-ctl{display:flex;align-items:center;gap:10px 12px;flex-wrap:wrap}
+.set-ctl input[type=range]{width:140px;accent-color:var(--ink);min-height:var(--hit)}
+.unit{font-size:16px;color:var(--ink-2)}
+/* Toggle du kit : 46×28, éteint #D8D8D8, allumé encre, bouton cerclé */
+.switch{width:46px;height:28px;border-radius:44px;border:2px solid var(--ink);background:var(--gray-2);position:relative;cursor:pointer;padding:0;flex:none;margin-block:calc((var(--hit) - 28px)/2)}
+.switch span{position:absolute;top:-2px;left:-2px;width:28px;height:28px;border-radius:50%;background:var(--ground);border:2px solid var(--ink);box-shadow:0 2px 4px rgba(0,0,0,.08);transition:transform .2s}
+.switch[aria-checked="true"]{background:var(--ink)}
+.switch[aria-checked="true"] span{transform:translateX(18px)}
+.switch:disabled{opacity:.5;cursor:not-allowed}
+.sw-row{display:flex;align-items:center;gap:12px}
+
+/* Callout du kit : fond Accent Light + trait accent, ombre hard edge */
+.rest-note{padding:16px 20px 18px;border:3px solid var(--rest-a);border-radius:var(--r);background:var(--rest-l);box-shadow:var(--sh-hard)}
+.rest-note h3{font-size:24px;line-height:30px;margin:0 0 6px}
+.rest-note ul{margin:0;padding-left:20px}
+.rest-note li{margin:3px 0}
+.nsdr{border-style:dashed;box-shadow:none;display:flex;flex-direction:column;gap:12px}
+.nsdr p{margin:0}
+.nsdr .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.player{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.player input[type=range]{flex:1 1 140px;accent-color:var(--ink);min-height:var(--hit)}
+.player .num{font-size:16px;color:var(--ink-2)}
+
+/* Bilan de bloc */
+.review{display:flex;flex-direction:column;align-items:stretch;gap:16px;width:100%}
+.review .controls{justify-content:flex-start}
+.review .hint{text-align:left}
+.review-notes .link-btn{display:inline;min-height:0;padding:0}
+.review .link-btn{align-self:flex-start}
+.review-q{font-family:var(--f-display);font-size:24px;line-height:30px}
+.rating{display:flex;flex-wrap:wrap;gap:10px}
+.rating .chip{font-size:18px;padding:6px 14px;border-radius:var(--r)}
+.review-more{display:flex;flex-direction:column;gap:12px}
+.cause-row{display:flex;flex-direction:column;gap:8px}
+.cause-row .chips{justify-content:flex-start}
+.cause-add-form{display:flex;gap:8px;flex:1 1 100%;margin-top:4px}
+.cause-add-form .input{flex:1 1 180px;min-height:var(--hit);padding:6px 12px;border-style:dashed;border-color:var(--rule)}
+.cause-add-form .input:focus{border:2px solid var(--ink)}
+.note-row{display:flex;flex-direction:column;gap:6px}
+.hint{margin:0;font-size:16px;line-height:22px;color:var(--ink-2);text-align:center}
+.muted{color:var(--ink-2)}
+.link-btn{border:0;background:none;padding:8px 2px;min-height:var(--hit);font-size:16px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;align-self:center;display:inline-flex;align-items:center;gap:6px}
+.link-btn svg{width:12px;height:12px}
+.dayend{display:flex;flex-direction:column;gap:12px;width:100%}
+.dayend textarea{width:100%;min-height:84px;padding:12px 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);resize:vertical;font-size:18px;line-height:24px}
+.dayend label{font-size:16px;color:var(--ink-2)}
+.dayend .controls{justify-content:flex-start}
+.armed,.armed:hover{background:var(--ink)!important;color:var(--ground)!important;border:2px solid var(--ink)!important;text-decoration:none!important}
+.push{margin-left:auto}
+/* Text Badge du kit */
+.badge{font-size:14px;line-height:18px;color:var(--on-fill);background:var(--lite);border:2px solid var(--on-fill);border-radius:var(--r);padding:1px 6px 2px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+
+/* Tâches : Row item du kit (Label 18 / Description 14) */
+.panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-bottom:10px}
+.panel-head .meta{font-size:16px;color:var(--ink-2)}
+.add{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) auto;gap:10px;padding-block:20px 12px}
+@media (max-width:520px){.add{grid-template-columns:minmax(0,1fr) auto}.add .select{grid-column:1 / -1;order:3}}
+.add .btn,.newproj .btn{min-height:48px}
+.input{width:100%;padding:12px 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);font-size:18px;line-height:24px;min-height:48px}
+.input:focus-visible,.select:focus-visible,.dayend textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.input::placeholder,textarea::placeholder{color:var(--ink-2)}
+.newproj{display:flex;gap:10px;padding-bottom:12px;flex-wrap:wrap}
+.newproj .input{flex:1 1 180px}
+.group{padding-block:6px 10px}
+.group+.group{border-top:2px solid var(--ink)}
+.group-head{display:flex;align-items:center;gap:8px;padding:16px 10px 6px 14px}
+.group-head .slot{width:var(--hit);flex:none}
+.group-name{font-size:22px;line-height:28px;flex:1;min-width:0;overflow-wrap:anywhere}
+.group-total{font-size:16px;color:var(--ink)}
+.icon-btn{border:0;background:transparent;width:var(--hit);height:var(--hit);border-radius:var(--r-s);display:inline-grid;place-items:center;cursor:pointer;color:var(--ink);flex:none;position:relative;z-index:1}
+.icon-btn svg{width:20px;height:20px}
+.task{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 8px;padding:10px 10px 12px 14px;border:2px solid transparent;border-radius:var(--r);transition:border-color .15s}
+.task.current{background:var(--focus-l);border-color:var(--ink);box-shadow:var(--sh-hard)}
+.task.open{border-color:var(--ink)}
+.task-sel{all:unset;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 12px;min-width:0}
+.task-sel::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.task-sel:focus-visible{outline:none}
+.task:has(.task-sel:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
+.task-name{font-size:18px;overflow-wrap:anywhere}
+.task-next{grid-column:1 / -1;margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:22px;color:var(--ink);overflow-wrap:anywhere}
+.task-next svg{width:16px;height:16px;flex:none;margin-top:3px}
+.next-label{flex-basis:100%;margin-top:4px}
+.menu .next-in{flex:1 1 100%;min-height:max(40px,var(--hit));padding:6px 12px;font-size:16px}
+.next-sec{margin-bottom:calc(var(--gap) + 12px)}
+.next-list{border-top:0}
+.next-list .nrow:first-child{padding-top:4px}
+.next-row>svg{width:20px;height:20px;margin:calc((var(--hit) - 20px)/2) 0}
+.task-time{font-size:18px;text-align:right;white-space:nowrap}
+.task-week{font-size:14px;line-height:18px;color:var(--ink-2);white-space:nowrap}
+@media (pointer:coarse){.task-week{font-size:16px;line-height:20px}}
+.task .input{grid-column:1}
+/* Progress bar du kit : piste #EEEEEE, trait encre, rayon 40 */
+.thread{grid-column:1 / -1;height:10px;position:relative;margin-top:6px;background:var(--ground-2);border:2px solid var(--ink);border-radius:40px;overflow:hidden}
+.thread i{position:absolute;left:0;top:0;bottom:0;border-right:2px solid var(--ink);background:var(--c)}
+.empty{border:2px dashed var(--rule);border-radius:var(--r);padding:24px;text-align:center;color:var(--ink-2);background:var(--ground)}
+.empty p{margin:0 0 12px;text-wrap:pretty}
+/* Tag du kit : 2 px, Caption 16 ; inversé = encre. Filtres : pilule (Filter Button) */
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{white-space:nowrap;flex:none;border:2px solid var(--ink);border-radius:32px;padding:4px 12px 6px;background:var(--ground);cursor:pointer;font-size:16px;line-height:22px;color:var(--ink);display:inline-flex;align-items:center;gap:6px;min-height:var(--hit);transition:transform .12s,box-shadow .12s}
+.chip svg{width:12px;height:12px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+.chip .n{color:inherit;opacity:.7}
+.chip.tag{border-radius:var(--r)}
+/* Menu d'une tâche ou d'un projet : carte pointillée sous la ligne */
+.menu{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:8px 0 10px 14px;padding:12px 14px;font-size:16px;border:2px dashed var(--ink);border-radius:var(--r);background:var(--ground)}
+.menu label{color:var(--ink-2)}
+.menu .select{width:auto;font-size:16px;padding:6px 34px 6px 12px;min-height:max(40px,var(--hit))}
+.menu .hint{text-align:left;flex-basis:100%}
+.ghost{border:2px solid var(--ink);background:var(--ground);border-radius:var(--r-s);padding:5px 12px;font-size:16px;line-height:22px;cursor:pointer;color:var(--ink);min-height:max(36px,var(--hit));transition:transform .12s,box-shadow .12s}
+.ghost:disabled{opacity:.4;cursor:not-allowed}
+.archived-toggle{margin-top:12px}
+
+/* Historique : combien → sur quoi → pourquoi → sauvegarde */
+.hist{padding-top:calc(var(--gap) + 12px);display:flex;flex-direction:column;gap:calc(var(--gap) + 20px)}
+.sec-head{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-bottom:12px;margin-bottom:16px;border-bottom:2px solid var(--ink)}
+.sec-head h2{flex:1;min-width:12ch}
+.sec-head .meta{font-size:16px;color:var(--ink-2)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.summary{grid-template-columns:minmax(0,1fr)}}
+.stat{display:flex;flex-direction:column;gap:6px;padding:14px 16px 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);box-shadow:var(--sh-s);min-width:0}
+.stat h3{font-size:18px;line-height:24px;color:var(--ink-2)}
+.stat b{font-family:var(--f-display);font-weight:400;font-size:34px;line-height:1.1;color:var(--ink)}
+.stat p{margin:0;font-size:16px;line-height:22px;color:var(--ink-2)}
+.stat .thread{margin:4px 0 2px}
+.stat.main-stat{background:var(--focus-l)}
+.arrows{display:flex;gap:8px}
+.arrows .icon-btn{border:2px solid var(--ink);width:max(40px,var(--hit));height:max(40px,var(--hit))}
+.arrows .icon-btn:disabled{opacity:.35;cursor:not-allowed}
+.chart-box svg{display:block;width:100%;height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:16px;color:var(--ink-2);margin-top:10px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .budget-key{display:inline-block;width:22px;border-top:2px dashed var(--ink)}
+/* Tableau par projet */
+.table-box{position:relative;overflow-x:auto;scrollbar-color:var(--rule) transparent}
+table{width:100%;border-collapse:collapse;font-size:18px}
+th{text-align:left;font-size:16px;color:var(--ink-2);font-weight:400;padding:10px;border-bottom:2px solid var(--ink);vertical-align:bottom}
+th button{all:unset;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;padding:8px 0;margin:-8px 0}
+th button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+td{padding:10px;border-bottom:1px solid var(--gray-2);vertical-align:middle}
+td.r,th.r{text-align:right}
+td.r{white-space:nowrap}
+td:first-child{overflow-wrap:anywhere}
+tr.proj td{border-bottom:2px solid var(--ground-2)}
+tr.proj td:first-child{font-size:22px}
+tr.sub td{color:var(--ink);font-size:18px}
+tr.sub td:first-child{padding-left:52px}
+.expand{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:var(--hit)}
+.expand::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg);transition:transform .2s;flex:none;margin-right:2px}
+.expand[aria-expanded="true"]::before{transform:rotate(45deg)}
+.expand:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (max-width:620px){.hide-md{display:none}}
+@media (max-width:560px){th,td{padding-inline:6px}tr.sub td:first-child{padding-left:34px}}
+/* Journal : une ligne par bloc, note et causes incluses */
+.jfilters{display:flex;flex-direction:column;gap:10px;margin-bottom:16px}
+.jfilters .chips{justify-content:flex-start}
+.jfilters .label{font-size:16px;color:var(--ink-2)}
+.journal{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.journal{gap:0;border-top:2px solid var(--ink)}
+.jrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:start;border-bottom:1px solid var(--gray-2);padding:14px 4px 14px 0}
+.jmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;font-size:16px;line-height:22px;color:var(--ink-2)}
+.jmeta .task-n{color:var(--ink);font-size:18px}
+.jbody{grid-column:1;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+.jbody p{margin:0;flex-basis:100%;font-size:18px;line-height:24px;overflow-wrap:anywhere}
+.jact{grid-column:2;grid-row:1 / span 2;display:flex;align-items:flex-start}
+.ctag{font-size:14px;line-height:18px;border:2px solid var(--ink);border-radius:var(--r);padding:1px 8px 2px;background:var(--ground)}
+@media (pointer:coarse){.ctag{font-size:16px;line-height:20px}}
+/* Niveaux de concentration : densité d'encre (pas les couleurs des phases) */
+.lvl{font-size:14px;line-height:18px;border:2px solid var(--ink);border-radius:var(--r);padding:1px 8px 2px;white-space:nowrap}
+@media (pointer:coarse){.lvl{font-size:16px;line-height:20px}}
+.lvl-0{border-style:dashed;border-color:var(--rule);color:var(--ink-2)}
+.lvl-1{background:var(--ground);border-style:dashed}
+.lvl-2{background:var(--ground-2)}
+.lvl-3{background:var(--gray-2)}
+.lvl-4{background:var(--ink);color:var(--ground)}
+.del-s{font-size:16px;border:2px solid transparent;background:transparent;border-radius:var(--r-s);min-height:var(--hit);min-width:var(--hit);padding:0 8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.del-s svg{width:20px;height:20px}
+
+@media (hover:hover){.del-s:hover{color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}}
+.more{margin-top:14px}
+.top-causes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* Sauvegarde, synchro : rangées (texte à gauche, bouton à droite) dans un accordéon */
+.backup{display:flex;flex-direction:column;padding:0 16px 4px}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px 24px;padding:16px 0}
+.brow+.brow{border-top:2px solid var(--ground-2)}
+.brow h3{font-size:22px;line-height:28px;margin-bottom:4px}
+.brow p{margin:0;color:var(--ink-2);font-size:16px;line-height:22px;max-width:62ch}
+.brow .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+.brow form{display:flex;gap:10px;flex-wrap:wrap;grid-column:1 / -1}
+.brow form .input{flex:1 1 200px}
+@media (max-width:640px){.brow{grid-template-columns:minmax(0,1fr)}.brow .row{justify-content:flex-start}}
+.file-btn{position:relative;overflow:hidden}
+.file-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file-btn:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.err{color:var(--danger)}
+
+/* Mode zen : seul le minuteur reste (et la note rapide) */
+.dial{position:relative;align-self:center;display:flex;justify-content:center}
+.zen-btn{position:absolute;top:0;right:-6px;display:inline-flex;align-items:center;gap:6px;border:2px solid var(--ink);border-radius:32px;background:var(--ground);color:var(--ink);font-size:16px;line-height:22px;padding:4px 12px 5px 9px;min-height:var(--hit);cursor:pointer;transition:transform .12s,box-shadow .12s}
+.zen-btn svg{width:18px;height:18px}
+.zen-btn[aria-pressed="true"]{background:var(--ink);color:var(--ground)}
+@media (hover:hover){.zen-btn:hover{box-shadow:var(--sh-hard);transform:translateY(-1px)}}
+body.zen .bar,body.zen .picker,body.zen #controls,body.zen #rest-note,body.zen #nsdr-box,body.zen #settings,body.zen .panel,body.zen #view-hist,body.zen #view-notes{display:none!important}
+body.zen #view-focus{display:block!important}
+body.zen{padding-bottom:0}
+body.zen .main{grid-template-columns:minmax(0,1fr);min-height:100vh;min-height:100dvh;align-content:center;padding-block:64px 24px}
+body.zen .stage{max-width:620px;width:100%;margin-inline:auto;padding:0;gap:28px}
+body.zen .pillow{width:min(560px,92vw,calc(100vh - 250px));width:min(560px,92vw,calc(100dvh - 250px));min-width:240px}
+body.zen .zen-btn{position:fixed;top:max(16px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:5}
+body.zen .qnote{max-width:520px;width:100%;align-self:center}
+
+@media (prefers-reduced-motion:no-preference){body.zen .stage{animation:zen-in .35s cubic-bezier(.16,1,.3,1)}}
+@keyframes zen-in{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+
+/* Note rapide pendant un bloc */
+.qnote{display:flex;flex-direction:column;gap:6px}
+.qnote-row{display:flex;gap:10px}
+.qnote-row .input{flex:1;min-width:0}
+.qnote .input{border-style:dashed;border-color:var(--rule)}
+.qnote .input:focus{border:2px solid var(--ink)}
+#view-focus .qnote{max-width:460px;width:100%;align-self:center}
+.qnote-meta.flash{color:var(--ink)}
+.qnote-meta{margin:0;transition:color .4s;font-size:16px;line-height:22px;color:var(--ink-2);min-height:22px}
+.qnote-meta button{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1.5px}
+.qnote-meta button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+
+/* Onglet Notes : même grammaire que le journal (rangées séparées par un filet) */
+.tab .count{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:32px;background:var(--ink);color:var(--ground);font-size:14px;line-height:20px;text-align:center}
+.notes-view{padding-top:calc(var(--gap) + 12px);max-width:820px}
+.notes-intro{text-align:left;margin:0 0 16px;max-width:62ch}
+.notes-add{margin-bottom:16px}
+.nfilters{justify-content:flex-start;margin-bottom:16px}
+.nrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:start;border-bottom:1px solid var(--gray-2);padding:14px 4px 14px 0}
+.nrow p{margin:0;font-size:18px;line-height:24px;overflow-wrap:anywhere;white-space:pre-wrap}
+.nrow.done p{color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:1.5px}
+.nrow .jmeta{margin-top:4px}
+.nact{display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+/* Checkbox du kit : 20 px, trait 2 px, rayon 4 ; cochée = encre */
+.check{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:calc((var(--hit) - 20px)/2) 0;border:2px solid var(--ink);border-radius:4px;background:var(--ground);cursor:pointer;display:grid;place-content:center;flex:none}
+.check::before{content:"";width:10px;height:6px;border-left:2px solid var(--ground);border-bottom:2px solid var(--ground);transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.check{position:relative}
+.check::after{content:"";position:absolute;inset:calc((20px - var(--hit))/2)}
+.check:checked{background:var(--ink)}
+.check:checked::before{opacity:1}
+.nempty{border:2px dashed var(--rule);border-radius:var(--r);padding:22px;text-align:center;color:var(--ink-2);list-style:none;margin-top:4px}
+@media (max-width:560px){.nrow{grid-template-columns:auto minmax(0,1fr)}.nact{grid-column:2;justify-content:flex-start}}
+
+/* Toast du kit, style Dark : encre, rayon 8, 10/16, ombre small */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--ground);border:2px solid var(--ink);padding:10px 16px;border-radius:var(--r);box-shadow:var(--sh-s);font-size:16px;line-height:22px;opacity:0;transition:opacity .25s,transform .35s cubic-bezier(.16,1,.3,1);pointer-events:none;max-width:min(420px,calc(100vw - 32px));z-index:10}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+@keyframes plant{0%{transform:translateY(-10px) scale(1.5);opacity:0}100%{transform:none;opacity:1}}
+.pin-new{transform-box:fill-box;transform-origin:center;animation:plant .45s cubic-bezier(.16,1,.3,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="bar">
+    <h1 class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="14" fill="none" stroke="var(--ground-2)" stroke-width="7"/><path d="M20 6a14 14 0 0 1 8.2 2.7" fill="none" stroke="var(--warm)" stroke-width="5.5" stroke-linecap="round"/><path d="M28.2 8.7A14 14 0 1 1 6.8 24.8" fill="none" stroke="var(--focus)" stroke-width="5.5" stroke-linecap="round"/><circle cx="20" cy="20" r="17.5" fill="none" stroke="var(--ink)" stroke-width="2"/><circle cx="20" cy="20" r="10.5" fill="var(--ground)" stroke="var(--ink)" stroke-width="2"/><path d="M20 20v-5.5M20 20l3.6 2" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/></svg><span>Ultradien</span></h1>
+    <nav class="tabs" role="tablist" aria-label="Vues">
+      <button class="tab" role="tab" id="tab-focus" aria-selected="true" aria-controls="view-focus" tabindex="0">Concentration</button>
+      <button class="tab" role="tab" id="tab-notes" aria-selected="false" aria-controls="view-notes" tabindex="-1">Notes<span class="count num" id="notes-count" hidden></span></button>
+      <button class="tab" role="tab" id="tab-hist" aria-selected="false" aria-controls="view-hist" tabindex="-1">Historique</button>
+    </nav>
+    <!--%%INSTALLBTN%%-->
+    <button class="status" id="status" type="button" title="Sauvegarde et synchronisation"><i class="pinhead"></i><span>Chargement…</span></button>
+  </header>
+
+  <main>
+  <section id="view-focus" role="tabpanel" aria-labelledby="tab-focus">
+    <div class="main">
+      <div class="stage">
+        <h2 class="sr">Minuteur</h2>
+        <div class="picker">
+          <label for="task-pick">Tâche en cours</label>
+          <div class="picker-row"><select class="select" id="task-pick"></select><span class="seg mode-seg" id="mode-switch" role="group" aria-label="Mode de travail"></span></div>
+        </div>
+        <div class="dial">
+          <div class="pillow" id="pillow"></div>
+          <button class="zen-btn" id="zen-btn" type="button" aria-pressed="false" title="Mode zen : ne garder que le minuteur (Z)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Zen</span></button>
+        </div>
+        <p class="dial-sub" id="dial-sub"></p>
+        <p class="sr" id="live" role="status" aria-live="polite"></p>
+        <div class="controls" id="controls"></div>
+        <form class="qnote" id="qnote" autocomplete="off" hidden>
+          <label class="sr" for="qnote-in">Note rapide</label>
+          <div class="qnote-row"><input class="input" id="qnote-in" maxlength="300" placeholder="Noter sans décrocher : une tâche, une info…" enterkeyhint="done"><button class="btn quiet md" type="submit">Noter</button></div>
+          <p class="qnote-meta" id="qnote-meta"></p>
+        </form>
+        <div class="rest-note" id="rest-note" hidden>
+          <h3>Défocalisation délibérée</h3>
+          <ul>
+            <li>Lève-toi et quitte l'écran : couloir, fenêtre, eau, rangement.</li>
+            <li>Pas de téléphone, pas de lecture, pas de regard fixé de près.</li>
+            <li>Une tâche machinale, ou rien du tout : laisse l'esprit au ralenti.</li>
+          </ul>
+        </div>
+        <div class="rest-note nsdr" id="nsdr-box" hidden></div>
+        <div class="settings" id="settings"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h2>Tâches</h2>
+          <span class="meta num" id="tasks-meta"></span>
+        </div>
+        <form class="add" id="add-form" autocomplete="off">
+          <input class="input" id="add-name" placeholder="Nouvelle tâche" aria-label="Nom de la nouvelle tâche" maxlength="80">
+          <select class="select" id="add-proj" aria-label="Projet de la nouvelle tâche"></select>
+          <button class="btn md" type="submit" id="add-btn">Ajouter</button>
+        </form>
+        <form class="newproj" id="newproj-form" hidden autocomplete="off">
+          <input class="input" id="newproj-name" placeholder="Nom du projet" aria-label="Nom du nouveau projet" maxlength="40">
+          <button class="btn md" type="submit">Créer le projet</button>
+          <button class="btn quiet md" type="button" id="newproj-cancel">Annuler</button>
+        </form>
+        <div id="groups"></div>
+        <button class="ghost archived-toggle" id="archived-toggle" type="button" hidden></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
+    <div class="notes-view">
+      <section class="next-sec" id="next-sec" aria-labelledby="h-next" hidden>
+        <div class="sec-head"><h2 id="h-next">Prochaines étapes</h2><span class="meta">notées en fin de session</span></div>
+        <ul class="journal next-list" id="next-list"></ul>
+      </section>
+      <div class="sec-head"><h2 id="h-notes">Notes rapides</h2><span class="meta" id="notes-meta"></span></div>
+      <p class="hint notes-intro">Ce que tu as noté pendant tes blocs, sans décrocher : une tâche qu'on t'a confiée, une info, une idée. Coche ce qui est traité, ou fais-en une tâche.</p>
+      <form class="qnote-row notes-add" id="notes-add" autocomplete="off">
+        <label class="sr" for="notes-add-in">Nouvelle note</label>
+        <input class="input" id="notes-add-in" maxlength="300" placeholder="Ajouter une note">
+        <button class="btn md" type="submit">Noter</button>
+      </form>
+      <div class="chips nfilters" id="notes-filter" role="group" aria-label="Filtrer les notes"></div>
+      <ul class="journal notes-list" id="notes-list"></ul>
+    </div>
+  </section>
+
+  <section id="view-hist" role="tabpanel" aria-labelledby="tab-hist" hidden>
+    <div class="hist">
+      <section aria-labelledby="h-sum">
+        <h2 class="sr" id="h-sum">En bref</h2>
+        <div class="summary" id="summary"></div>
+      </section>
+      <section aria-labelledby="week-title">
+        <div class="sec-head">
+          <h2 id="week-title">Cette semaine</h2>
+          <span class="meta num" id="week-range"></span>
+          <div class="arrows"><button class="icon-btn" id="week-prev" type="button" aria-label="Semaine précédente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="icon-btn" id="week-next" type="button" aria-label="Semaine suivante"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        </div>
+        <div class="chart-box" id="chart"></div>
+        <div class="legend" id="legend"></div>
+      </section>
+      <section aria-labelledby="h-what">
+        <div class="sec-head"><h2 id="h-what">Sur quoi</h2><span class="meta num" id="what-meta"></span></div>
+        <div class="table-box"><table id="totals"></table></div>
+      </section>
+      <section aria-labelledby="h-why">
+        <div class="sec-head"><h2 id="h-why">Journal de concentration</h2><span class="meta" id="why-meta"></span></div>
+        <div class="jfilters" id="jfilters"></div>
+        <ul class="journal" id="journal"></ul>
+        <button class="ghost more" id="journal-more" type="button" hidden>Afficher plus de blocs</button>
+      </section>
+      <details class="acc" id="backup-acc">
+        <summary><span>Sauvegarde et synchronisation</span><span class="set-sum" id="last-export"></span></summary>
+        <div class="backup">
+          <!--%%SYNCUI%%-->
+          <div class="brow">
+            <div><h3>Exporter</h3><p>Un fichier avec toutes tes tâches et tous tes blocs, à garder ou à copier sur l'autre appareil (clé USB, mail, cloud).</p></div>
+            <div class="row"><button class="btn md" id="export" type="button">Exporter la sauvegarde</button></div>
+          </div>
+          <div class="brow">
+            <div><h3>Importer</h3><p>Le fichier est fusionné avec ce qui existe déjà sur cet appareil, sans doublon ni perte.</p></div>
+            <div class="row"><label class="btn md file-btn" for="import-file">Importer une sauvegarde<input type="file" id="import-file" accept=".json,application/json"></label></div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+const INKS = ["lav","aqua","butter","mauve","pista","sable"];
+const fixInk = (p, i) => { if(!INKS.includes(p.ink)) p.ink = INKS[i % INKS.length]; return p; };
+const CAPS = [5,15,30,45,60,90], WARMS = [5,7,10];
+const LS_KEY = "ultradien.v1";
+const IN_ARTIFACT = !!(window.claude && window.claude.use);
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const MIN = 60000;
+const blank = () => ({ projects:[], tasks:[], currentTaskId:null, settings:{cap:90, warm:7, ritual:true, ambient:"off", ambStop:"bloc", ambVol:50, deepBudget:120, causes:null}, mode:"deep", active:null, pause:null, chain:null, review:null, rite:null, dayEnd:null, deleted:{t:[], p:[], s:[]} });
+const normalize = () => { S.settings = Object.assign(blank().settings, S.settings || {}); S.deleted = Object.assign({t:[], p:[], s:[]}, S.deleted || {}); S.projects.forEach(fixInk); };
+/* Suppressions : les identifiants supprimés sont gardés pour que la synchro et l'import ne les fassent pas revenir */
+function unionDeleted(d){ if(!d) return; for(const k of ["t","p","s"]) S.deleted[k] = [...new Set([...(S.deleted[k] || []), ...(d[k] || [])])]; }
+function purgeDeleted(){
+  const D = S.deleted, dt = new Set(D.t), dp = new Set(D.p), ds = new Set(D.s), changed = [];
+  S.tasks = S.tasks.filter(t => !dt.has(t.id));
+  S.projects = S.projects.filter(p => !dp.has(p.id));
+  S.tasks.forEach(t => { if(t.projectId && dp.has(t.projectId)) t.projectId = null; });
+  for(const [k, l] of Object.entries(LOGS)){ const ss = l.sessions || [], keep = ss.filter(x => !ds.has(x.id) && !dt.has(x.taskId)); if(keep.length !== ss.length){ LOGS[k] = { sessions:keep }; changed.push(k); } }
+  if(S.currentTaskId && dt.has(S.currentTaskId)) S.currentTaskId = (S.tasks.find(t => !t.archived) || {}).id || null;
+  return changed;
+}
+function deleteSession(id){
+  S.deleted.s.push(id); const changed = purgeDeleted(); saveState(); for(const k of changed) persist(k, LOGS[k]);
+}
+function deleteTask(id){
+  const rs = S.review && sessionOf(S.review);
+  if((S.active && S.active.taskId === id) || (rs && rs.taskId === id)){ toast("Termine d'abord le bloc en cours sur cette tâche."); return; }
+  const name = (taskById(id) || {}).name;
+  S.deleted.t.push(id); const changed = purgeDeleted(); ui.menu = null; saveState(); for(const k of changed) persist(k, LOGS[k]); render();
+  toast(`Tâche « ${name} » supprimée, avec son temps.`);
+}
+function deleteProject(id){
+  const name = (projById(id) || {}).name;
+  S.tasks.forEach(t => { if(t.projectId === id){ t.projectId = null; touch(t); } });
+  S.deleted.p.push(id); purgeDeleted(); ui.pmenu = null; saveState(); render();
+  toast(`Projet « ${name} » supprimé. Ses tâches sont dans Sans projet.`);
+}
+/* Confirmation en deux temps : le bouton change de texte (et de nom pour le lecteur d'écran), puis revient après 5 s */
+function arm(btn, label, fn, aria){
+  if(btn.dataset.arm){ fn(); return; }
+  btn.dataset.arm = 1; const old = btn.innerHTML, oldAria = btn.getAttribute("aria-label");
+  btn.innerHTML = label; btn.classList.add("armed"); btn.setAttribute("aria-label", aria || label.replace(/<[^>]+>/g, ""));
+  setTimeout(() => { if(btn.isConnected && btn.dataset.arm){ delete btn.dataset.arm; btn.innerHTML = old; btn.classList.remove("armed"); if(oldAria) btn.setAttribute("aria-label", oldAria); else btn.removeAttribute("aria-label"); } }, 5000);
+}
+
+let S = blank(), LOGS = {}, NOTES = { items:[] };
+let db = null, userId = null, mode = "local";
+const ui = { tab:"focus", weekOffset:0, filter:"all", showArchived:false, editing:null, menu:null, sort:"total" };
+
+function loadLocal(){ try{ const raw = localStorage.getItem(LS_KEY); if(raw){ const o = JSON.parse(raw); if(o.S){ S = Object.assign(blank(), o.S); normalize(); } if(o.LOGS) LOGS = o.LOGS; if(o.NOTES && Array.isArray(o.NOTES.items)) NOTES = o.NOTES; } }catch(e){} }
+function saveLocal(){ try{ localStorage.setItem(LS_KEY, JSON.stringify({S, LOGS, NOTES})); ui.full = false; }
+  catch(e){ if(!ui.full){ ui.full = true; setTimeout(() => toast("Espace du navigateur plein : exporte une sauvegarde depuis l'Historique."), 0); } } }
+
+/* Écritures : une à la fois par document, la plus récente gagne */
+const pending = {}, inflight = {};
+let onPersist = () => {};
+function persist(docId, body){
+  saveLocal(); onPersist(docId);
+  if(mode !== "db") return;
+  pending[docId] = body;
+  if(!inflight[docId]) flush(docId);
+}
+async function flush(docId){
+  inflight[docId] = true;
+  while(pending[docId]){
+    const body = JSON.parse(JSON.stringify(pending[docId])); delete pending[docId];
+    try{ await db.doc(`data/users/${userId}/${docId}`).set(body); setStatus(); }
+    catch(e){
+      if(e && e.code === "unavailable"){ await new Promise(r=>setTimeout(r, 800 + Math.random()*800)); if(!pending[docId]) pending[docId] = body; }
+      else if(e && e.code === "quota_exceeded"){ toast("Espace en ligne plein : exporte une sauvegarde."); break; }
+      else { setStatus("err"); break; }
+    }
+  }
+  inflight[docId] = false;
+}
+const stateBody = () => ({ updAt:S.updAt||0, lastExport:S.lastExport||null, projects:S.projects, tasks:S.tasks, currentTaskId:S.currentTaskId, settings:S.settings, active:S.active, pause:S.pause, chain:S.chain||null, review:S.review||null, rite:S.rite||null, mode:S.mode||"deep", dayEnd:S.dayEnd||null, deleted:S.deleted, v:1 });
+const saveState = () => { S.updAt = Date.now(); persist("state", stateBody()); };
+const monthKey = t => { const d = new Date(t); return `log-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}`; };
+function mergeSessions(mine, theirs){
+  const map = new Map((mine || []).map(x => [x.id, x])); let changed = false;
+  for(const t of theirs || []){
+    if(!t || !t.id || !(t.ms > 0)) continue;
+    const m = map.get(t.id);
+    if(!m || (t.upd || 0) > (m.upd || 0)){ map.set(t.id, t); changed = true; }
+  }
+  return { list:[...map.values()].sort((a,b) => a.start - b.start), changed };
+}
+function addSession(sess){ const k = monthKey(sess.start); LOGS[k] = { sessions:[...((LOGS[k]||{}).sessions||[]), sess] }; persist(k, LOGS[k]); }
+const allSessions = () => Object.values(LOGS).flatMap(l => l.sessions||[]).sort((a,b)=>a.start-b.start);
+
+/* Notes rapides : prises pendant un bloc (ou depuis l'onglet Notes), gardées dans leur propre document « notes ».
+   Une note supprimée devient une marque { id, del } pour que la synchro et l'import ne la fassent pas revenir. */
+const liveNotes = () => NOTES.items.filter(n => !n.del).sort((a,b) => b.at - a.at);
+const saveNotes = () => persist("notes", NOTES);
+function mergeNotes(theirs){
+  const map = new Map(NOTES.items.map(n => [n.id, n])); let changed = false;
+  for(const t of (theirs && theirs.items) || []){ if(!t || !t.id) continue; const m = map.get(t.id); if(!m || (t.upd || 0) > (m.upd || 0)){ map.set(t.id, t); changed = true; } }
+  if(changed) NOTES = { items:[...map.values()] };
+  return changed;
+}
+function addNote(text){
+  text = String(text || "").trim().slice(0, 300); if(!text) return null;
+  const a = S.active, n = touch({ id:uid(), text, at:Date.now(), taskId:a ? a.taskId : (S.rite || S.review ? S.currentTaskId : null), sid:a ? a.id : null, done:false });
+  NOTES.items.push(n); saveNotes(); return n;
+}
+const noteById = id => NOTES.items.find(n => n.id === id && !n.del);
+function setNoteDone(id, done){ const n = noteById(id); if(!n) return; n.done = done; touch(n); saveNotes(); }
+function deleteNote(id){ const i = NOTES.items.findIndex(n => n.id === id); if(i < 0) return; NOTES.items[i] = touch({ id, del:true }); saveNotes(); }
+function noteToTask(id){
+  const n = noteById(id); if(!n) return;
+  const from = taskById(n.taskId), pid = from && projById(from.projectId) ? from.projectId : null;
+  const t = touch({ id:uid(), name:n.text.split("\n")[0].slice(0, 80), projectId:pid, created:Date.now(), archived:false });
+  S.tasks.push(t); n.done = true; n.taskMade = t.id; touch(n); saveState(); saveNotes();
+  return { t, p:projById(pid) };
+}
+
+/* Dérivés */
+const projById = id => S.projects.find(p=>p.id===id);
+const taskById = id => S.tasks.find(t=>t.id===id);
+const inkOf = pid => { const p = projById(pid); return p ? p.ink : "none"; };
+function weekStart(off=0){ const d = new Date(); d.setHours(0,0,0,0); d.setDate(d.getDate() - (d.getDay()+6)%7 + off*7); return d.getTime(); }
+function totals(){
+  const out = {}, ws = weekStart(0);
+  for(const s of allSessions()){
+    const o = out[s.taskId] || (out[s.taskId] = {total:0, week:0, blocks:0, recenters:0});
+    o.total += s.ms; o.blocks++; o.recenters += (s.recenters||0); if(s.focus){ o.focus = (o.focus||0) + s.focus; o.rated = (o.rated||0) + 1; } if(s.start >= ws) o.week += s.ms;
+  }
+  return out;
+}
+function fmt(ms){ const m = Math.round(ms/MIN); if(m < 60) return `${m} min`; const h = Math.floor(m/60), r = m%60; return r ? `${h} h ${String(r).padStart(2,"0")}` : `${h} h`; }
+function clock(ms){ const s = Math.max(0, Math.floor(ms/1000)); return `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`; }
+
+/* Son */
+let actx = null;
+function unlockAudio(){ try{ if(!actx) actx = new (window.AudioContext||window.webkitAudioContext)(); if(actx.state==="suspended") actx.resume(); }catch(e){} }
+function chime(kind){
+  if(!actx) return;
+  const notes = kind==="warm" ? [659.25, 987.77] : kind==="end" ? [523.25, 659.25, 783.99] : [783.99, 659.25, 523.25];
+  const t0 = actx.currentTime + .05;
+  notes.forEach((f,i)=>{ const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = f;
+    const t = t0 + i*.28; g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.16,t+.02); g.gain.exponentialRampToValueAtTime(.0008,t+1.6);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t+1.7); });
+}
+
+/* Actions — une « série » cumule les blocs enchaînés sans vraie pause ; la défocalisation arrive au plus tard à 90 min de série */
+const touch = o => { o.upd = Date.now(); return o; };
+const SERIES_MAX = 90, RITE_MS = 45000;
+const RATINGS = ["Dispersée", "Correcte", "Concentrée", "En flow"];
+const seriesMs = () => S.chain ? S.chain.ms : 0;
+const pauseMinutes = total => total < 20*MIN ? 5 : Math.min(30, Math.max(10, Math.round(total/MIN/3)));
+const canChain = r => r && r.ms < 20*MIN && r.total < (SERIES_MAX - 5)*MIN;
+/* Mode léger : chrono libre, pause = 1/4 du temps travaillé (ratio des pauses systématiques de Biwer et al., 2023) */
+const flowBreak = ms => Math.min(30, Math.max(2, Math.round(ms/MIN/4)));
+const modeOf = s => s.mode || "deep";
+function dayTotals(){
+  const d0 = new Date(); d0.setHours(0,0,0,0);
+  const ss = allSessions().filter(s => s.start >= d0.getTime());
+  const deep = ss.filter(s => modeOf(s) === "deep").reduce((a,s) => a + s.ms, 0), light = ss.filter(s => modeOf(s) === "light").reduce((a,s) => a + s.ms, 0);
+  return { deep, light, blocks:ss.length };
+}
+function setMode(m){ S.mode = m; saveState(); renderPillow(); renderControls(); }
+function startLight(){
+  S.pause = null; S.rite = null; S.review = null; S.chain = null; S.dayEnd = null;
+  S.active = { id:uid(), taskId:S.currentTaskId, start:Date.now(), light:true, cap:0, warm:0, base:0, recenters:[], longChimed:false };
+  ambient.blockStart(); saveState(); render();
+}
+function lightPause(){
+  const a = S.active; if(!a || !a.light) return;
+  const end = Date.now(), ms = end - a.start; S.active = null; ambient.stop();
+  if(ms < MIN){ toast("Moins d'une minute : non enregistré."); saveState(); render(); return; }
+  addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, mode:"light" });
+  const mins = flowBreak(ms);
+  S.pause = { start:end, minutes:mins, chimed:false, nsdr:false, nsdrHidden:false, light:true, rev:{ sid:a.id, month:monthKey(a.start), rating:null } };
+  setZen(false, true);
+  saveState(); render(); toast(`${fmt(ms)} de travail léger : pause de ${mins} min, calculée sur ton temps.`);
+}
+function endDay(){
+  const a = S.active;
+  if(a && a.light){ const end = Date.now(), ms = end - a.start; if(ms >= MIN) addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, mode:"light" }); }
+  else if(a){ const end = Math.min(Date.now(), a.start + a.cap*MIN), ms = end - a.start; if(ms >= MIN) addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, cap:a.cap, mode:"deep", chained:(a.base||0) > 0 }); }
+  S.active = null; S.rite = null; S.review = null; S.pause = null; S.chain = null; ambient.stop(); nsdrAudio.stop();
+  S.dayEnd = { at:Date.now(), closed:false }; setZen(false, true); saveState(); render();
+}
+function closeDay(){
+  const t = taskById(S.currentTaskId), v = ($("#next-step") || {}).value;
+  if(t && v !== undefined){ const n = v.trim(); if(n !== (t.next || "")){ t.next = n; touch(t); } }
+  S.dayEnd = Object.assign({}, S.dayEnd, { closed:true }); saveState(); render(); toast(t && t.next ? "Session close. Ta prochaine étape est notée sur la tâche et dans l'onglet Notes." : "Session close.");
+}
+function beginBlock(){
+  if(!S.currentTaskId){ toast("Choisis ou crée d'abord une tâche."); $("#add-name").focus(); return; }
+  unlockAudio(); S.dayEnd = null;
+  if(S.mode === "light") return startLight();
+  if(S.settings.ritual !== false && !S.chain){ S.pause = null; S.review = null; S.rite = { start:Date.now() }; saveState(); render(); return; }
+  startBlock();
+}
+function startBlock(){
+  if(!S.currentTaskId) return;
+  unlockAudio();
+  const base = seriesMs(), left = Math.floor(SERIES_MAX - base/MIN);
+  const cap = Math.max(1, Math.min(S.settings.cap, left));
+  const warm = (base > 0 || cap <= 15) ? 0 : Math.min(S.settings.warm, Math.floor(cap/3));
+  S.pause = null; S.rite = null; S.review = null;
+  S.active = { id:uid(), taskId:S.currentTaskId, start:Date.now(), cap, warm, base, recenters:[], warmChimed:false };
+  ambient.blockStart();
+  saveState(); render();
+}
+function recenter(){
+  if(!S.active) return;
+  S.active.recenters.push(Date.now() - S.active.start);
+  fresh.pin = S.active.recenters.length;
+  saveState(); renderPillow(); renderControls();
+  toast(`Recentrage ${S.active.recenters.length} : une épingle de plus, reviens au fil.`);
+}
+function endBlock(auto=false){
+  const a = S.active; if(!a) return;
+  const end = Math.min(Date.now(), a.start + a.cap*MIN), ms = end - a.start;
+  S.active = null; ambient.stop();
+  if(ms < MIN){ toast("Bloc de moins d'une minute : non enregistré."); saveState(); render(); return; }
+  const sess = { id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, cap:a.cap, chained:(a.base||0) > 0, mode:"deep" };
+  addSession(sess);
+  const total = (a.base || 0) + ms;
+  S.chain = { ms:total };
+  S.review = { sid:a.id, month:monthKey(a.start), ms, total, end, auto, rating:null };
+  setZen(false, true);
+  if(auto) chime("end");
+  saveState(); render();
+}
+const currentReview = () => S.review || (S.pause && S.pause.rev) || null;
+const sessionOf = r => { const log = LOGS[r.month]; return log && (log.sessions||[]).find(x => x.id === r.sid); };
+function noteBlock(text){
+  const r = currentReview(); if(!r) return;
+  const s = sessionOf(r), t = String(text || "").trim().slice(0, 200);
+  if(!s || (s.note || "") === t) return;
+  if(t) s.note = t; else delete s.note;
+  s.upd = Date.now(); persist(r.month, LOGS[r.month]); if(ui.tab === "hist") renderHist();
+}
+function rateBlock(n){
+  const r = currentReview(); if(!r) return;
+  r.rating = r.rating === n ? null : n;
+  const log = LOGS[r.month], s = log && (log.sessions||[]).find(x => x.id === r.sid);
+  if(s){ if(r.rating) s.focus = r.rating; else delete s.focus; s.upd = Date.now(); persist(r.month, LOGS[r.month]); }
+  saveState(); renderControls();
+}
+function discardReview(){
+  const r = S.review; if(!r) return;
+  deleteSession(r.sid);
+  const left = (S.chain ? S.chain.ms : 0) - r.ms; S.chain = left > 0 ? { ms:left } : null;
+  S.review = null; saveState(); render(); toast("Bloc supprimé : il ne compte plus dans tes statistiques.");
+}
+function chainNext(){ if(!canChain(S.review)) return; startBlock(); }
+function takePause(){
+  const r = S.review, total = r ? r.total : seriesMs();
+  S.pause = { start:r ? r.end : Date.now(), minutes:pauseMinutes(total), chimed:false, nsdr:total >= 30*MIN, nsdrHidden:false };
+  S.review = null; S.chain = null;
+  saveState(); render();
+}
+function cancelBlock(){ S.active = null; ambient.stop(); saveState(); render(); toast("Bloc annulé, rien n'a été enregistré."); }
+function cancelRite(){ S.rite = null; saveState(); render(); }
+function stopPause(){ endDay(); }
+function extendPause(){ if(!S.pause) return; S.pause.minutes = Math.min(45, S.pause.minutes + 5); S.pause.chimed = false; saveState(); render(); }
+function addProject(name){
+  name = name.trim(); if(!name) return null;
+  const ex = S.projects.find(p=>p.name.toLowerCase()===name.toLowerCase()); if(ex) return ex.id;
+  const p = touch({ id:uid(), name, ink:INKS[S.projects.length % INKS.length] });
+  S.projects.push(p); return p.id;
+}
+function addTask(name, projectId){
+  name = name.trim(); if(!name) return;
+  const t = touch({ id:uid(), name, projectId:projectId||null, created:Date.now(), archived:false });
+  S.tasks.push(t); if(!S.active) S.currentTaskId = t.id;
+  saveState(); render(); toast(`Tâche « ${name} » ajoutée.`);
+}
+
+/* Son d'ambiance : bruit brun ou battements binauraux à 40 Hz, générés sur place (fonctionne hors ligne) */
+const ambient = (() => {
+  let nodes = null, timer = null;
+  // Bruit brun bouclable sans couture : on génère un peu plus long, puis on fond la fin dans le début
+  // (fondu à puissance constante) pour que le dernier échantillon enchaîne exactement sur le premier.
+  let cached = null;
+  function brownBuffer(){
+    if(cached && cached.sampleRate === actx.sampleRate) return cached;
+    const sr = actx.sampleRate, len = sr*30, F = sr*3, buf = actx.createBuffer(2, len, sr);
+    for(let ch=0; ch<2; ch++){ const a = new Float32Array(len + F); let last = 0, mean = 0;
+      for(let i=0; i<len + F; i++){ const w = Math.random()*2 - 1; last = (last + .02*w)/1.02; a[i] = last*3.2; mean += a[i]; }
+      mean /= len + F; for(let i=0; i<len + F; i++) a[i] -= mean;
+      const d = buf.getChannelData(ch);
+      for(let i=0; i<len; i++) d[i] = a[i];
+      for(let i=0; i<F; i++){ const t = i/F; d[i] = a[i]*Math.sqrt(t) + a[len + i]*Math.sqrt(1 - t); } }
+    return cached = buf;
+  }
+  function start(kind){
+    stop(); if(!actx || kind === "off") return;
+    const vol = (S.settings.ambVol ?? 50)/100, out = actx.createGain(); out.gain.value = 0; out.connect(actx.destination);
+    out.gain.linearRampToValueAtTime(vol*.5, actx.currentTime + 1.5);
+    const srcs = [];
+    const noise = actx.createBufferSource(); noise.buffer = brownBuffer(); noise.loop = true;
+    const ng = actx.createGain(); ng.gain.value = kind === "brown" ? 1 : .25; noise.connect(ng).connect(out); noise.start(); srcs.push(noise);
+    if(kind === "b40"){
+      const merger = actx.createChannelMerger(2), tg = actx.createGain(); tg.gain.value = .35;
+      [[200,0],[240,1]].forEach(([f,ch]) => { const o = actx.createOscillator(); o.frequency.value = f; o.connect(merger, 0, ch); o.start(); srcs.push(o); });
+      merger.connect(tg).connect(out);
+    }
+    nodes = { out, srcs };
+  }
+  function stop(){
+    clearTimeout(timer); timer = null;
+    if(!nodes) return; const n = nodes; nodes = null;
+    try{ n.out.gain.cancelScheduledValues(actx.currentTime); n.out.gain.setTargetAtTime(0, actx.currentTime, .3); setTimeout(() => n.srcs.forEach(s => { try{ s.stop(); }catch(e){} }), 1500); }catch(e){}
+  }
+  function blockStart(){
+    const k = S.settings.ambient || "off"; if(k === "off") return;
+    start(k);
+    if(S.settings.ambStop === "5") timer = setTimeout(stop, 5*MIN);
+  }
+  return { start, stop, blockStart, playing:() => !!nodes, setVolume(v){ if(nodes) nodes.out.gain.setTargetAtTime(v/100*.5, actx.currentTime, .2); } };
+})();
+
+/* Séance NSDR : fichier audio choisi une fois et gardé sur cet appareil (jamais envoyé en ligne) */
+const media = (() => {
+  const open = () => new Promise((res, rej) => { const r = indexedDB.open("ultradien-media", 1); r.onupgradeneeded = () => r.result.createObjectStore("files"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
+  const tx = async (mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction("files", mode), st = t.objectStore("files"), q = fn(st); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); }); };
+  return { get:k => tx("readonly", st => st.get(k)), put:(k, v) => tx("readwrite", st => st.put(v, k)), del:k => tx("readwrite", st => st.delete(k)) };
+})();
+const nsdrAudio = (() => {
+  const el = document.createElement("audio"); el.preload = "metadata"; document.body.appendChild(el);
+  let url = null, info = null, loaded = false;
+  async function load(){
+    try{ const rec = await media.get("nsdr"); if(rec && rec.blob){ if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(rec.blob); el.src = url; info = { name:rec.name, size:rec.blob.size }; } else info = null; }catch(e){ info = null; }
+    if(!info && !IN_ARTIFACT && window.ULTRADIEN_CONFIG && /^https?:$/.test(location.protocol)){
+      try{ const r = await fetch("audio/nsdr.mp3"); if(r.ok){ const b = await r.blob(); if(url) URL.revokeObjectURL(url); url = URL.createObjectURL(b); el.src = url; info = { name:"Séance NSDR intégrée à l'appli", size:b.size, builtin:true }; } }catch(e){}
+    }
+    loaded = true;
+  }
+  async function save(file){ await media.put("nsdr", { blob:file, name:file.name }); await load(); }
+  async function remove(){ stop(); await media.del("nsdr"); if(url) URL.revokeObjectURL(url); url = null; el.removeAttribute("src"); info = null; }
+  function stop(){ try{ el.pause(); el.currentTime = 0; }catch(e){} }
+  el.addEventListener("timeupdate", () => { const p = $("#nsdr-prog"), t = $("#nsdr-time"); if(p && el.duration) p.value = el.currentTime/el.duration*100; if(t) t.textContent = `${clock(el.currentTime*1000)} / ${clock((el.duration||0)*1000)}`; });
+  el.addEventListener("play", () => renderNsdr()); el.addEventListener("pause", () => renderNsdr()); el.addEventListener("ended", () => { renderNsdr(); chime("rest"); });
+  return { el, load, save, remove, stop, info:() => info, ready:() => loaded };
+})();
+function nsdrPicker(id, label, cls = "btn md"){ return `<label class="${cls} file-btn" for="${id}">${label}<input type="file" id="${id}" accept="audio/*,.mp3"></label>`; }
+function bindNsdrPicker(id){ const inp = document.getElementById(id); if(!inp) return; inp.onchange = async e => { const f = e.target.files[0]; e.target.value = ""; if(!f) return;
+  if(!/^audio\//.test(f.type) && !/\.mp3$/i.test(f.name)){ toast("Choisis un fichier audio (MP3)."); return; }
+  try{ await nsdrAudio.save(f); toast("Audio NSDR enregistré sur cet appareil."); renderNsdr(); renderControls(); }catch(err){ toast("Impossible d'enregistrer l'audio sur cet appareil (espace insuffisant ?)."); } }; }
+function renderNsdr(){
+  const box = $("#nsdr-box"); if(!box) return;
+  const pz = S.pause, el = nsdrAudio.el, playing = !el.paused && !el.ended;
+  if(!pz || !pz.nsdr || pz.nsdrHidden){ box.hidden = true; box.innerHTML = ""; if(!pz) nsdrAudio.stop(); return; }
+  box.hidden = false;
+  const info = nsdrAudio.info();
+  box.innerHTML = `<h3>Séance NSDR, en option</h3>
+    <p>Allongé ou assis, yeux fermés : 11 min de repos profond guidé. Huberman la conseille dans l'heure qui suit un long bloc.</p>
+    ${info ? `<div class="player"><button class="btn md" id="nsdr-play" type="button">${playing ? ICON.pauseI : ICON.play}${playing ? "Pause" : (el.currentTime > 0 ? "Reprendre" : "Lancer la séance")}</button>
+        <input type="range" id="nsdr-prog" min="0" max="100" step=".1" value="${el.duration ? el.currentTime/el.duration*100 : 0}" aria-label="Avancement de la séance"><span class="num" id="nsdr-time">${clock(el.currentTime*1000)} / ${el.duration ? clock(el.duration*1000) : "11:00"}</span></div>`
+      : `<p class="muted">Choisis une fois le fichier MP3 de la séance : il reste sur cet appareil, même hors ligne.</p><div class="row">${nsdrPicker("nsdr-file", "Choisir le fichier audio")}</div>`}
+    <button class="link-btn" id="nsdr-skip" type="button" style="align-self:flex-start">Pas cette fois</button>`;
+  const play = $("#nsdr-play");
+  if(play) play.onclick = () => { if(el.paused){ el.play().catch(() => toast("Lecture impossible : touche à nouveau le bouton.")); const need = Math.ceil((Date.now() - pz.start)/MIN + (el.duration || 660)/60 - el.currentTime/60); if(pz.minutes < need){ pz.minutes = Math.min(60, need); pz.chimed = false; saveState(); renderPillow(); } } else el.pause(); };
+  const prog = $("#nsdr-prog"); if(prog) prog.oninput = () => { if(el.duration) el.currentTime = prog.value/100*el.duration; };
+  bindNsdrPicker("nsdr-file");
+  $("#nsdr-skip").onclick = () => { nsdrAudio.stop(); pz.nsdrHidden = true; saveState(); renderNsdr(); };
+}
+
+/* Cadran : anneau gris (barre de progression du kit), surligné au pastel de la phase */
+const fresh = { pin:0 }, last = { phase:"", bg:"", running:null };
+function renderPillow(){
+  const now = Date.now(), a = S.active, pz = S.pause, C = 190;
+  let total, doneMin, warmMin = 0, phase, col = "none", big, sub, pins = [], cursor = false;
+  const r = S.review, de = S.dayEnd, t0 = taskById(S.currentTaskId);
+  if(a && a.light){
+    const el = now - a.start;
+    total = 60; doneMin = Math.min(60, el/MIN); col = "lite"; cursor = true;
+    phase = "Travail léger"; big = clock(el);
+    sub = el >= 90*MIN ? "Plus de 90 min : pense à faire une vraie pause." : `Chrono libre. Pause méritée si tu t'arrêtes maintenant : ${flowBreak(el)} min.`;
+    pins = a.recenters.map(t => Math.min(60, t/MIN));
+    document.title = `${clock(el)} · Léger — Ultradien`;
+  } else if(de && !de.closed && !a && !S.rite){
+    const d = dayTotals(); total = 30; doneMin = 0;
+    phase = "Session terminée"; col = "rest"; big = fmt(d.deep + d.light);
+    sub = `Aujourd'hui, dont ${fmt(d.deep)} en profond et ${fmt(d.light)} en léger, sur ${d.blocks} bloc${d.blocks > 1 ? "s" : ""}.`;
+    document.title = "Session terminée — Ultradien";
+  } else if(S.rite){
+    const el = Math.min(RITE_MS, now - S.rite.start), left = RITE_MS - el;
+    total = RITE_MS/MIN; doneMin = el/MIN; col = "rite"; cursor = true;
+    phase = "Rituel d'entrée"; big = clock(left + 999);
+    sub = "Fixe un point devant toi, regard posé. Téléphone hors de portée.";
+    document.title = `${clock(left + 999)} · Rituel — Ultradien`;
+  } else if(a){
+    const base = (a.base || 0)/MIN, el = now - a.start;
+    total = base + a.cap; doneMin = Math.min(total, base + el/MIN); warmMin = a.warm; cursor = true;
+    const inWarm = el < a.warm*MIN;
+    phase = inWarm ? "Échauffement" : "Concentration"; col = inWarm ? "warm" : "focus";
+    big = clock(el);
+    sub = inWarm ? `Normal de flotter au début. Concentration dans ${Math.ceil((a.warm*MIN-el)/MIN)} min.`
+      : base ? `Série : ${fmt(a.base + el)} sur ${SERIES_MAX} min. Tu peux t'arrêter avant.`
+      : `Plafond dans ${Math.ceil((a.cap*MIN-el)/MIN)} min. Tu peux t'arrêter avant.`;
+    pins = a.recenters.map(t => base + t/MIN);
+    document.title = `${clock(a.cap*MIN-el)} · ${phase} — Ultradien`;
+  } else if(r){
+    total = SERIES_MAX; doneMin = Math.min(SERIES_MAX, r.total/MIN); col = "focus"; cursor = true;
+    phase = "Bloc terminé"; big = clock(r.ms);
+    sub = canChain(r) ? `Série : ${fmt(r.total)}. Enchaîne si ça coule, sinon pause.` : `Série : ${fmt(r.total)}. Place à la défocalisation.`;
+    document.title = "Bloc terminé — Ultradien";
+  } else if(pz){
+    total = pz.minutes; const el = now - pz.start; doneMin = Math.min(total, el/MIN); col = "rest"; cursor = true;
+    const over = el >= pz.minutes*MIN;
+    phase = over ? "Pause terminée" : "Défocalisation";
+    big = over ? "0:00" : clock(pz.minutes*MIN - el);
+    sub = over ? "Prêt pour un nouveau bloc." : pz.light ? `Pause de ${pz.minutes} min, calculée sur ton temps de travail.` : `Pause de ${pz.minutes} min, loin de l'écran.`;
+    document.title = over ? "Pause terminée — Ultradien" : `${big} · Pause — Ultradien`;
+  } else {
+    const d = dayTotals(), budget = S.settings.deepBudget || 120;
+    total = S.settings.cap; doneMin = 0; warmMin = !t0 || total <= 15 ? 0 : S.settings.warm;
+    phase = t0 ? "Prêt" : "Aucune tâche"; big = `${S.settings.cap}:00`;
+    if(S.mode === "light"){ total = 60; warmMin = 0; big = "0:00"; phase = t0 ? "Prêt, mode léger" : "Aucune tâche"; }
+    sub = !t0 ? "Ajoute une tâche pour commencer."
+      : t0.next ? `Reprise : ${esc(t0.next)}`
+      : S.mode === "light" ? "Chrono libre : la pause se calcule quand tu t'arrêtes."
+      : d.deep >= budget*MIN ? `Budget profond atteint (${fmt(d.deep)}). Passe en mode léger ?`
+      : total <= 15 ? `Démarrage doux : ${total} min, sans échauffement. L'important est de commencer.`
+      : `Bloc de ${total} min au plus. Profond aujourd'hui : ${fmt(d.deep)} sur ${fmt(budget*MIN)}.`;
+    document.title = "Ultradien";
+  }
+  // On n'écrit dans la page que ce qui change : couleur de phase, mode « bloc en cours », annonce au lecteur d'écran
+  const bg = col === "none" ? "#D8D8D8" : `var(--${col})`;
+  if(bg !== last.bg){ document.documentElement.style.setProperty("--phase-bg", bg); last.bg = bg; }
+  const running = !!(a || S.rite);
+  if(running !== last.running){ document.body.classList.toggle("is-running", running); last.running = running; }
+  if(phase !== last.phase){ if(last.phase) $("#live").textContent = phase; last.phase = phase; }
+  // Cadran dessiné à la main : deux traits de feutre, surlignage pastel pour le temps écoulé
+  const R0 = 120, R1 = 158, RM = (R0 + R1)/2, BW = R1 - R0 - 8;
+  let seed = 11; const rnd = () => (seed = (seed*16807) % 2147483647) / 2147483647;
+  const xy = (r, m) => { const a = (m/total)*2*Math.PI; return [C + r*Math.sin(a), C - r*Math.cos(a)]; };
+  const f1 = v => v.toFixed(1);
+  const sketch = (r, j) => { let d = ""; const n = 40, o = rnd()*.4; for(let i=0; i<=n+1; i++){ const a = (i/n)*2*Math.PI + o, rr = r + (rnd() - .5)*j; d += `${i ? "L" : "M"}${f1(C + rr*Math.sin(a))} ${f1(C - rr*Math.cos(a))} `; } return d; };
+  const arc = (r, m0, m1) => {
+    if(m1 - m0 <= 0) return "";
+    if(m1 - m0 >= total - .001){ const [x0,y0] = xy(r, 0), [xh,yh] = xy(r, total/2); return `M${f1(x0)} ${f1(y0)} A${r} ${r} 0 1 1 ${f1(xh)} ${f1(yh)} A${r} ${r} 0 1 1 ${f1(x0)} ${f1(y0)}`; }
+    const [x0,y0] = xy(r, m0), [x1,y1] = xy(r, m1);
+    return `M${f1(x0)} ${f1(y0)} A${r} ${r} 0 ${(m1 - m0) > total/2 ? 1 : 0} 1 ${f1(x1)} ${f1(y1)}`;
+  };
+  const mark = (d, c, w, extra = "") => d ? `<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" ${extra}/>` : "";
+  let svg = `<defs><pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="7" stroke="var(--ink)" stroke-width="1.3" opacity=".45"/></pattern></defs>`;
+  svg += `<circle cx="${C}" cy="${C}" r="${RM}" fill="none" stroke="var(--ground-2)" stroke-width="${R1 - R0}"/>`;
+  // zone d'échauffement prévue : hachures
+  if(warmMin > 0) svg += mark(arc(RM, 0, warmMin), "warm", BW, 'style="opacity:var(--plan-op)"') + `<path d="${arc(RM, 0, warmMin)}" fill="none" stroke="url(#hatch)" stroke-width="${BW}"/>`;
+  // surlignage du temps écoulé
+  if(doneMin > 0){
+    const w = Math.min(doneMin, warmMin);
+    if(w > 0) svg += mark(arc(RM, 0, w), "warm", BW);
+    if(doneMin > w) svg += mark(arc(RM, w, doneMin), col === "none" ? "gray-2" : col, BW);
+  }
+  svg += `<path d="${sketch(R1, 1.2)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+  svg += `<path d="${sketch(R0, 1)}" fill="none" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>`;
+  // graduations toutes les 5 min (plus longues au quart d'heure)
+  for(let m=5; m<total; m+=5){ const bigT = m % 15 === 0, [xa,ya] = xy(R1 + 6, m), [xb,yb] = xy(R1 + (bigT ? 17 : 12), m);
+    svg += `<line x1="${f1(xa + (rnd()-.5))}" y1="${f1(ya)}" x2="${f1(xb)}" y2="${f1(yb + (rnd()-.5))}" stroke="var(--ink)" stroke-width="${bigT ? 2.2 : 1.6}" stroke-linecap="round"/>`; }
+  { const [x0,y0] = xy(R1 + 4, 0), [x1,y1] = xy(R1 + 22, 0); svg += `<line x1="${f1(x0)}" y1="${f1(y0)}" x2="${f1(x1)}" y2="${f1(y1)}" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round"/>`; }
+  // curseur : bouton du Toggle du kit (cerclé 2 px, ombre 0 2 4 à 8 %)
+  if(cursor){ const [x,y] = xy(RM, Math.min(doneMin, total)); svg += `<circle cx="${f1(x)}" cy="${f1(y+2)}" r="13" fill="#000" opacity=".08"/><circle cx="${f1(x)}" cy="${f1(y)}" r="12" fill="var(--ground)" stroke="var(--ink)" stroke-width="2"/>`; }
+  // recentrages : petits drapeaux roses à l'intérieur du cadran
+  pins.forEach((m,i) => { const [x,y] = xy(R0 - 14, Math.min(total, m)), [x2,y2] = xy(R0 + 2, Math.min(total, m));
+    svg += `<g class="${i+1===fresh.pin ? "pin-new" : ""}"><line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="var(--pin)" stroke="var(--ink)" stroke-width="2"/></g>`; });
+  fresh.pin = 0;
+  const digits = String(big).replace(/\d/g, d => `<span class="d">${d}</span>`);
+  $("#pillow").innerHTML = `<svg viewBox="0 0 380 380" aria-hidden="true" focusable="false">${svg}</svg>
+    <div class="center"><div class="clock num${/\s/.test(big) ? " small" : ""}">${digits}</div><div class="phase">${phase}</div></div>`;
+  const ds = $("#dial-sub"); if(ds.dataset.h !== sub){ ds.dataset.h = sub; ds.innerHTML = sub; }
+}
+
+const ICON = {
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="7" r="4" fill="currentColor"/><path d="M12 11v10"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+  more:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>',
+  next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>',
+  pauseI:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>',
+};
+
+/* Bilan d'un bloc : niveau de concentration, causes de décrochage (comptées dans l'historique), note libre */
+const DEFAULT_CAUSES = ["Téléphone", "Mails, messages", "Collègue", "Fatigue", "Faim", "Bruit", "Pensées qui s'éparpillent", "Tâche floue"];
+/* « Autre » est toujours proposée en dernier et ne se retire pas ; les causes personnelles s'ajoutent avant elle */
+const OTHER = "Autre";
+const ownCauses = () => (Array.isArray(S.settings.causes) ? S.settings.causes : DEFAULT_CAUSES).filter(c => c !== OTHER);
+const causesList = () => [...ownCauses(), OTHER];
+function addCause(name){
+  name = String(name || "").trim().slice(0, 30); if(!name) return null;
+  const ex = causesList().find(c => c.toLowerCase() === name.toLowerCase()); if(ex) return ex;
+  S.settings.causes = [...ownCauses(), name]; saveState(); return name;
+}
+function toggleCause(c, on){
+  const r = currentReview(); if(!r) return; const s = sessionOf(r); if(!s) return;
+  const set = new Set(s.causes || []); if(on === undefined ? !set.has(c) : on) set.add(c); else set.delete(c);
+  if(set.size) s.causes = [...set]; else delete s.causes;
+  s.upd = Date.now(); persist(r.month, LOGS[r.month]);
+}
+function rateUI(r, q){
+  const s = sessionOf(r) || {}, mine = new Set(s.causes || []);
+  const open = ui.moreOpen === r.sid || (r.rating && r.rating <= 2) || !!s.note || mine.size;
+  const list = [...causesList(), ...[...mine].filter(c => !causesList().includes(c))];
+  return `<div class="review-q" id="rq">${q}</div>
+    <div class="rating" role="group" aria-labelledby="rq">${RATINGS.map((l,i)=>`<button type="button" class="chip" data-rate="${i+1}" aria-pressed="${r.rating===i+1}">${l}</button>`).join("")}</div>
+    ${open ? `<div class="review-more">
+      <div class="cause-row" role="group" aria-labelledby="cause-l"><span class="field-label" id="cause-l">Ce qui t'a fait décrocher <span class="muted">(facultatif)</span></span>
+        <div class="chips">${list.map(c => `<button type="button" class="chip tag" data-cause="${esc(c)}" aria-pressed="${mine.has(c)}">${esc(c)}</button>`).join("")}
+        ${ui.addCause === r.sid ? `<input class="input" id="cause-new" maxlength="30" placeholder="Nouvelle cause, puis Entrée" aria-label="Nouvelle cause" style="width:auto;flex:1 1 180px;min-height:var(--hit);padding:6px 12px">`
+          : `<button type="button" class="chip tag" id="cause-add">${ICON.plus}Nouvelle cause</button>`}</div></div>
+      <div class="note-row"><label class="field-label" for="b-note">Note perso <span class="muted">(facultatif)</span></label>
+        <input class="input" id="b-note" maxlength="200" autocomplete="off" placeholder="Ce qui a aidé ou gêné ta concentration" value="${esc(s.note || "")}"></div></div>`
+      : `<button type="button" class="link-btn" id="b-more">${ICON.plus}Noter une cause de décrochage ou un commentaire</button>`}`;
+}
+function wireRate(c){
+  c.querySelectorAll("[data-rate]").forEach(b => b.onclick = () => rateBlock(+b.dataset.rate));
+  const r = currentReview(), op = c.querySelector("#b-more");
+  if(op) op.onclick = () => { ui.moreOpen = r.sid; renderControls(); const f = c.querySelector("[data-cause]"); if(f) f.focus(); };
+  c.querySelectorAll("[data-cause]").forEach(b => b.onclick = () => { toggleCause(b.dataset.cause); renderControls(); });
+  const ad = c.querySelector("#cause-add"); if(ad) ad.onclick = () => { ui.addCause = r.sid; renderControls(); const i = $("#cause-new"); if(i) i.focus(); };
+  const ni = c.querySelector("#cause-new");
+  if(ni){ ni.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); const n = addCause(ni.value); if(n) toggleCause(n, true); ui.addCause = null; renderControls(); const b = $(`[data-cause="${CSS.escape(n || "")}"]`); if(b) b.focus(); }
+      if(e.key === "Escape"){ ui.addCause = null; renderControls(); } }; }
+  const n = c.querySelector("#b-note");
+  if(n){ n.onchange = () => noteBlock(n.value); n.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); n.blur(); } }; }
+}
+function renderQnote(){
+  { const i = $("#qnote-in"), ph = innerWidth < 480 ? "Une tâche, une info…" : "Noter sans décrocher : une tâche, une info…"; if(i.placeholder !== ph) i.placeholder = ph; }
+  const f = $("#qnote"), running = !!(S.active || S.rite), show = ui.zen || (running && ui.tab === "focus");
+  if(f.hidden === show) f.hidden = !show;
+  const sid = S.active ? S.active.id : null, n = sid ? liveNotes().filter(x => x.sid === sid).length : 0, meta = $("#qnote-meta");
+  const html = n ? `${n} note${n > 1 ? "s" : ""} pendant ce bloc · <button type="button" id="qnote-see">les voir</button>` : running ? "Entrée pour enregistrer : la note t'attendra dans l'onglet Notes." : "";
+  if(meta.dataset.h !== html){ if(meta.dataset.h && n){ meta.classList.add("flash"); setTimeout(() => meta.classList.remove("flash"), 900); } meta.dataset.h = html; meta.innerHTML = html; const b = $("#qnote-see"); if(b) b.onclick = () => { setZen(false); showTab("notes", true); }; }
+}
+function renderControls(){
+  { const n = document.activeElement && document.activeElement.id === "b-note" ? document.activeElement : null; if(n) noteBlock(n.value); }
+  const c = $("#controls"), r = S.review;
+  const row = (main, sec = "") => `<div class="controls">${main}</div>${sec ? `<div class="controls">${sec}</div>` : ""}`;
+  const stopBtn = `<button class="btn md" id="b-stop" type="button">${ICON.stop}Terminer la session</button>`;
+  let html = "";
+  if(S.active && S.active.light){
+    html = row(`<button class="btn fill rose" id="b-rec" type="button">${ICON.pin}Je me recentre <span class="kbd" aria-hidden="true">R</span></button>
+      <button class="btn fill sage" id="b-lp" type="button">${ICON.pauseI}Faire une pause</button>`, stopBtn);
+  } else if(S.dayEnd && !S.dayEnd.closed && !S.active && !S.rite){
+    const t = taskById(S.currentTaskId);
+    html = `<div class="dayend">${t ? `<label for="next-step">Prochaine étape pour « ${esc(t.name)} », pour reprendre sans effort</label>
+      <textarea id="next-step" maxlength="200" placeholder="Ex. : relire la règle du marfūʿ, puis faire l'exercice 3">${esc(t.next || "")}</textarea>` : ""}
+      <div class="controls"><button class="btn ink" id="b-close" type="button">Clore la session</button><button class="btn" id="b-resume" type="button">Reprendre le travail</button></div></div>`;
+  } else if(S.rite){
+    html = row(`<button class="btn fill blue" id="b-go" type="button">${ICON.play}Commencer maintenant</button>`, `<button class="btn quiet md" id="b-x" type="button">Annuler</button>`);
+  } else if(S.active){
+    html = row(`<button class="btn fill rose" id="b-rec" type="button">${ICON.pin}Je me recentre <span class="kbd" aria-hidden="true">R</span></button>
+      <button class="btn fill blue" id="b-end" type="button">${ICON.stop}Terminer le bloc</button>`, `<button class="btn quiet md" id="b-cancel" type="button">Annuler le bloc</button>`);
+  } else if(r){
+    const chain = canChain(r), next = Math.max(1, Math.min(S.settings.cap, Math.floor(SERIES_MAX - r.total/MIN)));
+    html = `<div class="review">${rateUI(r, "Comment était ta concentration ?")}
+      ${(() => { const k = liveNotes().filter(x => x.sid === r.sid).length; return k ? `<p class="hint review-notes">${k} note${k > 1 ? "s" : ""} rapide${k > 1 ? "s" : ""} prise${k > 1 ? "s" : ""} pendant ce bloc. <button type="button" class="link-btn" id="b-notes">Les voir dans Notes</button></p>` : ""; })()}
+      ${chain && r.rating === 4 ? `<p class="hint">Tu es en flow : enchaîne tant que ça coule.</p>` : chain ? `<p class="hint">Bloc court : tu peux enchaîner sans pause.</p>` : ""}
+      ${row(`${chain ? `<button class="btn fill blue" id="b-chain" type="button">${ICON.play}Enchaîner ${next} min</button>` : ""}<button class="btn fill sage" id="b-pause" type="button">${ICON.pauseI}Prendre la pause · ${pauseMinutes(r.total)} min</button>`, stopBtn)}
+      <button type="button" class="link-btn" id="b-discard">Bloc lancé par erreur ? Le supprimer</button></div>`;
+  } else if(S.pause){
+    const over = Date.now() - S.pause.start >= S.pause.minutes*MIN;
+    const btns = row(`<button class="btn fill blue" id="b-start" type="button">${ICON.play}${over ? "Nouveau bloc" : "Reprendre maintenant"}</button>`,
+      `${over ? "" : `<button class="btn md" id="b-ext" type="button">${ICON.plus}5 min de pause</button>`}${stopBtn}`);
+    const pr = S.pause.rev && sessionOf(S.pause.rev) ? S.pause.rev : null;
+    html = pr ? `<div class="review">${rateUI(pr, "Ton bloc léger : comment était ta concentration ?")}${btns}</div>` : btns;
+  } else {
+    html = row(`<button class="btn fill blue" id="b-start" type="button" ${S.currentTaskId?"":"disabled"}>${ICON.play}${S.mode === "light" ? "Démarrer le chrono" : "Démarrer le bloc"} <span class="kbd" aria-hidden="true">Espace</span></button>`);
+  }
+  c.innerHTML = html;
+  const on = (id, fn) => { const b = c.querySelector("#" + id); if(b) b.onclick = fn; };
+  on("b-rec", recenter); on("b-lp", lightPause); on("b-stop", endDay); on("b-close", closeDay);
+  on("b-resume", () => { S.dayEnd = null; saveState(); render(); });
+  on("b-go", startBlock); on("b-x", cancelRite); on("b-end", () => endBlock(false));
+  on("b-notes", () => showTab("notes", true));
+  on("b-chain", chainNext); on("b-pause", takePause); on("b-start", beginBlock); on("b-ext", extendPause);
+  const bc = c.querySelector("#b-cancel"); if(bc) bc.onclick = () => arm(bc, "Confirmer l'annulation", cancelBlock);
+  const bd = c.querySelector("#b-discard"); if(bd) bd.onclick = () => arm(bd, "Confirmer la suppression de ce bloc", discardReview);
+  if(c.querySelector(".review")) wireRate(c);
+  $("#rest-note").hidden = !S.pause;
+  renderNsdr();
+  renderSettings();
+  renderQnote();
+}
+
+/* Réglages du bloc : repliés, une rangée par réglage (libellé au-dessus, commande dessous) */
+function renderSettings(){
+  const lock = !!(S.active || S.rite), st = S.settings, short = st.cap <= 15, light = S.active ? !!S.active.light : S.mode === "light";
+  const ms = $("#mode-switch"), cur = light ? "light" : "deep";
+  if(ms.dataset.v !== cur + lock){ ms.dataset.v = cur + lock;
+    ms.innerHTML = [["deep","Profond"],["light","Léger"]].map(([k,l])=>`<button type="button" data-mode-set="${k}" aria-pressed="${cur===k}" ${lock?"disabled":""}>${l}</button>`).join("");
+    ms.querySelectorAll("[data-mode-set]").forEach(b=>b.onclick=()=>setMode(b.dataset.modeSet)); }
+  const ambName = { off:"sans ambiance", brown:"bruit brun", b40:"40 Hz" }[st.ambient || "off"];
+  const summary = light ? `Chrono libre · ${ambName}` : `${st.cap} min · ${short ? "sans échauffement" : `échauffement ${st.warm} min`} · ${ambName}`;
+  const seg = (attr, opts, cur, dis, label) => `<span class="seg" role="group" aria-label="${label}">${opts.map(([v,l])=>`<button type="button" data-${attr}="${v}" aria-pressed="${String(cur)===String(v)}" ${dis?"disabled":""}>${l}</button>`).join("")}</span>`;
+  const item = (label, control, note, id) => `<div class="set-item"><div class="set-label"><span${id ? ` id="${id}"` : ""}>${label}</span>${note ? `<small>${note}</small>` : ""}</div>${control ? `<div class="set-ctl">${control}</div>` : ""}</div>`;
+  const amb = st.ambient || "off", ni = nsdrAudio.info();
+  const nsdrCtl = ni && ni.builtin ? "" : ni ? nsdrPicker("nsdr-file2", "Remplacer", "ghost") + `<button class="ghost" id="nsdr-del" type="button">Retirer</button>` : nsdrPicker("nsdr-file2", "Choisir le fichier", "ghost");
+  $("#settings").innerHTML = `<details class="acc" id="set-panel" ${ui.setOpen ? "open" : ""}><summary><span>Réglages du bloc</span><span class="set-sum">${summary}</span></summary>
+    <div class="set-list">
+      ${light ? item("Mode léger", "", "Chrono qui monte, sans plafond. À l'arrêt, la pause vaut 1/4 du temps travaillé.") : `
+      ${item("Durée maximale", seg("cap", CAPS.map(v=>[v, v]), st.cap, lock, "Durée maximale en minutes") + `<span class="unit">min</span>`, "5 ou 15 min pour démarrer en douceur")}
+      ${item("Échauffement", short ? `<span class="muted">Aucun pour un bloc court</span>` : seg("warm", WARMS.map(v=>[v, v]), st.warm, lock, "Échauffement en minutes") + `<span class="unit">min</span>`)}
+      ${item("Rituel d'entrée", `<span class="sw-row"><button type="button" class="switch" id="opt-rite" role="switch" aria-checked="${st.ritual !== false}" aria-labelledby="l-rite" ${lock?"disabled":""}><span></span></button><span class="muted">${st.ritual !== false ? "Activé" : "Désactivé"}</span></span>`, "45 s à fixer un point avant le bloc", "l-rite")}
+      ${item("Budget profond par jour", seg("budget", [60,120,180,240].map(v=>[v, `${v/60} h`]), st.deepBudget || 120, false, "Budget profond par jour"))}`}
+      ${item("Son d'ambiance", seg("amb", [["off","Aucun"],["brown","Bruit brun"],["b40","40 Hz"]], amb, false, "Son d'ambiance"), amb === "b40" ? "Au casque : l'effet vient de l'écart entre les oreilles" : "")}
+      ${amb !== "off" ? item("Durée et volume du son", seg("amb-stop", [["5","5 premières min"],["bloc","Tout le bloc"]], st.ambStop || "bloc", false, "Durée du son") + `<input type="range" id="amb-vol" min="5" max="100" value="${st.ambVol ?? 50}" aria-label="Volume"><span class="unit num" id="amb-vol-v">${st.ambVol ?? 50} %</span>`) : ""}
+      ${item("Causes de décrochage", `<span class="chips" style="justify-content:flex-start">${ownCauses().map(c => `<button type="button" class="chip tag" data-cause-del="${esc(c)}" aria-label="Retirer la cause ${esc(c)}">${esc(c)}${ICON.x}</button>`).join("")}<form class="cause-add-form" id="cause-set-form" autocomplete="off"><input class="input" id="cause-set-in" maxlength="30" placeholder="Ajouter une cause" aria-label="Ajouter une cause de décrochage"><button class="btn quiet md" type="submit">Ajouter</button></form></span>`, "Proposées à la fin de chaque bloc, suivies de « Autre ». Touche une cause pour la retirer.")}
+      ${item("Séance NSDR", nsdrCtl, ni ? `${ni.builtin ? "Séance intégrée à l'appli" : esc(ni.name)} (${Math.max(1, Math.round(ni.size/1048576))} Mo), gardée sur cet appareil, jamais envoyée en ligne.` : "Aucun audio sur cet appareil. Il n'est jamais envoyé en ligne : charge-le sur chaque appareil.")}
+    </div></details>`;
+  $("#set-panel").ontoggle = e => { ui.setOpen = e.target.open; };
+  const set = (k, v) => { st[k] = v; saveState(); renderPillow(); renderControls(); };
+  const on = (sel, fn) => $("#settings").querySelectorAll(sel).forEach(b => b.onclick = () => fn(b));
+  on("[data-cap]", b => set("cap", +b.dataset.cap));
+  on("[data-warm]", b => set("warm", +b.dataset.warm));
+  on("[data-budget]", b => set("deepBudget", +b.dataset.budget));
+  on("[data-amb-stop]", b => set("ambStop", b.dataset.ambStop));
+  const cf = $("#cause-set-form"); if(cf) cf.onsubmit = e => { e.preventDefault(); const v = $("#cause-set-in").value, n = addCause(v); if(n){ renderControls(); toast(`Cause « ${n} » ajoutée.`); const i = $("#cause-set-in"); if(i) i.focus(); } };
+  on("[data-cause-del]", b => { const c = b.dataset.causeDel; S.settings.causes = ownCauses().filter(x => x !== c); saveState(); renderControls(); toast(`Cause « ${c} » retirée de la liste. Les blocs déjà notés la gardent.`); });
+  const rt = $("#opt-rite"); if(rt) rt.onclick = () => set("ritual", st.ritual === false);
+  on("[data-amb]", b => { unlockAudio(); const k = b.dataset.amb; set("ambient", k);
+    if(S.active){ if(k === "off") ambient.stop(); else ambient.start(k); }
+    else if(k !== "off"){ ambient.start(k); clearTimeout(ui.ambPrev); ui.ambPrev = setTimeout(() => { if(!S.active) ambient.stop(); }, 4000); toast("Aperçu de 4 secondes. Le son démarrera avec le bloc."); }
+    else ambient.stop(); });
+  const vol = $("#amb-vol"); if(vol){ vol.oninput = () => { ambient.setVolume(+vol.value); $("#amb-vol-v").textContent = `${vol.value} %`; }; vol.onchange = () => { st.ambVol = +vol.value; saveState(); }; }
+  bindNsdrPicker("nsdr-file2");
+  const nd = $("#nsdr-del"); if(nd) nd.onclick = async () => { await nsdrAudio.remove(); toast("Audio retiré de cet appareil."); renderControls(); };
+}
+
+/* Tâches */
+function projOptions(sel){ return `<option value="">Sans projet</option>` + S.projects.map(p=>`<option value="${p.id}" ${p.id===sel?"selected":""}>${esc(p.name)}</option>`).join("") + `<option value="__new">Nouveau projet…</option>`; }
+function renderPicker(){
+  const live = S.tasks.filter(t=>!t.archived), pick = $("#task-pick");
+  if(!live.length){ pick.innerHTML = `<option>Aucune tâche</option>`; pick.disabled = true; return; }
+  pick.disabled = !!S.active;
+  const cur = S.active ? S.active.taskId : S.currentTaskId;
+  const groups = [...S.projects.map(p=>({n:p.name, ts:live.filter(t=>t.projectId===p.id)})), {n:"Sans projet", ts:live.filter(t=>!projById(t.projectId))}].filter(g=>g.ts.length);
+  pick.innerHTML = (cur && taskById(cur) ? "" : `<option value="">Choisir une tâche</option>`) +
+    groups.map(g=>`<optgroup label="${esc(g.n)}">${g.ts.map(t=>`<option value="${t.id}" ${t.id===cur?"selected":""}>${esc(t.name)}</option>`).join("")}</optgroup>`).join("");
+}
+function renderGroups(){
+  const T = totals(), live = S.tasks.filter(t=>ui.showArchived || !t.archived);
+  const max = Math.max(1, ...S.tasks.map(t=>(T[t.id]||{}).total||0));
+  const groups = [...S.projects.map(p=>({p, ts:live.filter(t=>t.projectId===p.id)})), {p:null, ts:live.filter(t=>!projById(t.projectId))}].filter(g=>g.ts.length || g.p);
+  const all = allSessions().reduce((s,x)=>s+x.ms,0);
+  $("#tasks-meta").textContent = all ? `${fmt(all)} au total` : "";
+  const arch = S.tasks.filter(t=>t.archived).length, at = $("#archived-toggle");
+  at.hidden = !arch; at.textContent = ui.showArchived ? "Masquer les tâches archivées" : `Afficher les tâches archivées (${arch})`;
+  const G = $("#groups");
+  if(!S.tasks.length && !S.projects.length){
+    const sugg = ["IODAS","SolarWinds","Arabe","Code"].filter(n=>!S.projects.some(p=>p.name===n));
+    G.innerHTML = `<div class="empty"><p>Aucune tâche pour l'instant. Écris-en une ci-dessus, ou crée un projet d'un clic :</p>
+      <div class="chips">${sugg.map(n=>`<button class="chip" type="button" data-sugg="${n}">${ICON.plus}${n}</button>`).join("")}</div></div>`;
+    G.querySelectorAll("[data-sugg]").forEach(b=>b.onclick=()=>{ const id = addProject(b.dataset.sugg); saveState(); renderAddProj(id); renderGroups(); $("#add-name").focus(); toast(`Projet « ${b.dataset.sugg} » créé.`); });
+    return;
+  }
+  const cur = S.active ? S.active.taskId : S.currentTaskId;
+  G.innerHTML = groups.map(g=>{
+    const ink = g.p ? g.p.ink : "none", gt = g.ts.reduce((s,t)=>s+((T[t.id]||{}).total||0),0);
+    const editP = g.p && ui.editing === "p:"+g.p.id;
+    return `<div class="group"><div class="group-head"><i class="pinhead" style="--c:var(--${ink})"></i>
+      ${editP ? `<input class="input" data-rename-p="${g.p.id}" value="${esc(g.p.name)}" maxlength="40" aria-label="Renommer le projet">` : `<h3 class="group-name">${esc(g.p ? g.p.name : "Sans projet")}</h3>`}
+      <span class="group-total num">${gt ? fmt(gt) : ""}</span>
+      ${g.p && !editP ? `<button class="icon-btn" type="button" data-pmenu="${g.p.id}" aria-label="Options du projet ${esc(g.p.name)}" aria-expanded="${ui.pmenu===g.p.id}">${ICON.more}</button>` : `<span class="slot"></span>`}</div>
+      ${g.p && ui.pmenu === g.p.id ? `<div class="menu"><p class="hint">En cas de suppression, ses tâches et leur temps sont gardés dans Sans projet.</p><button class="ghost" type="button" data-edit-p="${g.p.id}">Renommer</button><button class="ghost del-btn push" type="button" data-del-p="${g.p.id}">Supprimer le projet</button></div>` : ""}
+      ${g.ts.length ? "" : `<p class="task-week" style="margin:0 0 6px 14px">Aucune tâche dans ce projet pour l'instant.</p>`}
+      ${g.ts.map(t=>{ const o = T[t.id]||{total:0,week:0}, w = o.total ? Math.max(3, o.total/max*96) : 0, isCur = t.id===cur, editT = ui.editing==="t:"+t.id;
+        return `<div class="task ${isCur?"current":""} ${ui.menu===t.id?"open":""}" data-task="${t.id}">
+          ${editT ? `<input class="input" data-rename-t="${t.id}" value="${esc(t.name)}" maxlength="80" aria-label="Renommer la tâche">`
+            : `<button type="button" class="task-sel" data-sel="${t.id}" aria-pressed="${isCur}"><span class="task-name">${esc(t.name)}${t.mode==="light"?' <span class="badge">léger</span>':""}${t.archived?' <span class="task-week">(archivée)</span>':""}</span>
+            <span class="task-time num">${o.total ? fmt(o.total) : "—"}${o.week ? `<br><span class="task-week">${fmt(o.week)} cette sem.</span>` : ""}</span></button>`}
+          <button class="icon-btn" type="button" data-menu="${t.id}" aria-label="Options de ${esc(t.name)}" aria-expanded="${ui.menu===t.id}">${ICON.more}</button>
+          ${t.next && !editT ? `<p class="task-next"><span class="sr">Prochaine étape : </span>${ICON.next}<span>${esc(t.next)}</span></p>` : ""}
+          <div class="thread" aria-hidden="true">${w ? `<i style="width:${w}%;--c:var(--${ink})"></i>` : ""}</div></div>
+          ${ui.menu===t.id ? `<div class="menu"><label for="mv-${t.id}">Projet</label><select class="select" id="mv-${t.id}" data-move="${t.id}">${projOptions(t.projectId)}</select>
+            <label for="md-${t.id}">Mode</label><select class="select" id="md-${t.id}" data-mode="${t.id}"><option value="deep" ${(t.mode||"deep")==="deep"?"selected":""}>Profond</option><option value="light" ${t.mode==="light"?"selected":""}>Léger</option></select>
+            <label for="nx-${t.id}" class="next-label">Prochaine étape</label><input class="input next-in" id="nx-${t.id}" data-next="${t.id}" maxlength="200" value="${esc(t.next || "")}" placeholder="Pour reprendre sans effort">
+            <p class="hint">Profond ou léger ? Test de Cal Newport : combien de mois faudrait-il pour former un jeune diplômé à cette tâche ? Quelques semaines suffisent : elle est légère.</p>
+            <button class="ghost" type="button" data-edit-t="${t.id}">Renommer</button><button class="ghost" type="button" data-arch="${t.id}">${t.archived?"Désarchiver":"Archiver"}</button><button class="ghost del-btn push" type="button" data-del-t="${t.id}">Supprimer</button></div>` : ""}`; }).join("")}</div>`;
+  }).join("");
+  G.querySelectorAll("[data-sel]").forEach(b=>b.onclick=()=>{ if(S.active){ toast("Termine le bloc en cours pour changer de tâche."); return; }
+    S.currentTaskId = b.dataset.sel; S.mode = (taskById(S.currentTaskId)||{}).mode || "deep"; saveState(); render(); });
+  G.querySelectorAll("[data-menu]").forEach(b=>b.onclick=()=>{ ui.menu = ui.menu===b.dataset.menu ? null : b.dataset.menu; renderGroups(); });
+  G.querySelectorAll("[data-pmenu]").forEach(b=>b.onclick=()=>{ ui.pmenu = ui.pmenu===b.dataset.pmenu ? null : b.dataset.pmenu; renderGroups(); });
+  G.querySelectorAll("[data-del-p]").forEach(b=>b.onclick=()=>arm(b, "Confirmer la suppression", () => deleteProject(b.dataset.delP)));
+  G.querySelectorAll("[data-del-t]").forEach(b=>b.onclick=()=>{ const id = b.dataset.delT, n = allSessions().filter(x => x.taskId === id).length;
+    arm(b, n ? `Confirmer : supprimer aussi ses ${n} bloc${n>1?"s":""}` : "Confirmer la suppression", () => deleteTask(id)); });
+  G.querySelectorAll("[data-move]").forEach(s=>s.onchange=()=>{ const t = taskById(s.dataset.move);
+    if(s.value==="__new"){ ui.pendingMove = t.id; showNewProj(); return; }
+    t.projectId = s.value || null; touch(t); ui.menu = null; saveState(); render(); });
+  G.querySelectorAll("[data-next]").forEach(i => { i.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); i.blur(); } };
+    i.onchange = () => { const t = taskById(i.dataset.next); if(!t) return; const v = i.value.trim(); if(v === (t.next || "")) return; if(v) t.next = v; else delete t.next; touch(t); saveState(); renderGroups(); renderPillow(); renderNotes(); }; });
+  G.querySelectorAll("[data-mode]").forEach(s=>s.onchange=()=>{ const t = taskById(s.dataset.mode); t.mode = s.value; touch(t); if(t.id === S.currentTaskId && !S.active) S.mode = t.mode; saveState(); render(); });
+  G.querySelectorAll("[data-arch]").forEach(b=>b.onclick=()=>{ const t = taskById(b.dataset.arch);
+    if(S.active && S.active.taskId===t.id){ toast("Cette tâche est en cours."); return; }
+    t.archived = !t.archived; touch(t); if(t.archived && S.currentTaskId===t.id) S.currentTaskId = (S.tasks.find(x=>!x.archived)||{}).id || null;
+    ui.menu = null; saveState(); render(); toast(t.archived ? "Tâche archivée, son temps reste dans l'historique." : "Tâche désarchivée."); });
+  const bindRename = (sel, get) => G.querySelectorAll(sel).forEach(inp=>{ inp.focus(); inp.select(); let closed = false;
+    const done = ok => { if(closed) return; closed = true; const o = get(inp); if(ok && inp.value.trim() && o){ o.name = inp.value.trim(); touch(o); } ui.editing = null; ui.menu = null; saveState(); render(); };
+    inp.onkeydown = e => { if(e.key==="Enter") done(true); if(e.key==="Escape") done(false); }; inp.onblur = () => done(true); });
+  G.querySelectorAll("[data-edit-p]").forEach(b=>b.onclick=()=>{ ui.editing = "p:"+b.dataset.editP; renderGroups(); });
+  G.querySelectorAll("[data-edit-t]").forEach(b=>b.onclick=()=>{ ui.editing = "t:"+b.dataset.editT; renderGroups(); });
+  bindRename("[data-rename-p]", i=>projById(i.dataset.renameP));
+  bindRename("[data-rename-t]", i=>taskById(i.dataset.renameT));
+}
+function renderAddProj(sel){ const s = $("#add-proj"); const v = sel !== undefined ? sel : s.value; s.innerHTML = projOptions(v); }
+function showNewProj(){ $("#newproj-form").hidden = false; $("#newproj-name").value = ""; $("#newproj-name").focus(); }
+
+/* Historique : combien → sur quoi → pourquoi */
+const dateLabel = t => { const d = new Date(t); return `${d.toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"})}, ${d.toLocaleTimeString("fr-FR",{hour:"2-digit",minute:"2-digit"})}`; };
+const lvlBadge = f => f ? `<span class="lvl lvl-${f}">${RATINGS[f-1]}</span>` : `<span class="lvl lvl-0">Non noté</span>`;
+const sumMs = list => list.reduce((a,s) => a + s.ms, 0);
+const avgLevel = list => { const rated = list.filter(s => s.focus); return rated.length ? rated.reduce((a,s) => a + s.focus, 0)/rated.length : 0; };
+function renderHist(){
+  const ss = allSessions(), now = new Date(), budget = S.settings.deepBudget || 120;
+  // 1. Combien
+  const dd = dayTotals(), week = ss.filter(s=>s.start>=weekStart(0)), wDeep = sumMs(week.filter(s=>modeOf(s)==="deep")), wLight = sumMs(week) - wDeep;
+  const rated = week.filter(s => s.focus), lvl = avgLevel(week), rec = week.length ? (week.reduce((a,s)=>a+(s.recenters||0),0)/week.length).toFixed(1).replace(".",",") : "0";
+  const pct = Math.min(100, dd.deep/(budget*MIN)*100);
+  $("#summary").innerHTML = `
+    <div class="stat main-stat"><h3>Aujourd'hui</h3><b class="num">${fmt(dd.deep)}</b>
+      <div class="thread" role="img" aria-label="${Math.round(pct)} % du budget profond">${pct ? `<i style="width:${pct}%;--c:var(--focus)"></i>` : ""}</div>
+      <p>en profond, sur un budget de ${fmt(budget*MIN)}${dd.light ? ` · ${fmt(dd.light)} en léger` : ""}</p></div>
+    <div class="stat"><h3>Cette semaine</h3><b class="num">${fmt(wDeep)}</b><p>en profond${wLight ? ` · ${fmt(wLight)} en léger` : ""} · ${week.length} bloc${week.length > 1 ? "s" : ""}</p></div>
+    <div class="stat"><h3>Concentration de la semaine</h3><b>${lvl ? RATINGS[Math.round(lvl)-1] : "—"}</b><p>${rated.length ? `moyenne de ${rated.length} bloc${rated.length > 1 ? "s notés" : " noté"}` : "aucun bloc noté"} · ${rec} recentrage${rec === "1,0" || rec === "0" ? "" : "s"} par bloc</p></div>`;
+  // Semaine
+  const off = ui.weekOffset, start = weekStart(off), days = ["Lun","Mar","Mer","Jeu","Ven","Sam","Dim"];
+  $("#week-title").textContent = off===0 ? "Cette semaine" : off===-1 ? "Semaine dernière" : "Semaine";
+  const dfmt = t => new Date(t).toLocaleDateString("fr-FR",{day:"numeric",month:"short"});
+  $("#week-range").textContent = `du ${dfmt(start)} au ${dfmt(start + 6*864e5)}`;
+  $("#week-next").disabled = off >= 0;
+  const inWeek = ss.filter(s => s.start >= start && s.start < start + 7*864e5);
+  const byDay = days.map((_,i)=>{ const a = start + i*864e5, b = a + 864e5, m = {};
+    ss.filter(s=>s.start>=a && s.start<b).forEach(s=>{ const p = (taskById(s.taskId)||{}).projectId, k = projById(p) ? p : "_"; m[k] = (m[k]||0) + s.ms; }); return m; });
+  const dayMax = Math.max(0, ...byDay.map(m=>Object.values(m).reduce((a,b)=>a+b,0)));
+  const hMax = Math.max(2, Math.ceil(dayMax/36e5), Math.ceil(budget/60));
+  const narrow = $("#chart").clientWidth < 560;
+  const W = narrow ? 380 : 760, H = narrow ? 250 : 270, L = 42, B = 30, TOP = 22, cw = (W-L-6)/7, bw = Math.min(56, cw*.58);
+  const y = v => H - B - (v/(hMax*36e5))*(H-B-TOP);
+  const pat = [...INKS,"none"].map(k=>`<pattern id="hatch-${k}" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--${k})"/><line x1="0" y1="0" x2="0" y2="8" stroke="#1B1B1B" stroke-width="1" opacity=".22"/></pattern>`).join("");
+  let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Temps de travail par jour, du ${dfmt(start)} au ${dfmt(start + 6*864e5)}"><defs>${pat}</defs>`;
+  const fs = 14;
+  for(let h=0; h<=hMax; h += hMax>6 ? 2 : 1) svg += `<line x1="${L}" x2="${W-4}" y1="${y(h*36e5)}" y2="${y(h*36e5)}" stroke="var(${h?"--gray-2":"--ink"})" stroke-width="${h?1:2}"/><text x="${L-8}" y="${y(h*36e5)+4}" text-anchor="end" font-size="${fs}" fill="var(--ink-2)" font-family="Patrick Hand,cursive">${h} h</text>`;
+  byDay.forEach((m,i)=>{ let acc = 0; const x = L + i*cw + (cw-bw)/2;
+    [...S.projects.map(p=>p.id),"_"].filter(k=>m[k]).forEach(k=>{ const ink = k==="_" ? "none" : inkOf(k), y0 = y(acc), y1 = y(acc+m[k]); acc += m[k];
+      svg += `<rect x="${x}" y="${y1}" width="${bw}" height="${Math.max(0,y0-y1)}" fill="url(#hatch-${ink})" stroke="var(--ink)" stroke-width="2" rx="4"/>`; });
+    if(acc && !narrow) svg += `<text x="${x+bw/2}" y="${y(acc)-9}" text-anchor="middle" font-size="14" fill="var(--ink-2)" font-family="Patrick Hand,cursive">${fmt(acc)}</text>`;
+    const isToday = off===0 && i===(now.getDay()+6)%7;
+    svg += `<text x="${x+bw/2}" y="${H-9}" text-anchor="middle" font-size="${fs}" text-decoration="${isToday?"underline":"none"}" fill="var(--${isToday?"ink":"ink-2"})" font-family="Patrick Hand,cursive">${days[i]}</text>`;
+  });
+  svg += `<line x1="${L}" x2="${W-4}" y1="${y(budget*MIN)}" y2="${y(budget*MIN)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 6"/>`;
+  if(!dayMax) svg += `<text x="${(W+L)/2}" y="${H/2}" text-anchor="middle" font-size="16" fill="var(--ink-2)" font-family="Patrick Hand,cursive">Aucun bloc enregistré cette semaine.</text>`;
+  $("#chart").innerHTML = svg + "</svg>";
+  const usedP = new Set(inWeek.map(s => { const p = (taskById(s.taskId)||{}).projectId; return projById(p) ? p : "_"; }));
+  $("#legend").innerHTML = [...S.projects.filter(p => usedP.has(p.id)).map(p=>({n:p.name, ink:p.ink})), ...(usedP.has("_") ? [{n:"Sans projet", ink:"none"}] : [])]
+    .map(p=>`<span><i class="pinhead" style="--c:var(--${p.ink})"></i>${esc(p.n)}</span>`).join("") + `<span><i class="budget-key"></i>Budget profond par jour (${fmt(budget*MIN)})</span>`;
+  // 2. Sur quoi : projets dépliables en tâches
+  const T = totals(), ws = weekStart(0), key = ui.sort === "week" ? "week" : "total";
+  const gstat = list => { const o = {total:0, week:0, blocks:0, recenters:0, focus:0, rated:0}; list.forEach(s => { o.total += s.ms; o.blocks++; o.recenters += s.recenters || 0; if(s.focus){ o.focus += s.focus; o.rated++; } if(s.start >= ws) o.week += s.ms; }); return o; };
+  const groupsH = [...S.projects.map(p => ({ id:p.id, name:p.name, ink:p.ink, tasks:S.tasks.filter(t => t.projectId === p.id) })),
+    { id:"_", name:"Sans projet", ink:"none", tasks:S.tasks.filter(t => !projById(t.projectId)) }]
+    .map(g => ({ ...g, o:gstat(ss.filter(s => g.tasks.some(t => t.id === s.taskId))) })).filter(g => g.o.blocks)
+    .sort((a,b) => b.o[key] - a.o[key]);
+  $("#what-meta").textContent = ss.length ? `${fmt(sumMs(ss))} depuis le début` : "";
+  const open = ui.openProj || (ui.openProj = new Set());
+  const cells = o => `<td class="r num">${fmt(o.total)}</td><td class="r num">${o.week ? fmt(o.week) : "—"}</td><td class="r num hide-md">${o.blocks}</td><td class="r num hide-md">${(o.recenters/o.blocks).toFixed(1).replace(".",",")}</td><td class="hide-md">${o.rated ? RATINGS[Math.round(o.focus/o.rated)-1] : "—"}</td>`;
+  const th = (k,l) => `<th class="r" aria-sort="${key===k ? "descending" : "none"}"><button type="button" data-sort="${k}">${l}</button></th>`;
+  $("#totals").innerHTML = `<thead><tr><th>Projet et tâches</th>${th("total","Total")}${th("week","Semaine")}<th class="r hide-md">Blocs</th><th class="r hide-md">Recentrages par bloc</th><th class="hide-md">Concentration</th></tr></thead><tbody>` +
+    (groupsH.length ? groupsH.map(g => { const isOpen = open.has(g.id);
+      const tasks = g.tasks.filter(t => T[t.id]).sort((a,b) => (T[b.id][key]||0) - (T[a.id][key]||0));
+      return `<tr class="proj"><td><button type="button" class="expand" data-open="${g.id}" aria-expanded="${isOpen}"><i class="pinhead" style="--c:var(--${g.ink})"></i>${esc(g.name)}<span class="sr"> : ${tasks.length} tâche${tasks.length > 1 ? "s" : ""}</span></button></td>${cells(g.o)}</tr>` +
+        (isOpen ? tasks.map(t => `<tr class="sub"><td>${esc(t.name)}${t.archived ? ' <span class="muted">(archivée)</span>' : ""}</td>${cells(gstat(ss.filter(s => s.taskId === t.id)))}</tr>`).join("") : ""); }).join("")
+    : `<tr><td colspan="6" class="muted" style="text-align:center;padding:18px">Le temps apparaîtra ici après ton premier bloc terminé.</td></tr>`) + "</tbody>";
+  $("#totals").querySelectorAll("[data-sort]").forEach(b=>b.onclick=()=>{ ui.sort = b.dataset.sort; renderHist(); });
+  $("#totals").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{ const id = b.dataset.open; if(open.has(id)) open.delete(id); else open.add(id); renderHist(); });
+  // 3. Pourquoi : journal de tous les blocs, filtrable par niveau et par cause
+  const since = Date.now() - 30*864e5, recent = ss.filter(s => s.start >= since), counts = {};
+  ss.forEach(s => (s.causes || []).forEach(c => { counts[c] = counts[c] || {all:0, m:0}; counts[c].all++; if(s.start >= since) counts[c].m++; }));
+  const causes = Object.entries(counts).sort((a,b) => b[1].all - a[1].all);
+  const best = causes.length ? causes[0][1].all : 0, tops = causes.filter(([,v]) => v.all === best).map(([c]) => c);
+  const andJoin = a => a.length > 1 ? `${a.slice(0,-1).join(", ")} et ${a[a.length-1]}` : a[0];
+  $("#why-meta").textContent = !best ? "" : tops.length > 1 ? `Causes les plus fréquentes : ${andJoin(tops.slice(0,3))} (${best} fois chacune)` : `Cause la plus fréquente : ${tops[0]} (${best} fois)`;
+  const jl = ui.jl || 0, jc = ui.jc || "";
+  const nLvl = n => ss.filter(s => (s.focus || 0) === n).length;
+  $("#jfilters").innerHTML = `<div class="chips" role="group" aria-label="Filtrer par niveau de concentration">${[[0,"Tous les blocs", ss.length], ...RATINGS.map((l,i) => [i+1, l, nLvl(i+1)])].map(([v,l,n]) => `<button type="button" class="chip" data-jl="${v}" aria-pressed="${jl===v}">${l} <span class="n num">${n}</span></button>`).join("")}</div>
+    ${causes.length ? `<div class="chips" role="group" aria-label="Filtrer par cause de décrochage"><span class="label">Causes :</span>${causes.map(([c,v]) => `<button type="button" class="chip tag" data-jc="${esc(c)}" aria-pressed="${jc===c}">${esc(c)} <span class="n num">×${v.all}</span></button>`).join("")}</div>` : ""}`;
+  $("#jfilters").querySelectorAll("[data-jl]").forEach(b => b.onclick = () => { ui.jl = +b.dataset.jl; ui.jn = 0; renderHist(); });
+  $("#jfilters").querySelectorAll("[data-jc]").forEach(b => b.onclick = () => { ui.jc = ui.jc === b.dataset.jc ? "" : b.dataset.jc; ui.jn = 0; renderHist(); });
+  const shown = ss.filter(s => (!jl || s.focus === jl) && (!jc || (s.causes || []).includes(jc))).reverse(), jn = ui.jn || 15;
+  $("#journal").innerHTML = shown.length ? shown.slice(0, jn).map(s => { const tk = taskById(s.taskId), noted = s.note || (s.causes && s.causes.length);
+      return `<li class="jrow ${noted ? "noted" : ""}"><div class="jmeta"><span class="task-n">${esc(tk ? tk.name : "Tâche supprimée")}</span><span class="num">${dateLabel(s.start)}</span><span>${modeOf(s)==="light" ? "léger" : "profond"} · ${fmt(s.ms)}${s.recenters ? ` · ${s.recenters} recentrage${s.recenters > 1 ? "s" : ""}` : ""}${(() => { const k = liveNotes().filter(x => x.sid === s.id).length; return k ? ` · ${k} note${k > 1 ? "s" : ""} rapide${k > 1 ? "s" : ""}` : ""; })()}</span></div>
+        <div class="jbody">${lvlBadge(s.focus)}${(s.causes || []).map(c => `<span class="ctag">${esc(c)}</span>`).join("")}${s.note ? `<p>${esc(s.note)}</p>` : ""}</div>
+        <div class="jact"><button type="button" class="del-s" data-del-s="${s.id}" aria-label="Supprimer le bloc du ${dateLabel(s.start)}">${ICON.trash}</button></div></li>`; }).join("")
+    : `<li class="empty">${ss.length ? "Aucun bloc pour ce filtre." : "Aucun bloc pour l'instant."}</li>`;
+  $("#journal-more").hidden = shown.length <= jn;
+  $("#journal").querySelectorAll("[data-del-s]").forEach(b => b.onclick = () => arm(b, `${ICON.trash}Confirmer`, () => { deleteSession(b.dataset.delS); render(); toast("Bloc supprimé des statistiques."); }, "Confirmer la suppression de ce bloc"));
+  $("#last-export").textContent = S.lastExport ? `Dernier export : ${new Date(S.lastExport).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}` : "Aucun export pour l'instant";
+}
+
+/* Annonce pour les lecteurs d'écran (région polie partagée avec les changements de phase) */
+function announce(msg){ const l = $("#live"); if(!l) return; l.textContent = ""; requestAnimationFrame(() => { l.textContent = msg; }); }
+
+/* Onglet Notes */
+function renderNextSteps(){
+  const list = S.tasks.filter(t => t.next && !t.archived), sec = $("#next-sec"); sec.hidden = !list.length; if(!list.length) return;
+  $("#next-list").innerHTML = list.map(t => { const p = projById(t.projectId);
+    return `<li class="nrow next-row">${ICON.next}<div><p>${esc(t.next)}</p><div class="jmeta"><span class="task-n">${esc(t.name)}</span>${p ? `<span>${esc(p.name)}</span>` : ""}</div></div>
+      <div class="nact"><button type="button" class="ghost" data-resume="${t.id}">Reprendre cette tâche</button><button type="button" class="ghost" data-next-done="${t.id}">C'est fait</button></div></li>`; }).join("");
+  $("#next-list").querySelectorAll("[data-resume]").forEach(b => b.onclick = () => { if(S.active){ toast("Termine le bloc en cours pour changer de tâche."); return; }
+    const t = taskById(b.dataset.resume); S.currentTaskId = t.id; S.mode = t.mode || "deep"; S.dayEnd = null; saveState(); render(); showTab("focus", true); });
+  $("#next-list").querySelectorAll("[data-next-done]").forEach(b => b.onclick = () => { const t = taskById(b.dataset.nextDone); if(!t) return; delete t.next; touch(t); saveState(); render(); announce("Étape faite."); });
+}
+function renderNotes(){
+  if(ui.tab === "notes") renderNextSteps();
+  const all = liveNotes(), open = all.filter(n => !n.done), nf = ui.nf || "open";
+  const c = $("#notes-count"); c.hidden = !open.length; c.textContent = open.length;
+  $("#tab-notes").setAttribute("aria-label", open.length ? `Notes, ${open.length} à traiter` : "Notes");
+  if(ui.tab !== "notes") return;
+  $("#notes-meta").textContent = all.length ? `${open.length} à traiter sur ${all.length}` : "";
+  $("#notes-filter").innerHTML = [["open","À traiter", open.length], ["done","Traitées", all.length - open.length], ["all","Toutes", all.length]]
+    .map(([v,l,n]) => `<button type="button" class="chip" data-nf="${v}" aria-pressed="${nf===v}">${l} <span class="n num">${n}</span></button>`).join("");
+  $("#notes-filter").querySelectorAll("[data-nf]").forEach(b => b.onclick = () => { ui.nf = b.dataset.nf; renderNotes(); });
+  const shown = nf === "all" ? all : nf === "done" ? all.filter(n => n.done) : open;
+  $("#notes-list").innerHTML = shown.length ? shown.map(n => { const tk = taskById(n.taskId), made = n.taskMade && taskById(n.taskMade);
+      return `<li class="nrow ${n.done ? "done" : ""}"><input type="checkbox" class="check" data-done="${n.id}" ${n.done ? "checked" : ""} aria-label="Traitée : ${esc(n.text.slice(0, 60))}">
+        <div><p>${esc(n.text)}</p><div class="jmeta"><span class="num">${dateLabel(n.at)}</span>${tk ? `<span>pendant « ${esc(tk.name)} »</span>` : n.taskId ? `<span>pendant une tâche supprimée</span>` : ""}${made ? `<span>devenue la tâche « ${esc(made.name)} »</span>` : ""}</div></div>
+        <div class="nact">${made || n.done ? "" : `<button type="button" class="ghost" data-totask="${n.id}">En faire une tâche</button>`}<button type="button" class="del-s" data-del-n="${n.id}" aria-label="Supprimer cette note" title="Supprimer cette note">${ICON.trash}</button></div></li>`; }).join("")
+    : `<li class="nempty">${!all.length ? "Aucune note pour l'instant. Pendant un bloc, écris sous le minuteur<span class='kbd-only'> (ou touche N)</span> : la note arrive ici, sans quitter ta concentration." : nf === "open" ? "Tout est traité." : "Rien ici."}</li>`;
+  const L = $("#notes-list");
+  L.querySelectorAll("[data-done]").forEach(b => b.onchange = () => { setNoteDone(b.dataset.done, b.checked); renderNotes(); announce(b.checked ? "Note traitée." : "Note à traiter."); });
+  L.querySelectorAll("[data-totask]").forEach(b => b.onclick = () => { const r = noteToTask(b.dataset.totask); if(!r) return; render(); renderNotes(); toast(`Tâche « ${r.t.name} » créée${r.p ? ` dans ${r.p.name}` : ""}.`); });
+  L.querySelectorAll("[data-del-n]").forEach(b => b.onclick = () => arm(b, `${ICON.trash}Confirmer`, () => { deleteNote(b.dataset.delN); renderNotes(); toast("Note supprimée."); }));
+}
+
+/* Mode zen : on ne garde que le minuteur et la note rapide. Échap ou le bouton pour sortir. */
+function setZen(on, quiet){
+  on = !!on; if(on && !S.active) return; if(on === !!ui.zen) return;
+  const hadFocus = document.activeElement && document.activeElement.closest("#qnote");
+  ui.zen = on; try{ localStorage.setItem("ultradien.zen", on ? "1" : ""); }catch(e){}
+  if(on && ui.tab !== "focus") showTab("focus");
+  document.body.classList.toggle("zen", on);
+  const b = $("#zen-btn"); b.setAttribute("aria-pressed", String(on)); b.querySelector("span").textContent = on ? "Quitter le zen" : "Zen";
+  b.title = on ? "Revenir à l'interface complète (Échap)" : "Mode zen : ne garder que le minuteur (Z)";
+  try{
+    if(on && document.fullscreenEnabled && !document.fullscreenElement && matchMedia("(pointer:coarse)").matches) document.documentElement.requestFullscreen().catch(() => {});
+    if(!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  }catch(e){}
+  renderQnote();
+  if(!quiet) announce(on ? "Mode zen : seul le minuteur reste affiché. Échap pour sortir." : "Interface complète.");
+  else if(hadFocus) requestAnimationFrame(() => { const f = $(".rating .chip") || $("#controls button"); if(f) f.focus(); });
+}
+$("#zen-btn").onclick = () => setZen(!ui.zen);
+$("#qnote").onsubmit = e => { e.preventDefault(); const i = $("#qnote-in"), n = addNote(i.value); if(!n){ i.focus(); return; }
+  i.value = ""; renderQnote(); renderNotes(); announce("Note enregistrée."); i.focus(); };
+$("#qnote-in").onkeydown = e => { if(e.key === "Escape"){ e.preventDefault(); e.stopPropagation(); e.target.blur(); } };
+$("#notes-add").onsubmit = e => { e.preventDefault(); const i = $("#notes-add-in"), n = addNote(i.value); if(!n){ i.focus(); return; }
+  i.value = ""; ui.nf = ui.nf === "done" ? "open" : ui.nf; renderNotes(); i.focus(); };
+
+/* Sauvegarde : export et import avec fusion */
+function backupJSON(){ return JSON.stringify({ app:"ultradien", v:1, exported:new Date().toISOString(), state:stateBody(), logs:LOGS, notes:NOTES }, null, 1); }
+let downloads = null;
+async function exportBackup(){
+  const name = `ultradien-sauvegarde-${new Date().toISOString().slice(0,10)}.json`, data = backupJSON();
+  if(IN_ARTIFACT){
+    if(!downloads){ toast("Export indisponible ici : ouvre la page depuis claude.ai, en étant connecté."); return; }
+    try{ await downloads.save({ filename:name, data }); S.lastExport = Date.now(); saveState(); renderHist(); toast("Sauvegarde enregistrée."); }catch(e){ toast("Export annulé."); }
+    return;
+  }
+  const url = URL.createObjectURL(new Blob([data], {type:"application/json"}));
+  const a = document.createElement("a"); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url), 2000); S.lastExport = Date.now(); saveState(); renderHist(); toast("Sauvegarde enregistrée dans tes téléchargements.");
+}
+function mergeBackup(o){
+  if(!o || o.app !== "ultradien" || !o.state) throw new Error("format");
+  const mergeList = (mine, theirs) => { const map = new Map(mine.map(x=>[x.id, x]));
+    for(const t of theirs||[]){ const m = map.get(t.id); if(!m || (t.upd||0) > (m.upd||0)) map.set(t.id, t); } return [...map.values()]; };
+  const before = allSessions().length;
+  S.projects = mergeList(S.projects, o.state.projects); S.projects.forEach(fixInk);
+  S.tasks = mergeList(S.tasks, o.state.tasks);
+  if(!S.currentTaskId) S.currentTaskId = o.state.currentTaskId || null;
+  unionDeleted(o.state.deleted);
+  const changed = new Set(purgeDeleted());
+  for(const [k, l] of Object.entries(o.logs||{})){
+    if(!/^log-\d{4}-\d{2}$/.test(k)) continue;
+    const m = mergeSessions((LOGS[k]||{}).sessions, l.sessions);
+    if(m.changed){ LOGS[k] = { sessions:m.list }; changed.add(k); }
+  }
+  for(const k of purgeDeleted()) changed.add(k);
+  if(o.notes && mergeNotes(o.notes)) saveNotes();
+  saveState(); for(const k of changed) persist(k, LOGS[k]);
+  return Math.max(0, allSessions().length - before);
+}
+$("#import-file").onchange = async e => {
+  const file = e.target.files[0]; e.target.value = ""; if(!file) return;
+  try{ const added = mergeBackup(JSON.parse(await file.text())); render(); toast(`Sauvegarde importée : ${added} bloc${added>1?"s":""} ajouté${added>1?"s":""}.`); }
+  catch(err){ toast("Ce fichier n'est pas une sauvegarde Ultradien."); }
+};
+$("#export").onclick = exportBackup;
+
+/* Divers */
+let toastT;
+function toast(msg){ const t = $("#toast"); t.classList.remove("on"); t.textContent = msg; requestAnimationFrame(() => t.classList.add("on")); clearTimeout(toastT); toastT = setTimeout(()=>{ t.classList.remove("on"); }, 3500); }
+function setStatus(err){
+  const el = $("#status"), dot = c => `<i class="pinhead" style="--c:var(--${c})"></i>`;
+  if(err==="err") el.innerHTML = `${dot("danger")}<span>Synchro en ligne refusée, copie gardée sur cet appareil</span>`;
+  else if(mode==="db") el.innerHTML = `${dot("ink")}<span>Synchronisé sur tes appareils</span>`;
+  else if(IN_ARTIFACT) el.innerHTML = `${dot("ground")}<span>Enregistré sur cet appareil</span>`;
+  else el.innerHTML = `${dot("ground")}<span>Version hors ligne, enregistrée sur cet appareil</span>`;
+}
+/* Les vues sont redessinées en entier : on remet le focus clavier sur l'élément équivalent après chaque rendu */
+function focusKey(){
+  const a = document.activeElement; if(!a || a === document.body || !a.closest("#controls,#settings,#groups,#view-hist,#view-notes,.picker")) return null;
+  if(a.id) return "#" + CSS.escape(a.id);
+  for(const at of a.attributes) if(at.name.startsWith("data-") && at.name !== "data-arm") return `[${at.name}="${CSS.escape(at.value)}"]`;
+  return null;
+}
+const keepFocus = fn => function(...args){
+  const k = focusKey(), r = fn.apply(this, args);
+  if(k && (document.activeElement === document.body || !document.activeElement)){ const el = document.querySelector(k); if(el && !el.disabled) el.focus({ preventScroll:true }); }
+  return r;
+};
+function render(){ $("#zen-btn").hidden = !S.active; if(ui.zen && !S.active) setZen(false, true); renderPicker(); renderPillow(); renderControls(); renderGroups(); renderAddProj(); renderNotes(); if(ui.tab==="hist") renderHist(); }
+renderNotes = keepFocus(renderNotes); render = keepFocus(render); renderControls = keepFocus(renderControls); renderGroups = keepFocus(renderGroups); renderHist = keepFocus(renderHist);
+function tick(){
+  if(S.rite){ if(Date.now() - S.rite.start >= RITE_MS){ chime("warm"); startBlock(); return; } renderPillow(); return; }
+  if(S.review && Date.now() - S.review.end > 5*MIN && !(document.activeElement && document.activeElement.closest("#controls input"))){ takePause(); return; }
+  if(S.dayEnd && S.dayEnd.at < new Date().setHours(0,0,0,0)){ S.dayEnd = null; saveState(); render(); return; }
+  if(S.active && S.active.light){ const el = Date.now() - S.active.start; if(!S.active.longChimed && el >= 90*MIN){ S.active.longChimed = true; chime("end"); saveLocal(); } renderPillow(); return; }
+  if(S.active){
+    const el = Date.now() - S.active.start;
+    if(!S.active.warmChimed && el >= S.active.warm*MIN){ S.active.warmChimed = true; chime("warm"); saveLocal(); }
+    if(el >= S.active.cap*MIN){ endBlock(true); return; }
+    renderPillow();
+  } else if(S.pause){
+    if(Date.now() - S.pause.start >= (S.pause.minutes + 60)*MIN){ S.pause = null; saveState(); render(); return; }
+    if(Date.now() - S.pause.start >= S.pause.minutes*MIN && !S.pause.chimed){ S.pause.chimed = true; chime("rest"); saveState(); renderControls(); }
+    renderPillow();
+  }
+}
+/* Onglets : modèle WAI-ARIA (flèches, Début, Fin) */
+const TABS = ["focus","notes","hist"];
+function showTab(t, focus){ ui.tab = t;
+  for(const k of TABS){ const b = $("#tab-" + k), on = k === t; b.setAttribute("aria-selected", String(on)); b.tabIndex = on ? 0 : -1; $("#view-" + k).hidden = !on; }
+  if(t === "hist") renderHist(); if(t === "notes") renderNotes(); renderQnote(); if(focus) $("#tab-" + t).focus(); }
+for(const k of TABS) $("#tab-" + k).onclick = () => showTab(k);
+$(".tabs").onkeydown = e => { const i = TABS.indexOf(ui.tab);
+  const j = e.key === "ArrowRight" ? (i+1)%TABS.length : e.key === "ArrowLeft" ? (i+TABS.length-1)%TABS.length : e.key === "Home" ? 0 : e.key === "End" ? TABS.length-1 : -1;
+  if(j >= 0){ e.preventDefault(); showTab(TABS[j], true); } };
+const smooth = () => matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+$("#status").onclick = () => { showTab("hist"); const acc = $("#backup-acc"); acc.open = true; acc.scrollIntoView({behavior:smooth(), block:"start"}); };
+$("#week-prev").onclick = () => { ui.weekOffset--; renderHist(); };
+$("#week-next").onclick = () => { if(ui.weekOffset < 0){ ui.weekOffset++; renderHist(); } };
+$("#task-pick").onchange = e => { if(e.target.value){ S.currentTaskId = e.target.value; S.mode = (taskById(S.currentTaskId)||{}).mode || "deep"; saveState(); render(); } };
+$("#add-proj").onchange = e => { if(e.target.value==="__new"){ ui.pendingMove = null; showNewProj(); } };
+$("#add-form").onsubmit = e => { e.preventDefault(); const n = $("#add-name").value; if(!n.trim()){ $("#add-name").focus(); return; }
+  const p = $("#add-proj").value; addTask(n, p==="__new" ? null : p); $("#add-name").value = ""; $("#add-name").focus(); };
+$("#newproj-form").onsubmit = e => { e.preventDefault(); const n = $("#newproj-name").value.trim(); if(!n) return;
+  const id = addProject(n); $("#newproj-form").hidden = true;
+  if(ui.pendingMove){ const t = taskById(ui.pendingMove); if(t){ t.projectId = id; touch(t); } ui.pendingMove = null; ui.menu = null; }
+  saveState(); render(); renderAddProj(id); toast(`Projet « ${n} » créé.`); $("#add-name").focus(); };
+$("#newproj-cancel").onclick = () => { $("#newproj-form").hidden = true; ui.pendingMove = null; renderAddProj(""); renderGroups(); };
+$("#journal-more").onclick = () => { ui.jn = (ui.jn || 15) + 30; renderHist(); };
+$("#archived-toggle").onclick = () => { ui.showArchived = !ui.showArchived; renderGroups(); };
+/* Raccourcis : Espace lance un bloc, R recentre — seulement quand le focus n'est sur aucune commande */
+document.addEventListener("keydown", e => {
+  if(e.key === "Escape" && ui.zen && !e.target.closest("input,textarea,select")){ e.preventDefault(); setZen(false); $("#zen-btn").focus(); return; }
+  if(e.metaKey || e.ctrlKey || e.altKey || ui.tab!=="focus") return;
+  if(e.target !== document.body && e.target.closest("input,select,textarea,[contenteditable]")) return;
+  if((e.key === "z" || e.key === "Z") && !e.repeat && (S.active || ui.zen)){ e.preventDefault(); setZen(!ui.zen); return; }
+  if((e.key === "n" || e.key === "N") && !$("#qnote").hidden){ e.preventDefault(); $("#qnote-in").focus(); return; }
+  if(e.target !== document.body && e.target.closest("button,a,summary,input,select,textarea,label,[tabindex],[role=button],[contenteditable]")) return;
+  if(e.code==="Space"){ e.preventDefault(); if(!S.active && !S.rite && !S.review && !(S.dayEnd && !S.dayEnd.closed)) beginBlock(); }
+  if((e.key==="r"||e.key==="R") && S.active){ e.preventDefault(); recenter(); }
+});
+document.addEventListener("pointerdown", unlockAudio, {once:true});
+/* Redessin du graphique seulement si la largeur change : l'ouverture du clavier virtuel ne change que la hauteur */
+let rz, lastW = innerWidth; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(()=>{ if(innerWidth === lastW) return; lastW = innerWidth; renderQnote(); if(ui.tab==="hist") renderHist(); }, 200); });
+
+loadLocal(); setStatus(); render();
+try{ if(localStorage.getItem("ultradien.zen") && S.active) setZen(true, true); }catch(e){}
+nsdrAudio.load().then(() => { renderNsdr(); renderControls(); });
+setInterval(tick, 1000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) tick(); });
+
+/*%%SYNC%%*/
+
+if(IN_ARTIFACT) (async () => {
+  try{ downloads = await claude.use("downloads"); }catch(e){}
+  try{
+    const [d, u] = await Promise.all([claude.use("db"), claude.use("user")]);
+    if(!d || !u) return;
+    const id = await u.id(); if(!id) return;
+    db = d; userId = id; let first = true;
+    db.collection(`data/users/${userId}`).onSnapshot(snap => {
+      if(first){
+        first = false; mode = "db"; setStatus();
+        if(snap.empty){ if(S.tasks.length || Object.keys(LOGS).length || NOTES.items.length){ saveState(); for(const k of Object.keys(LOGS)) persist(k, LOGS[k]); if(NOTES.items.length) saveNotes(); } render(); return; }
+      }
+      for(const doc of snap.docs){
+        if(!doc.exists) continue; const body = doc.data();
+        if(doc.id==="state"){ if(!inflight.state && !pending.state){ S = Object.assign(blank(), JSON.parse(JSON.stringify(body))); delete S.v; normalize(); } }
+        else if(doc.id.startsWith("log-") && !inflight[doc.id] && !pending[doc.id]) LOGS[doc.id] = JSON.parse(JSON.stringify(body));
+        else if(doc.id === "notes" && !inflight.notes && !pending.notes && Array.isArray(body.items)) NOTES = JSON.parse(JSON.stringify(body));
+      }
+      saveLocal();
+      if(!ui.editing && !(document.activeElement && document.activeElement.closest("#add-form,#newproj-form"))) render();
+      else { renderPillow(); renderControls(); if(ui.tab==="hist") renderHist(); }
+    }, () => { mode = "local"; setStatus("err"); });
+  }catch(e){}
+})();
+})();
+</script>
+</body></html>

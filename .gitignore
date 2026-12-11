@@ -1,0 +1,8 @@
+dist/
+__pycache__/
+*.pyc
+.DS_Store
+node_modules/
+.env
+# fichiers de travail locaux de Claude Code
+.claude/settings.local.json
