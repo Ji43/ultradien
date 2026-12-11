@@ -109,9 +109,11 @@ body.is-running .panel:focus-within,body.is-running .settings:focus-within{opaci
 .welcome .w-lead{margin:0;font-size:18px;line-height:24px;color:var(--ink-2);text-wrap:pretty}
 .welcome .w-task{display:flex;align-items:center;gap:8px;margin:0;font-size:18px;line-height:24px;overflow-wrap:anywhere}
 .welcome .w-proj{color:var(--ink-2)}
-.welcome .w-next{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:24px;line-height:30px;overflow-wrap:anywhere}
-.welcome .w-next svg{width:22px;height:22px;flex:none;margin-top:5px}
-.welcome .w-none{margin:0;font-size:18px;line-height:24px;color:var(--ink-2)}
+.stale{flex:1 1 100%;display:flex;flex-direction:column;gap:10px;padding:16px 20px 18px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);box-shadow:var(--sh-hard);text-align:left}
+.stale h3{margin:0;font-size:24px;line-height:30px;font-weight:400}
+.stale p{margin:0;font-size:18px;line-height:24px;color:var(--ink-2);text-wrap:pretty}
+.stale .controls{justify-content:flex-start}
+.welcome .w-last{margin:0;font-size:18px;line-height:24px;color:var(--ink-2)}
 .welcome .controls{justify-content:flex-start;margin-top:4px}
 .welcome .w-x{position:absolute;top:8px;right:8px}
 .welcome .w-x svg{width:18px;height:18px}
@@ -221,10 +223,6 @@ body.zen .dial-sub{display:none}
 .muted{color:var(--ink-2)}
 .link-btn{border:0;background:none;padding:8px 2px;min-height:var(--hit);font-size:16px;color:var(--ink-2);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:4px;text-decoration-thickness:1.5px;cursor:pointer;align-self:center;display:inline-flex;align-items:center;gap:6px}
 .link-btn svg{width:12px;height:12px}
-.dayend{display:flex;flex-direction:column;gap:12px;width:100%}
-.dayend textarea{width:100%;min-height:84px;padding:12px 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);resize:vertical;font-size:18px;line-height:24px}
-.dayend label{font-size:16px;color:var(--ink-2)}
-.dayend .controls{justify-content:flex-start}
 .armed,.armed:hover{background:var(--ink)!important;color:var(--ground)!important;border:2px solid var(--ink)!important;text-decoration:none!important}
 .push{margin-left:auto}
 /* Text Badge du kit */
@@ -237,7 +235,7 @@ body.zen .dial-sub{display:none}
 @media (max-width:520px){.add{grid-template-columns:minmax(0,1fr) auto}.add .select{grid-column:1 / -1;order:3}}
 .add .btn,.newproj .btn{min-height:48px}
 .input{width:100%;padding:12px 16px;border:2px solid var(--ink);border-radius:var(--r);background:var(--ground);font-size:18px;line-height:24px;min-height:48px}
-.input:focus-visible,.select:focus-visible,.dayend textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.input:focus-visible,.select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .input::placeholder,textarea::placeholder{color:var(--ink-2)}
 .newproj{display:flex;gap:10px;padding-bottom:12px;flex-wrap:wrap}
 .newproj .input{flex:1 1 180px}
@@ -264,14 +262,6 @@ body.zen .dial-sub{display:none}
 .task-sel:focus-visible{outline:none}
 .task:has(.task-sel:focus-visible){outline:2px solid var(--ink);outline-offset:3px}
 .task-name{font-size:18px;overflow-wrap:anywhere}
-.task-next{grid-column:1 / -1;margin:2px 0 0;display:flex;gap:8px;align-items:flex-start;font-size:16px;line-height:22px;color:var(--ink);overflow-wrap:anywhere}
-.task-next svg{width:16px;height:16px;flex:none;margin-top:3px}
-.next-label{flex-basis:100%;margin-top:4px}
-.menu .next-in{flex:1 1 100%;min-height:max(40px,var(--hit));padding:6px 12px;font-size:16px}
-.next-sec{margin-bottom:calc(var(--gap) + 12px)}
-.next-list{border-top:0}
-.next-list .nrow:first-child{padding-top:4px}
-.next-row>svg{width:20px;height:20px;margin:calc((var(--hit) - 20px)/2) 0}
 .task-time{font-size:18px;text-align:right;white-space:nowrap}
 .task-week{font-size:14px;line-height:18px;color:var(--ink-2);white-space:nowrap}
 @media (pointer:coarse){.task-week{font-size:16px;line-height:20px}}
@@ -342,8 +332,6 @@ body.zen .dial-sub{display:none}
 .dp-facts,.dp-empty,.dp-more{margin:0;font-size:16px;line-height:22px;color:var(--ink-2)}
 .dp-notes h4{margin:0 0 4px;font-size:18px;line-height:24px;font-weight:400}
 .dp-notes ul{margin:0;padding-left:20px;font-size:16px;line-height:22px}
-.dp-next{display:flex;gap:10px;align-items:flex-start;margin:0;font-size:20px;line-height:26px;overflow-wrap:anywhere}
-.dp-next svg{width:20px;height:20px;flex:none;margin-top:4px}
 .daypage .controls{justify-content:flex-start}
 .dp-x{position:absolute;top:8px;right:8px}
 .dp-x svg{width:18px;height:18px}
@@ -560,10 +548,6 @@ body.zen .qnote{max-width:520px;width:100%;align-self:center}
 
   <section id="view-notes" role="tabpanel" aria-labelledby="tab-notes" hidden>
     <div class="notes-view">
-      <section class="next-sec" id="next-sec" aria-labelledby="h-next" hidden>
-        <div class="sec-head"><h2 id="h-next">Prochaines étapes</h2><span class="meta">notées en fin de session</span></div>
-        <ul class="journal next-list" id="next-list"></ul>
-      </section>
       <div class="sec-head"><h2 id="h-notes">Notes rapides</h2><span class="meta" id="notes-meta"></span></div>
       <p class="hint notes-intro">Ce que tu as noté pendant tes blocs, sans décrocher : une tâche qu'on t'a confiée, une info, une idée. Coche ce qui est traité, ou fais-en une tâche.</p>
       <form class="qnote-row notes-add" id="notes-add" autocomplete="off">
@@ -794,7 +778,7 @@ function dayTotals(){
 function setMode(m){ S.mode = m; saveState(); renderPillow(); renderControls(); }
 function startLight(){
   S.pause = null; S.rite = null; S.review = null; S.chain = null; S.dayEnd = null;
-  S.active = { id:uid(), taskId:S.currentTaskId, start:Date.now(), light:true, cap:0, warm:0, base:0, recenters:[], longChimed:false };
+  S.active = { id:uid(), taskId:S.currentTaskId, start:Date.now(), light:true, cap:0, warm:0, base:0, recenters:[], longChimed:false, dev:DEVICE };
   ambient.blockStart(); saveState(); render();
 }
 function lightPause(){
@@ -812,12 +796,7 @@ function endDay(){
   if(a && a.light){ const end = Date.now(), ms = end - a.start; if(ms >= MIN) addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, mode:"light" }); }
   else if(a){ const end = Math.min(Date.now(), a.start + a.cap*MIN), ms = end - a.start; if(ms >= MIN) addSession({ id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, cap:a.cap, mode:"deep", chained:(a.base||0) > 0 }); }
   S.active = null; S.rite = null; S.review = null; S.pause = null; S.chain = null; ambient.stop();
-  S.dayEnd = { at:Date.now(), closed:false }; setZen(false, true); saveState(); render();
-}
-function closeDay(){
-  const t = taskById(S.currentTaskId), v = ($("#next-step") || {}).value;
-  if(t && v !== undefined){ const n = v.trim(); if(n !== (t.next || "")){ t.next = n; touch(t); } }
-  S.dayEnd = Object.assign({}, S.dayEnd, { closed:true }); ui.stampAnim = dayKey(Date.now()); saveState(); render(); toast(t && t.next ? "Session close. Ta prochaine étape est notée sur la tâche et dans l'onglet Notes." : "Session close.");
+  S.dayEnd = { at:Date.now(), closed:true }; ui.stampAnim = dayKey(Date.now()); setZen(false, true); saveState(); render(); toast("Session close.");
 }
 function beginBlock(){
   if(!S.currentTaskId){ toast("Choisis ou crée d'abord une tâche."); $("#add-name").focus(); return; }
@@ -833,7 +812,7 @@ function startBlock(){
   const cap = Math.max(1, Math.min(S.settings.cap, left));
   const warm = (base > 0 || cap <= 15) ? 0 : Math.min(S.settings.warm, Math.floor(cap/3));
   S.pause = null; S.rite = null; S.review = null;
-  S.active = { id:uid(), taskId:S.currentTaskId, start:Date.now(), cap, warm, base, recenters:[], warmChimed:false };
+  S.active = { id:uid(), taskId:S.currentTaskId, start:Date.now(), cap, warm, base, recenters:[], warmChimed:false, dev:DEVICE };
   ambient.blockStart();
   saveState(); render();
 }
@@ -962,11 +941,6 @@ function renderPillow(){
     sub = el >= 90*MIN ? "Plus de 90 min : pense à faire une vraie pause." : `Chrono libre. Pause méritée si tu t'arrêtes maintenant : ${flowBreak(el)} min.`;
     pins = a.recenters.map(t => Math.min(60, t/MIN));
     document.title = `${clock(el)} · Léger — Ultradien`;
-  } else if(de && !de.closed && !a && !S.rite){
-    const d = dayTotals(); total = 30; doneMin = 0;
-    phase = "Session terminée"; col = "rest"; big = fmt(d.deep + d.light);
-    sub = `Aujourd'hui, dont ${fmt(d.deep)} en profond et ${fmt(d.light)} en léger, sur ${d.blocks} bloc${d.blocks > 1 ? "s" : ""}.`;
-    document.title = "Session terminée — Ultradien";
   } else if(S.rite){
     const el = Math.min(RITE_MS, now - S.rite.start), left = RITE_MS - el;
     total = RITE_MS/MIN; doneMin = el/MIN; col = "rite"; cursor = true;
@@ -1002,7 +976,6 @@ function renderPillow(){
     phase = t0 ? "Prêt" : "Aucune tâche"; big = `${S.settings.cap}:00`;
     if(S.mode === "light"){ total = 60; warmMin = 0; big = "0:00"; phase = t0 ? "Prêt, mode léger" : "Aucune tâche"; }
     sub = !t0 ? "Ajoute une tâche pour commencer."
-      : t0.next ? `Reprise : ${esc(t0.next)}`
       : S.mode === "light" ? "Chrono libre : la pause se calcule quand tu t'arrêtes."
       : d.deep >= budget*MIN ? `Budget profond atteint (${fmt(d.deep)}). Passe en mode léger ?`
       : total <= 15 ? `Démarrage doux : ${total} min, sans échauffement. L'important est de commencer.`
@@ -1114,7 +1087,7 @@ function wireRate(c){
 }
 function renderQnote(){
   { const i = $("#qnote-in"), ph = innerWidth < 480 ? "Une tâche, une info…" : "Noter sans décrocher : une tâche, une info…"; if(i.placeholder !== ph) i.placeholder = ph; }
-  const f = $("#qnote"), running = !!(S.active || S.rite), show = ui.zen || (running && ui.tab === "focus");
+  const f = $("#qnote"), running = !!(S.active || S.rite) && !ui.stale, show = ui.zen || (running && ui.tab === "focus");
   if(f.hidden === show) f.hidden = !show;
   const sid = S.active ? S.active.id : null, n = sid ? liveNotes().filter(x => x.sid === sid).length : 0, meta = $("#qnote-meta");
   const html = n ? `${n} note${n > 1 ? "s" : ""} pendant ce bloc · <button type="button" id="qnote-see">les voir</button>` : running ? "Entrée pour enregistrer : la note t'attendra dans l'onglet Notes." : "";
@@ -1126,14 +1099,11 @@ function renderControls(){
   const row = (main, sec = "") => `<div class="controls">${main}</div>${sec ? `<div class="controls">${sec}</div>` : ""}`;
   const stopBtn = `<button class="btn md" id="b-stop" type="button">${ICON.stop}Terminer la session</button>`;
   let html = "";
-  if(S.active && S.active.light){
+  if(ui.stale && S.active){
+    html = staleHTML();
+  } else if(S.active && S.active.light){
     html = row(`<button class="btn fill rose" id="b-rec" type="button">${ICON.pin}Je me recentre <span class="kbd" aria-hidden="true">R</span></button>
       <button class="btn fill sage" id="b-lp" type="button">${ICON.pauseI}Faire une pause</button>`, stopBtn);
-  } else if(S.dayEnd && !S.dayEnd.closed && !S.active && !S.rite){
-    const t = taskById(S.currentTaskId);
-    html = `<div class="dayend">${t ? `<label for="next-step">Prochaine étape pour « ${esc(t.name)} », pour reprendre sans effort</label>
-      <textarea id="next-step" maxlength="200" placeholder="Ex. : relire la règle du marfūʿ, puis faire l'exercice 3">${esc(t.next || "")}</textarea>` : ""}
-      <div class="controls"><button class="btn ink" id="b-close" type="button">Clore la session</button><button class="btn" id="b-resume" type="button">Reprendre le travail</button></div></div>`;
   } else if(S.rite){
     html = row(`<button class="btn fill blue" id="b-go" type="button">${ICON.play}Commencer maintenant</button>`, `<button class="btn quiet md" id="b-x" type="button">Annuler</button>`);
   } else if(S.active){
@@ -1157,8 +1127,7 @@ function renderControls(){
   }
   c.innerHTML = html;
   const on = (id, fn) => { const b = c.querySelector("#" + id); if(b) b.onclick = fn; };
-  on("b-rec", recenter); on("b-lp", lightPause); on("b-stop", endDay); on("b-close", closeDay);
-  on("b-resume", () => { S.dayEnd = null; saveState(); render(); });
+  on("b-rec", recenter); on("b-lp", lightPause); on("b-stop", endDay); on("st-at", () => closeStale("at")); on("st-now", () => closeStale("now")); on("st-drop", () => closeStale(null));
   on("b-go", startBlock); on("b-x", cancelRite); on("b-end", () => endBlock(false));
   on("b-notes", () => showTab("notes", true));
   on("b-chain", chainNext); on("b-pause", takePause); on("b-start", beginBlock); on("b-ext", extendPause);
@@ -1253,11 +1222,9 @@ function renderGroups(){
             : `<button type="button" class="task-sel" data-sel="${t.id}" aria-pressed="${isCur}"><span class="task-name">${esc(t.name)}${t.mode==="light"?' <span class="badge">léger</span>':""}${t.archived?' <span class="task-week">(archivée)</span>':""}</span>
             <span class="task-time num">${o.total ? fmt(o.total) : "—"}${o.week ? `<br><span class="task-week">${fmt(o.week)} cette sem.</span>` : ""}</span></button>`}
           <button class="icon-btn" type="button" data-menu="${t.id}" aria-label="Options de ${esc(t.name)}" aria-expanded="${ui.menu===t.id}">${ICON.more}</button>
-          ${t.next && !editT ? `<p class="task-next"><span class="sr">Prochaine étape : </span>${ICON.next}<span>${esc(t.next)}</span></p>` : ""}
           <div class="thread" aria-hidden="true">${w ? `<i style="width:${w}%;--c:var(--${ink})"></i>` : ""}</div></div>
           ${ui.menu===t.id ? `<div class="menu"><label for="mv-${t.id}">Projet</label><select class="select" id="mv-${t.id}" data-move="${t.id}">${projOptions(t.projectId)}</select>
             <label for="md-${t.id}">Mode</label><select class="select" id="md-${t.id}" data-mode="${t.id}"><option value="deep" ${(t.mode||"deep")==="deep"?"selected":""}>Profond</option><option value="light" ${t.mode==="light"?"selected":""}>Léger</option></select>
-            <label for="nx-${t.id}" class="next-label">Prochaine étape</label><input class="input next-in" id="nx-${t.id}" data-next="${t.id}" maxlength="200" value="${esc(t.next || "")}" placeholder="Pour reprendre sans effort">
             <p class="hint">Profond ou léger ? Test de Cal Newport : combien de mois faudrait-il pour former un jeune diplômé à cette tâche ? Quelques semaines suffisent : elle est légère.</p>
             <button class="ghost" type="button" data-edit-t="${t.id}">Renommer</button><button class="ghost" type="button" data-arch="${t.id}">${t.archived?"Désarchiver":"Archiver"}</button><button class="ghost del-btn push" type="button" data-del-t="${t.id}">Supprimer</button></div>` : ""}`; }).join("")}</div>`;
   }).join("");
@@ -1272,8 +1239,6 @@ function renderGroups(){
   G.querySelectorAll("[data-move]").forEach(s=>s.onchange=()=>{ const t = taskById(s.dataset.move);
     if(s.value==="__new"){ ui.pendingMove = t.id; showNewProj(); return; }
     t.projectId = s.value || null; touch(t); ui.menu = null; saveState(); render(); });
-  G.querySelectorAll("[data-next]").forEach(i => { i.onkeydown = e => { if(e.key === "Enter"){ e.preventDefault(); i.blur(); } };
-    i.onchange = () => { const t = taskById(i.dataset.next); if(!t) return; const v = i.value.trim(); if(v === (t.next || "")) return; if(v) t.next = v; else delete t.next; touch(t); saveState(); renderGroups(); renderPillow(); renderNotes(); }; });
   G.querySelectorAll("[data-mode]").forEach(s=>s.onchange=()=>{ const t = taskById(s.dataset.mode); t.mode = s.value; touch(t); if(t.id === S.currentTaskId && !S.active) S.mode = t.mode; saveState(); render(); });
   G.querySelectorAll("[data-arch]").forEach(b=>b.onclick=()=>{ const t = taskById(b.dataset.arch);
     if(S.active && S.active.taskId===t.id){ toast("Cette tâche est en cours."); return; }
@@ -1378,15 +1343,14 @@ $("#year-next").onclick = () => { ui.year++; ui.day = null; renderYear(); };
 function renderTodayPage(){
   const el = $("#today-page"); if(!el) return;
   const k = dayKey(Date.now()), de = S.dayEnd;
-  const show = de && de.closed && dayKey(de.at) === k && !S.active && !S.rite && ui.todayOff !== k;
+  const show = de && dayKey(de.at) === k && !S.active && !S.rite && ui.todayOff !== k;
   if(!show){ if(!el.hidden){ el.hidden = true; el.innerHTML = ""; delete el.dataset.k; } return; }
   const press = ui.stampAnim === k; ui.stampAnim = null;
-  const t = taskById(S.currentTaskId), sig = `${k}|${allSessions().length}|${t ? t.id + (t.next || "") : ""}`;
+  const sig = `${k}|${allSessions().length}`;
   el.hidden = false;
   if(!press && el.dataset.k === sig) return;
   el.dataset.k = sig;
   el.innerHTML = `<button class="icon-btn dp-x" type="button" id="dp-x" aria-label="Fermer la page du jour">${ICON.x}</button><p class="dp-kicker">Page du jour</p>` + dayPageHTML(k, press)
-    + (t && t.next ? `<p class="dp-next">${ICON.next}<span><span class="dp-p">Prochaine étape, ${esc(t.name)} :</span> ${esc(t.next)}</span></p>` : "")
     + `<div class="controls"><button class="btn md" type="button" id="dp-open">Ouvrir le carnet</button></div>`;
   $("#dp-x").onclick = () => { ui.todayOff = k; renderTodayPage(); $("#tab-focus").focus(); };
   $("#dp-open").onclick = () => { ui.year = new Date().getFullYear(); ui.day = k; showTab("hist", true); };
@@ -1498,25 +1462,25 @@ function welcomeInfo(){
   const byEnd = [...ss].sort((a,b) => (b.end || b.start) - (a.end || a.start));
   const lastEnd = byEnd[0].end || byEnd[0].start;
   const gap = Math.round((new Date().setHours(0,0,0,0) - new Date(lastEnd).setHours(0,0,0,0)) / 864e5) - 1;   // jours pleins sans bloc
-  let t = null; for(const s of byEnd){ const x = taskById(s.taskId); if(x && !x.archived){ t = x; break; } }
+  let t = null, last = null; for(const s of byEnd){ const x = taskById(s.taskId); if(x && !x.archived){ t = x; last = s; break; } }
   if(!t) t = taskById(S.currentTaskId);
-  return t ? { t, back: gap >= AWAY_FULL_DAYS } : null;
+  return t ? { t, last, back: gap >= AWAY_FULL_DAYS } : null;
 }
 function renderWelcome(){
   const box = $("#welcome"); if(!box) return;
-  const busy = !!(S.active || S.rite || S.review || S.pause || (S.dayEnd && !S.dayEnd.closed));
+  const busy = !!(S.active || S.rite || S.review || S.pause || false);
   if(busy && !welcomeSeen()) markWelcome();                         // un bloc lancé autrement vaut « vu » pour aujourd'hui
   const info = !busy && !welcomeSeen() ? welcomeInfo() : null;
   if(!info){ if(!box.hidden){ box.hidden = true; box.innerHTML = ""; delete box.dataset.k; } return; }
-  const { t, back } = info, p = projById(t.projectId), key = `${t.id}|${back}|${t.next || ""}|${t.name}`;
+  const { t, last, back } = info, p = projById(t.projectId), key = `${t.id}|${back}|${last ? last.id : ""}|${t.name}`;
   box.hidden = false;
   if(box.dataset.k === key) return;
   box.dataset.k = key;
   box.innerHTML = `<button class="icon-btn w-x" type="button" id="w-x" aria-label="Fermer, je verrai plus tard">${ICON.x}</button>
     <h2 id="welcome-h">${back ? "Bon retour" : "Tu en étais là"}</h2>
-    ${back ? `<p class="w-lead">Une coupure, ça arrive. On reprend tranquillement, un bloc à la fois. Voici où tu en étais :</p>` : ""}
+    ${back ? `<p class="w-lead">Une coupure, ça arrive. On reprend tranquillement, un bloc à la fois. Tu travaillais sur :</p>` : ""}
     <p class="w-task"><i class="pinhead" style="--c:var(--${p ? p.ink : "none"})"></i><span>${esc(t.name)}</span>${p ? `<span class="w-proj">· ${esc(p.name)}</span>` : ""}</p>
-    ${t.next ? `<p class="w-next"><span class="sr">Prochaine étape : </span>${ICON.next}<span>${esc(t.next)}</span></p>` : `<p class="w-none">Aucune prochaine étape notée pour cette tâche.</p>`}
+    ${last ? `<p class="w-last">Dernier bloc : ${longDate(dayKey(last.start))}, ${fmt(last.ms)}${modeOf(last) === "light" ? " en léger" : ""}.</p>` : ""}
     <div class="controls"><button class="btn fill blue md" type="button" id="w-go">${ICON.play}Reprendre cette tâche</button><button class="btn quiet md" type="button" id="w-later">Autre chose</button></div>`;
   $("#w-go").onclick = () => { if(S.active) return; markWelcome(); S.currentTaskId = t.id; S.mode = t.mode || "deep"; S.dayEnd = null; beginBlock(); };
   const later = () => { markWelcome(); renderWelcome(); $("#task-pick").focus(); };
@@ -1524,17 +1488,7 @@ function renderWelcome(){
 }
 
 /* Onglet Notes */
-function renderNextSteps(){
-  const list = S.tasks.filter(t => t.next && !t.archived), sec = $("#next-sec"); sec.hidden = !list.length; if(!list.length) return;
-  $("#next-list").innerHTML = list.map(t => { const p = projById(t.projectId);
-    return `<li class="nrow next-row">${ICON.next}<div><p>${esc(t.next)}</p><div class="jmeta"><span class="task-n">${esc(t.name)}</span>${p ? `<span>${esc(p.name)}</span>` : ""}</div></div>
-      <div class="nact"><button type="button" class="ghost" data-resume="${t.id}">Reprendre cette tâche</button><button type="button" class="ghost" data-next-done="${t.id}">C'est fait</button></div></li>`; }).join("");
-  $("#next-list").querySelectorAll("[data-resume]").forEach(b => b.onclick = () => { if(S.active){ toast("Termine le bloc en cours pour changer de tâche."); return; }
-    const t = taskById(b.dataset.resume); S.currentTaskId = t.id; S.mode = t.mode || "deep"; S.dayEnd = null; saveState(); render(); showTab("focus", true); });
-  $("#next-list").querySelectorAll("[data-next-done]").forEach(b => b.onclick = () => { const t = taskById(b.dataset.nextDone); if(!t) return; delete t.next; touch(t); saveState(); render(); announce("Étape faite."); });
-}
 function renderNotes(){
-  if(ui.tab === "notes") renderNextSteps();
   const all = liveNotes(), open = all.filter(n => !n.done), nf = ui.nf || "open";
   const c = $("#notes-count"); c.hidden = !open.length; c.textContent = open.length;
   $("#tab-notes").setAttribute("aria-label", open.length ? `Notes, ${open.length} à traiter` : "Notes");
@@ -1642,9 +1596,51 @@ const keepFocus = fn => function(...args){
   if(k && (document.activeElement === document.body || !document.activeElement)){ const el = document.querySelector(k); if(el && !el.disabled) el.focus({ preventScroll:true }); }
   return r;
 };
-function render(){ $("#zen-btn").hidden = !S.active; if(ui.zen && !S.active) setZen(false, true); renderWelcome(); renderPicker(); renderPillow(); renderTodayPage(); renderControls(); renderGroups(); renderAddProj(); renderNotes(); if(ui.tab==="hist") renderHist(); }
+function render(){ $("#zen-btn").hidden = !S.active || !!ui.stale; if(ui.zen && !S.active) setZen(false, true); renderWelcome(); renderPicker(); renderPillow(); renderTodayPage(); renderControls(); renderGroups(); renderAddProj(); renderNotes(); if(ui.tab==="hist") renderHist(); }
 renderNotes = keepFocus(renderNotes); render = keepFocus(render); renderControls = keepFocus(renderControls); renderGroups = keepFocus(renderGroups); renderHist = keepFocus(renderHist);
+/* Bloc resté ouvert pendant que l'appli était fermée ou en veille.
+   L'appli note toutes les 15 s qu'elle est ouverte (par appareil). À la réouverture, si elle s'est tue plus de 15 min
+   pendant un bloc lancé sur cet appareil, on demande où l'arrêter au lieu de compter des heures fantômes. */
+const SEEN_KEY = "ultradien.seen", STALE_MS = 15*MIN;
+const DEVICE = (() => { try{ let d = localStorage.getItem("ultradien.device"); if(!d){ d = uid(); localStorage.setItem("ultradien.device", d); } return d; }catch(e){ return "?"; } })();
+let seenWritten = 0;
+function writeSeen(){ if(ui.stale) return; seenWritten = Date.now(); try{ localStorage.setItem(SEEN_KEY, String(seenWritten)); }catch(e){} }
+function beat(){
+  const a = S.active, now = Date.now();
+  if(!a){ ui.stale = null; }
+  else if(!ui.stale && (!a.dev || a.dev === DEVICE)){
+    let seen = 0; try{ seen = +localStorage.getItem(SEEN_KEY) || 0; }catch(e){}
+    if(seen && seen >= a.start && now - seen > STALE_MS){ ui.stale = { at:seen }; if(ui.zen) setZen(false, true); render(); }
+  }
+  if(!ui.stale && (now - seenWritten > 15000 || (a && seenWritten < a.start))) writeSeen();
+}
+const atTime = t => { const h = new Date(t).toLocaleTimeString("fr-FR", { hour:"2-digit", minute:"2-digit" }); return dayKey(t) === dayKey(Date.now()) ? h : `${longDate(dayKey(t))} à ${h}`; };
+function staleEnds(){ const a = S.active, capEnd = a.light ? Infinity : a.start + a.cap*MIN; return { at:Math.min(ui.stale.at, capEnd), now:Math.min(Date.now(), capEnd), full:Date.now() >= capEnd }; }
+function staleHTML(){
+  const a = S.active, e = staleEnds();
+  return `<div class="stale" role="group" aria-labelledby="stale-h"><h3 id="stale-h">Ton bloc tournait encore</h3>
+    <p>L'appli s'est fermée ou mise en veille ${atTime(ui.stale.at).includes(" à ") ? "le" : "vers"} ${atTime(ui.stale.at)}, pendant ${a.light ? "un bloc léger" : "un bloc"} commencé ${atTime(a.start).includes(" à ") ? "le" : "à"} ${atTime(a.start)}. Où l'arrêter ?</p>
+    <div class="controls"><button class="btn fill blue md" id="st-at" type="button">Arrêté vers ${atTime(e.at)} · ${fmt(e.at - a.start)}</button>
+      <button class="btn md" id="st-now" type="button">${e.full ? "Bloc complet" : "Jusqu'à maintenant"} · ${fmt(e.now - a.start)}</button>
+      <button class="btn quiet md" id="st-drop" type="button">Ne pas l'enregistrer</button></div></div>`;
+}
+function closeStale(which){
+  const a = S.active; if(!a || !ui.stale){ ui.stale = null; render(); return; }
+  const e = staleEnds(); ui.stale = null;
+  S.active = null; S.chain = null; ambient.stop();
+  if(which){ const end = e[which], ms = end - a.start;
+    if(ms >= MIN){ addSession(a.light ? { id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, mode:"light" }
+        : { id:a.id, taskId:a.taskId, start:a.start, end, ms, recenters:a.recenters.length, cap:a.cap, mode:"deep", chained:(a.base||0) > 0 });
+      toast(`Bloc enregistré : ${fmt(ms)}.`); }
+    else toast("Moins d'une minute : bloc non enregistré."); }
+  else toast("Bloc non enregistré.");
+  writeSeen(); saveState(); render();
+}
+document.addEventListener("visibilitychange", () => { if(document.hidden) writeSeen(); });
+addEventListener("pagehide", writeSeen);
+
 function tick(){
+  beat(); if(ui.stale){ renderPillow(); return; }
   if(S.rite){ if(Date.now() - S.rite.start >= RITE_MS){ chime("warm"); startBlock(); return; } renderPillow(); return; }
   if(S.review && Date.now() - S.review.end > 5*MIN && !(document.activeElement && document.activeElement.closest("#controls input"))){ takePause(); return; }
   if(S.dayEnd && S.dayEnd.at < new Date().setHours(0,0,0,0)){ S.dayEnd = null; saveState(); render(); return; }
@@ -1689,17 +1685,17 @@ document.addEventListener("keydown", e => {
   if(e.key === "Escape" && ui.zen && !e.target.closest("input,textarea,select")){ e.preventDefault(); setZen(false); $("#zen-btn").focus(); return; }
   if(e.metaKey || e.ctrlKey || e.altKey || ui.tab!=="focus") return;
   if(e.target !== document.body && e.target.closest("input,select,textarea,[contenteditable]")) return;
-  if((e.key === "z" || e.key === "Z") && !e.repeat && (S.active || ui.zen)){ e.preventDefault(); setZen(!ui.zen); return; }
+  if((e.key === "z" || e.key === "Z") && !e.repeat && ((S.active && !ui.stale) || ui.zen)){ e.preventDefault(); setZen(!ui.zen); return; }
   if((e.key === "n" || e.key === "N") && !$("#qnote").hidden){ e.preventDefault(); $("#qnote-in").focus(); return; }
   if(e.target !== document.body && e.target.closest("button,a,summary,input,select,textarea,label,[tabindex],[role=button],[contenteditable]")) return;
-  if(e.code==="Space"){ e.preventDefault(); if(!S.active && !S.rite && !S.review && !(S.dayEnd && !S.dayEnd.closed)) beginBlock(); }
-  if((e.key==="r"||e.key==="R") && S.active){ e.preventDefault(); recenter(); }
+  if(e.code==="Space"){ e.preventDefault(); if(!S.active && !S.rite && !S.review && !false) beginBlock(); }
+  if((e.key==="r"||e.key==="R") && S.active && !ui.stale){ e.preventDefault(); recenter(); }
 });
 document.addEventListener("pointerdown", unlockAudio, {once:true});
 /* Redessin du graphique seulement si la largeur change : l'ouverture du clavier virtuel ne change que la hauteur */
 let rz, lastW = innerWidth; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(()=>{ if(innerWidth === lastW) return; lastW = innerWidth; renderQnote(); if(ui.tab==="hist") renderHist(); }, 200); });
 
-loadLocal(); setStatus(); render();
+loadLocal(); beat(); setStatus(); render();
 try{ if(localStorage.getItem("ultradien.zen") && S.active) setZen(true, true); }catch(e){}
 setInterval(tick, 1000);
 document.addEventListener("visibilitychange", () => { if(!document.hidden){ tick(); renderWelcome(); } });

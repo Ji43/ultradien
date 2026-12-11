@@ -28,7 +28,8 @@ with sync_playwright() as p:
         vis=pg.locator("#welcome").is_visible(); h2=pg.locator("#welcome-h").inner_text() if vis else ""
         ok(vis and h2==expect, f"dernier bloc il y a {days} j -> « {h2} » (attendu « {expect} »)")
         if days==1:
-            ok("Relire la règle" in pg.locator("#welcome").inner_text(), "prochaine étape affichée")
+            ok("Dernier bloc" in pg.locator("#welcome").inner_text() and "45 min" in pg.locator("#welcome").inner_text(), "dernier bloc de la tâche affiché")
+            ok("Relire la règle" not in pg.locator("#welcome").inner_text(), "plus de prochaine étape affichée")
             ok("Leçon de grammaire" in pg.locator("#welcome").inner_text(), "dernière tâche affichée (et non la tâche courante)")
             pg.click("#w-go"); pg.wait_for_timeout(300)
             st=pg.evaluate("JSON.parse(localStorage.getItem('ultradien.v1')).S")
