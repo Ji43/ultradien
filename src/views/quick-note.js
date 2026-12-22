@@ -11,7 +11,7 @@ import { announce } from "../ui/announce.js";
 export function renderQuickNote() {
   {
     const i = $("#qnote-in"),
-      ph = innerWidth < 480 ? "Une tâche, une info…" : "Noter sans décrocher : une tâche, une info…";
+      ph = innerWidth < 480 ? "Une tâche, une info…" : "Noter une tâche, une info…";
     if (i.placeholder !== ph) i.placeholder = ph;
   }
   const f = $("#qnote"),

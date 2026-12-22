@@ -1,10 +1,16 @@
-import { endBlock, startBlock, takePause } from "../actions/blocks.js";
+import { startBlock, takePause } from "../actions/blocks.js";
 import { checkOpenBlock } from "../actions/open-block.js";
 import { refresh, render } from "./render.js";
 import { MIN, RITE_MS } from "../constants.js";
+import { formatDuration } from "../lib/time.js";
 import { chime } from "../services/audio.js";
+import { notify } from "../services/notify.js";
+import { DEVICE } from "../state/device.js";
 import { saveLocal, saveState, state } from "../state/store.js";
 import { ui } from "../state/ui.js";
+
+/* Un bloc lancé sur un autre appareil n'alerte que là-bas */
+const here = (block) => !block.dev || block.dev === DEVICE;
 
 export function tick() {
   checkOpenBlock();
@@ -40,6 +46,7 @@ export function tick() {
     if (!state.active.longChimed && el >= 90 * MIN) {
       state.active.longChimed = true;
       chime("end");
+      if (here(state.active)) notify("90 min de travail léger", "Le chrono continue. Pense à faire une vraie pause.");
       saveLocal();
     }
     refresh("dial");
@@ -52,9 +59,15 @@ export function tick() {
       chime("warm");
       saveLocal();
     }
-    if (el >= state.active.cap * MIN) {
-      endBlock(true);
-      return;
+    if (!state.active.capChimed && el >= state.active.cap * MIN) {
+      state.active.capChimed = true;
+      chime("end");
+      if (here(state.active))
+        notify(
+          "Cycle terminé",
+          `${formatDuration(state.active.cap * MIN)} de concentration. Le minuteur continue jusqu'à ce que tu l'arrêtes.`,
+        );
+      saveLocal();
     }
     refresh("dial");
   } else if (state.pause) {
@@ -67,6 +80,7 @@ export function tick() {
     if (Date.now() - state.pause.start >= state.pause.minutes * MIN && !state.pause.chimed) {
       state.pause.chimed = true;
       chime("rest");
+      notify("Pause terminée", "Prêt pour un nouveau bloc ?");
       saveState();
       refresh("controls");
     }
@@ -77,6 +91,13 @@ export function tick() {
 /* Une seconde de vie : avance le minuteur, déclenche les fins de phase */
 export function initTicker() {
   setInterval(tick, 1000);
+  // Fenêtre cachée : le worker garde le rythme, pour que l'alerte parte à l'heure
+  try {
+    const heartbeat = new Worker(new URL("./heartbeat.worker.js", import.meta.url), { type: "module" });
+    heartbeat.onmessage = () => document.hidden && tick();
+  } catch {
+    /* sans worker, l'alerte peut avoir jusqu'à une minute de retard */
+  }
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden) {
       tick();

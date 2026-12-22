@@ -34,15 +34,14 @@ export function renderHistory() {
     wDeep = sumMs(week.filter((s) => modeOf(s) === "deep")),
     wLight = sumMs(week) - wDeep;
   const rated = week.filter((s) => s.focus),
-    lvl = avgLevel(week),
-    rec = week.length ? (week.reduce((a, s) => a + (s.recenters || 0), 0) / week.length).toFixed(1).replace(".", ",") : "0";
+    lvl = avgLevel(week);
   const pct = Math.min(100, (dd.deep / (budget * MIN)) * 100);
   $("#summary").innerHTML = `
     <div class="stat main-stat"><h3>Aujourd'hui</h3><b class="num">${formatDuration(dd.deep)}</b>
       <div class="thread" role="img" aria-label="${Math.round(pct)} % du budget profond">${pct ? `<i style="width:${pct}%;--c:var(--focus)"></i>` : ""}</div>
       <p>en profond, sur un budget de ${formatDuration(budget * MIN)}${dd.light ? ` · ${formatDuration(dd.light)} en léger` : ""}</p></div>
     <div class="stat"><h3>Cette semaine</h3><b class="num">${formatDuration(wDeep)}</b><p>en profond${wLight ? ` · ${formatDuration(wLight)} en léger` : ""} · ${week.length} bloc${week.length > 1 ? "s" : ""}</p></div>
-    <div class="stat"><h3>Concentration de la semaine</h3><b>${lvl ? RATINGS[Math.round(lvl) - 1] : "—"}</b><p>${rated.length ? `moyenne de ${rated.length} bloc${rated.length > 1 ? "s notés" : " noté"}` : "aucun bloc noté"} · ${rec} recentrage${rec === "1,0" || rec === "0" ? "" : "s"} par bloc</p></div>`;
+    <div class="stat"><h3>Concentration de la semaine</h3><b>${lvl ? RATINGS[Math.round(lvl) - 1] : "—"}</b><p>${rated.length ? `moyenne de ${rated.length} bloc${rated.length > 1 ? "s notés" : " noté"}` : "aucun bloc noté"}</p></div>`;
   // Semaine
   const off = ui.weekOffset,
     start = weekStart(off),
@@ -123,11 +122,10 @@ export function renderHistory() {
     ws = weekStart(0),
     key = ui.sort === "week" ? "week" : "total";
   const gstat = (list) => {
-    const o = { total: 0, week: 0, blocks: 0, recenters: 0, focus: 0, rated: 0 };
+    const o = { total: 0, week: 0, blocks: 0, focus: 0, rated: 0 };
     list.forEach((s) => {
       o.total += s.ms;
       o.blocks++;
-      o.recenters += s.recenters || 0;
       if (s.focus) {
         o.focus += s.focus;
         o.rated++;
@@ -151,11 +149,11 @@ export function renderHistory() {
   $("#what-meta").textContent = ss.length ? `${formatDuration(sumMs(ss))} depuis le début` : "";
   const open = ui.openProj || (ui.openProj = new Set());
   const cells = (o) =>
-    `<td class="r num">${formatDuration(o.total)}</td><td class="r num">${o.week ? formatDuration(o.week) : "—"}</td><td class="r num hide-md">${o.blocks}</td><td class="r num hide-md">${(o.recenters / o.blocks).toFixed(1).replace(".", ",")}</td><td class="hide-md">${o.rated ? RATINGS[Math.round(o.focus / o.rated) - 1] : "—"}</td>`;
+    `<td class="r num">${formatDuration(o.total)}</td><td class="r num">${o.week ? formatDuration(o.week) : "—"}</td><td class="r num hide-md">${o.blocks}</td><td class="hide-md">${o.rated ? RATINGS[Math.round(o.focus / o.rated) - 1] : "—"}</td>`;
   const th = (k, l) =>
     `<th class="r" aria-sort="${key === k ? "descending" : "none"}"><button type="button" data-sort="${k}">${l}</button></th>`;
   $("#totals").innerHTML =
-    `<thead><tr><th>Projet et tâches</th>${th("total", "Total")}${th("week", "Semaine")}<th class="r hide-md">Blocs</th><th class="r hide-md">Recentrages par bloc</th><th class="hide-md">Concentration</th></tr></thead><tbody>` +
+    `<thead><tr><th>Projet et tâches</th>${th("total", "Total")}${th("week", "Semaine")}<th class="r hide-md">Blocs</th><th class="hide-md">Concentration</th></tr></thead><tbody>` +
     (groupsH.length
       ? groupsH
           .map((g) => {
@@ -249,7 +247,7 @@ export function renderHistory() {
         .map((s) => {
           const tk = taskById(s.taskId),
             noted = s.note || (s.causes && s.causes.length);
-          return `<li class="jrow ${noted ? "noted" : ""}"><div class="jmeta"><span class="task-n">${escapeHtml(tk ? tk.name : "Tâche supprimée")}</span><span class="num">${dateLabel(s.start)}</span><span>${modeOf(s) === "light" ? "léger" : "profond"} · ${formatDuration(s.ms)}${s.recenters ? ` · ${s.recenters} recentrage${s.recenters > 1 ? "s" : ""}` : ""}${(() => {
+          return `<li class="jrow ${noted ? "noted" : ""}"><div class="jmeta"><span class="task-n">${escapeHtml(tk ? tk.name : "Tâche supprimée")}</span><span class="num">${dateLabel(s.start)}</span><span>${modeOf(s) === "light" ? "léger" : "profond"} · ${formatDuration(s.ms)}${(() => {
             const k = liveNotes().filter((x) => x.sid === s.id).length;
             return k ? ` · ${k} note${k > 1 ? "s" : ""} rapide${k > 1 ? "s" : ""}` : "";
           })()}</span></div>

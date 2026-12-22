@@ -139,9 +139,6 @@
   .btn.blue:hover {
     background: var(--focus-h);
   }
-  .btn.rose:hover {
-    background: var(--pin-h);
-  }
   .btn.sage:hover {
     background: var(--rest-h);
   }

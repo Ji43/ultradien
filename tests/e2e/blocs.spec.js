@@ -9,20 +9,19 @@ test("ajouter une tâche, elle survit au rechargement", async ({ page }) => {
   await expect(page.locator("#groups")).toContainText("Tâche de test");
 });
 
-test("un bloc complet : départ, recentrage, note, fin, bilan, pause", async ({ page }) => {
+test("un bloc complet : départ, note, fin, bilan, pause", async ({ page }) => {
   await page.clock.install();
   await seed(page);
   await page.goto("/");
   await page.keyboard.press("Space");
   await page.clock.runFor(20 * MIN);
-  await page.keyboard.press("r");
   await page.keyboard.press("n");
   await page.keyboard.type("Rappeler le support");
   await page.keyboard.press("Enter");
   await page.click("#b-end");
   await page.click("[data-rate='3']");
   const [s] = await storedSessions(page);
-  expect(s).toMatchObject({ taskId: "t1", mode: "deep", recenters: 1, focus: 3 });
+  expect(s).toMatchObject({ taskId: "t1", mode: "deep", focus: 3 });
   expect(Math.round(s.ms / MIN)).toBe(20);
   await page.click("#b-pause");
   await expect(page.locator("#rest-note")).toBeVisible();
@@ -30,14 +29,23 @@ test("un bloc complet : départ, recentrage, note, fin, bilan, pause", async ({ 
   await expect(page.locator("#notes-list")).toContainText("Rappeler le support");
 });
 
-test("un bloc profond s'arrête seul à son plafond", async ({ page }) => {
+test("passé la durée choisie, le bloc continue de compter jusqu'à l'arrêt", async ({ page }) => {
   await page.clock.install();
   await seed(page, { state: { settings: { cap: 30, warm: 5, ritual: false } } });
   await page.goto("/");
   await page.click("#b-start");
-  await page.clock.runFor(31 * MIN);
-  await expect(page.locator(".phase")).toHaveText("Bloc terminé");
-  expect((await storedSessions(page))[0].ms).toBe(30 * MIN);
+  await page.clock.runFor(42 * MIN);
+  await expect(page.locator(".phase")).toHaveText("Temps dépassé");
+  await expect(page.locator("#dial-sub")).toContainText("30 min sont faites, plus 12 min");
+  expect(await storedSessions(page)).toEqual([]);
+  await page.click("#b-end");
+  await expect(page.locator("#confetti")).toHaveCount(1);
+  expect(Math.round((await storedSessions(page))[0].ms / MIN)).toBe(42);
+  await page.click("#b-planned");
+  const [s] = await storedSessions(page);
+  expect(s.ms).toBe(30 * MIN);
+  expect(s.end - s.start).toBe(30 * MIN);
+  await expect(page.locator("#b-planned")).toHaveCount(0);
 });
 
 test("le mode zen ne garde que le minuteur, Échap en sort", async ({ page }) => {
@@ -52,7 +60,7 @@ test("le mode zen ne garde que le minuteur, Échap en sort", async ({ page }) =>
 
 test("supprimer une tâche retire aussi son temps", async ({ page }) => {
   await seed(page, {
-    sessions: [{ id: "s1", taskId: "t1", start: Date.now() - 3 * 3600000, end: 0, ms: 30 * MIN, recenters: 0 }],
+    sessions: [{ id: "s1", taskId: "t1", start: Date.now() - 3 * 3600000, end: 0, ms: 30 * MIN }],
   });
   await page.goto("/");
   await page.click("[data-menu=t1]");

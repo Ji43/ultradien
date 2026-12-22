@@ -74,12 +74,10 @@ export function dayPageHTML(k, press) {
     .join("");
   const deep = sumMs(list.filter((s) => modeOf(s) === "deep")),
     light = tot - deep,
-    rec = list.reduce((a, s) => a + (s.recenters || 0), 0),
     lvl = avgLevel(list);
   const facts = [
     deep ? `Profond ${formatDuration(deep)}` : "",
     light ? `Léger ${formatDuration(light)}` : "",
-    rec ? `${rec} recentrage${rec > 1 ? "s" : ""}` : "",
     lvl ? `niveau moyen : ${RATINGS[Math.round(lvl) - 1].toLowerCase()}` : "",
   ]
     .filter(Boolean)

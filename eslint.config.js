@@ -12,6 +12,7 @@ export default [
     // Les dépendances vont dans un seul sens (voir docs/ARCHITECTURE.md) : aucun cycle entre modules
     rules: { "import-x/no-cycle": "error", "import-x/named": "error" },
   },
+  { files: ["public/*.js", "src/**/*.worker.js"], languageOptions: { globals: globals.serviceworker } },
   { files: ["*.config.js", "tests/**/*.js"], languageOptions: { globals: { ...globals.node, ...globals.browser } } },
   { rules: { "no-empty": ["error", { allowEmptyCatch: true }], "no-unused-vars": ["error", { caughtErrors: "none" }] } },
 ];

@@ -22,7 +22,6 @@ export const session = (id, start, minutes, more = {}) => ({
   start,
   end: start + minutes * MIN,
   ms: minutes * MIN,
-  recenters: 0,
   ...more,
 });
 
@@ -61,7 +60,6 @@ export const deepBlock = (minutesAgo, more = {}) => ({
   cap: 90,
   warm: 7,
   base: 0,
-  recenters: [],
   warmChimed: true,
   ...more,
 });

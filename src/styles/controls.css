@@ -40,9 +40,6 @@
 .btn.blue {
   background: var(--focus);
 }
-.btn.rose {
-  background: var(--pin);
-}
 .btn.sage {
   background: var(--rest);
 }

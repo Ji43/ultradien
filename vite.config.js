@@ -11,6 +11,7 @@ export default defineConfig({
       manifest: false, // public/manifest.webmanifest
       workbox: {
         globPatterns: ["**/*.{html,js,css,woff2,svg,png,webmanifest}"],
+        importScripts: ["sw-notifications.js"],
         navigateFallback: "index.html",
         skipWaiting: true,
         clientsClaim: true,

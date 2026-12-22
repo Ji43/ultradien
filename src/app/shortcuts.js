@@ -1,11 +1,11 @@
-import { beginBlock, recenter } from "../actions/blocks.js";
+import { beginBlock } from "../actions/blocks.js";
 import { setZen } from "./zen.js";
 import { $ } from "../lib/dom.js";
 import { state } from "../state/store.js";
 import { ui } from "../state/ui.js";
 
 export function initShortcuts() {
-  /* Raccourcis : Espace lance un bloc, R recentre — seulement quand le focus n'est sur aucune commande */
+  /* Raccourcis : Espace lance un bloc, seulement quand le focus n'est sur aucune commande */
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && ui.zen && !e.target.closest("input,textarea,select")) {
       e.preventDefault();
@@ -32,11 +32,7 @@ export function initShortcuts() {
       return;
     if (e.code === "Space") {
       e.preventDefault();
-      if (!state.active && !state.rite && !state.review && !false) beginBlock();
-    }
-    if ((e.key === "r" || e.key === "R") && state.active && !ui.stale) {
-      e.preventDefault();
-      recenter();
+      if (!state.active && !state.rite && !state.review) beginBlock();
     }
   });
 }

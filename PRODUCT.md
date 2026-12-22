@@ -19,20 +19,19 @@ Appliquer la méthode de concentration décrite par Andrew Huberman : des blocs 
 
 ## Positioning
 
-Ce n'est pas un minuteur Pomodoro à intervalles fixes : le bloc a un plafond (90 min) et non une durée imposée, l'échauffement fait partie du bloc, les décrochages se notent sans culpabilité (« je me recentre »), et la pause est une consigne de défocalisation proportionnée à l'effort, pas un simple compte à rebours.
+Ce n'est pas un minuteur Pomodoro à intervalles fixes : la durée choisie (90 min au plus) est un repère et non un couperet : le minuteur alerte, puis continue de compter, l'échauffement fait partie du bloc, les décrochages se notent sans culpabilité après coup, dans le bilan du bloc, et la pause est une consigne de défocalisation proportionnée à l'effort, pas un simple compte à rebours.
 
 ## Operating Context
 
-L'appli reste ouverte dans un onglet du navigateur pendant le travail ; le titre de l'onglet affiche le temps restant, l'interface s'efface. Pendant la pause, l'utilisatrice doit quitter l'écran (pas de téléphone, tâches machinales). Signal de fin : un son doux (fin d'échauffement, fin de bloc, fin de pause). Pas de notifications système.
+L'appli reste ouverte dans un onglet du navigateur pendant le travail ; le titre de l'onglet affiche le temps restant, l'interface s'efface. Pendant la pause, l'utilisatrice doit quitter l'écran (pas de téléphone, tâches machinales). Signal de fin : un son doux (fin d'échauffement, fin de bloc, fin de pause). Notifications du système à la fin d'un cycle et d'une pause, activables sur chaque appareil.
 
 ## Capabilities and Constraints
 
 - Tâches libres ; projets (regroupements) créés au fil de l'eau par l'utilisatrice, nombreux, jamais imposés.
 - Persistance durable : rien ne se remet à zéro à la relance ; historique jour, semaine, total par tâche et par projet.
-- Bloc arrêtable à tout moment sans être compté comme un échec ; plafond 90 min.
-- Compteur de recentrages par bloc.
+- Bloc arrêtable à tout moment sans être compté comme un échec ; cycle de 90 min au plus, dépassement compté.
 - Pause de défocalisation entre 10 et 30 min, proportionnée à la durée du bloc.
-- Contraintes navigateur : pas d'alert/confirm, pas de notifications système, son seulement après une interaction ; doit rester pleinement utilisable hors ligne.
+- Contraintes navigateur : pas d'alert/confirm, notifications seulement avec l'accord du navigateur et l'appli ouverte, son seulement après une interaction ; doit rester pleinement utilisable hors ligne.
 
 ## Brand Commitments
 

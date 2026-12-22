@@ -1,15 +1,17 @@
 import { refresh, render } from "../app/render.js";
 import { setZen } from "../app/zen.js";
 import { MIN, SERIES_MAX } from "../constants.js";
-import { canChain, flowBreak, pauseMinutes } from "../domain/rhythm.js";
+import { canChain, flowBreak, overtime, pauseMinutes } from "../domain/rhythm.js";
+import { toSession } from "../domain/session.js";
 import { $ } from "../lib/dom.js";
 import { uid } from "../lib/ids.js";
 import { dayKey, formatDuration, monthKey } from "../lib/time.js";
-import { ambient, chime, unlockAudio } from "../services/audio.js";
+import { ambient, unlockAudio } from "../services/audio.js";
+import { askOnce, clearNotifications } from "../services/notify.js";
 import { DEVICE } from "../state/device.js";
-import { seriesMs } from "../state/selectors.js";
+import { seriesMs, sessionOf } from "../state/selectors.js";
 import { addSession, persist, purgeDeleted, saveState, state } from "../state/store.js";
-import { fresh, ui } from "../state/ui.js";
+import { ui } from "../state/ui.js";
 import { confetti } from "../ui/confetti.js";
 import { toast } from "../ui/toast.js";
 
@@ -41,7 +43,6 @@ export function startLight() {
     cap: 0,
     warm: 0,
     base: 0,
-    recenters: [],
     longChimed: false,
     dev: DEVICE,
   };
@@ -57,13 +58,14 @@ export function lightPause() {
     ms = end - a.start;
   state.active = null;
   ambient.stop();
+  clearNotifications();
   if (ms < MIN) {
     toast("Moins d'une minute : non enregistré.");
     saveState();
     render();
     return;
   }
-  addSession({ id: a.id, taskId: a.taskId, start: a.start, end, ms, recenters: a.recenters.length, mode: "light" });
+  addSession(toSession(a, end));
   const mins = flowBreak(ms);
   state.pause = {
     start: end,
@@ -80,31 +82,11 @@ export function lightPause() {
 }
 
 export function endDay() {
-  const a = state.active;
-  if (a && a.light) {
-    const end = Date.now(),
-      ms = end - a.start;
-    if (ms >= MIN) {
-      addSession({ id: a.id, taskId: a.taskId, start: a.start, end, ms, recenters: a.recenters.length, mode: "light" });
-      ui.party = true;
-    }
-  } else if (a) {
-    const end = Math.min(Date.now(), a.start + a.cap * MIN),
-      ms = end - a.start;
-    if (ms >= MIN) {
-      addSession({
-        id: a.id,
-        taskId: a.taskId,
-        start: a.start,
-        end,
-        ms,
-        recenters: a.recenters.length,
-        cap: a.cap,
-        mode: "deep",
-        chained: (a.base || 0) > 0,
-      });
-      ui.party = true;
-    }
+  const a = state.active,
+    end = Date.now();
+  if (a && end - a.start >= MIN) {
+    addSession(toSession(a, end));
+    ui.party = true;
   }
   state.active = null;
   state.rite = null;
@@ -112,6 +94,7 @@ export function endDay() {
   state.pause = null;
   state.chain = null;
   ambient.stop();
+  clearNotifications();
   state.dayEnd = { at: Date.now(), closed: true };
   ui.stampAnim = dayKey(Date.now());
   setZen(false, true);
@@ -131,6 +114,11 @@ export function beginBlock() {
     return;
   }
   unlockAudio();
+  clearNotifications();
+  askOnce().then((on) => {
+    if (on) toast("Notifications activées : tu seras prévenu à la fin d'un cycle ou d'une pause.");
+    refresh("settings");
+  });
   state.dayEnd = null;
   if (state.mode === "light") return startLight();
   if (state.settings.ritual !== false && !state.chain) {
@@ -161,7 +149,6 @@ export function startBlock() {
     cap,
     warm,
     base,
-    recenters: [],
     warmChimed: false,
     dev: DEVICE,
   };
@@ -170,53 +157,47 @@ export function startBlock() {
   render();
 }
 
-export function recenter() {
-  if (!state.active) return;
-  state.active.recenters.push(Date.now() - state.active.start);
-  fresh.pin = state.active.recenters.length;
-  saveState();
-  refresh("dial");
-  refresh("controls");
-  toast(`Recentrage ${state.active.recenters.length} : une épingle de plus, reviens au fil.`);
-}
-
-export function endBlock(auto = false) {
+/* Seule la personne arrête un bloc profond : passé la durée choisie, le minuteur alerte et continue de compter */
+export function endBlock() {
   const a = state.active;
   if (!a) return;
-  const end = Math.min(Date.now(), a.start + a.cap * MIN),
+  const end = Date.now(),
     ms = end - a.start;
   state.active = null;
   ambient.stop();
+  clearNotifications();
   if (ms < MIN) {
     toast("Bloc de moins d'une minute : non enregistré.");
     saveState();
     render();
     return;
   }
-  const sess = {
-    id: a.id,
-    taskId: a.taskId,
-    start: a.start,
-    end,
-    ms,
-    recenters: a.recenters.length,
-    cap: a.cap,
-    chained: (a.base || 0) > 0,
-    mode: "deep",
-  };
-  addSession(sess);
-  ui.party = true;
+  addSession(toSession(a, end));
   const total = (a.base || 0) + ms;
   state.chain = { ms: total };
-  state.review = { sid: a.id, month: monthKey(a.start), ms, total, end, auto, rating: null };
+  state.review = { sid: a.id, month: monthKey(a.start), ms, total, end, cap: a.cap, rating: null };
   setZen(false, true);
-  if (auto) chime("end");
   saveState();
   render();
-  if (ui.party) {
-    ui.party = false;
-    confetti();
-  }
+  confetti();
+}
+
+/* Bloc oublié en route : ne garder que la durée prévue */
+export function keepPlanned() {
+  const r = state.review,
+    s = r && sessionOf(r);
+  if (!s || !overtime(r)) return;
+  const extra = r.ms - r.cap * MIN;
+  s.ms -= extra;
+  s.end -= extra;
+  s.upd = Date.now();
+  r.ms -= extra;
+  r.total -= extra;
+  if (state.chain) state.chain.ms -= extra;
+  persist(r.month);
+  saveState();
+  render();
+  toast(`Bloc ramené à ${formatDuration(r.ms)}.`);
 }
 
 export function discardReview() {

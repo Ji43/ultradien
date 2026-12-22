@@ -4,7 +4,6 @@ import { $ } from "../lib/dom.js";
 import { formatClock, formatDuration } from "../lib/time.js";
 import { dayTotals, taskById } from "../state/selectors.js";
 import { state } from "../state/store.js";
-import { fresh } from "../state/ui.js";
 
 /* Dernières valeurs écrites dans la page, pour ne toucher que ce qui change */
 const last = { phase: "", bg: "", running: null };
@@ -22,7 +21,6 @@ export function renderDial() {
     col = "none",
     big,
     sub,
-    pins = [],
     cursor = false;
   const r = state.review,
     t0 = taskById(state.currentTaskId);
@@ -38,7 +36,6 @@ export function renderDial() {
       el >= 90 * MIN
         ? "Plus de 90 min : pense à faire une vraie pause."
         : `Chrono libre. Pause méritée si tu t'arrêtes maintenant : ${flowBreak(el)} min.`;
-    pins = a.recenters.map((t) => Math.min(60, t / MIN));
     document.title = `${formatClock(el)} · Léger — Ultradien`;
   } else if (state.rite) {
     const el = Math.min(RITE_MS, now - state.rite.start),
@@ -58,17 +55,19 @@ export function renderDial() {
     doneMin = Math.min(total, base + el / MIN);
     warmMin = a.warm;
     cursor = true;
-    const inWarm = el < a.warm * MIN;
-    phase = inWarm ? "Échauffement" : "Concentration";
+    const inWarm = el < a.warm * MIN,
+      over = el - a.cap * MIN;
+    phase = inWarm ? "Échauffement" : over >= 0 ? "Temps dépassé" : "Concentration";
     col = inWarm ? "warm" : "focus";
     big = formatClock(el);
     sub = inWarm
       ? `Normal de flotter au début. Concentration dans ${Math.ceil((a.warm * MIN - el) / MIN)} min.`
-      : base
-        ? `Série : ${formatDuration(a.base + el)} sur ${SERIES_MAX} min. Tu peux t'arrêter avant.`
-        : `Plafond dans ${Math.ceil((a.cap * MIN - el) / MIN)} min. Tu peux t'arrêter avant.`;
-    pins = a.recenters.map((t) => base + t / MIN);
-    document.title = `${formatClock(a.cap * MIN - el)} · ${phase} — Ultradien`;
+      : over >= 0
+        ? `Tes ${formatDuration(a.cap * MIN)} sont faites${over >= MIN ? `, plus ${formatDuration(over)}` : ""}. Arrête-toi quand tu veux, ça compte.`
+        : base
+          ? `Série : ${formatDuration(a.base + el)} sur ${SERIES_MAX} min. Tu peux t'arrêter avant.`
+          : `Fin prévue dans ${Math.ceil((a.cap * MIN - el) / MIN)} min. Tu peux t'arrêter avant.`;
+    document.title = `${over >= 0 ? `+${formatClock(over)}` : formatClock(-over)} · ${phase} — Ultradien`;
   } else if (r) {
     total = SERIES_MAX;
     doneMin = Math.min(SERIES_MAX, r.total / MIN);
@@ -203,13 +202,6 @@ export function renderDial() {
     const [x, y] = xy(RM, Math.min(doneMin, total));
     svg += `<circle cx="${f1(x)}" cy="${f1(y + 2)}" r="13" fill="#000" opacity=".08"/><circle cx="${f1(x)}" cy="${f1(y)}" r="12" fill="var(--ground)" stroke="var(--ink)" stroke-width="2"/>`;
   }
-  // recentrages : petits drapeaux roses à l'intérieur du cadran
-  pins.forEach((m, i) => {
-    const [x, y] = xy(R0 - 14, Math.min(total, m)),
-      [x2, y2] = xy(R0 + 2, Math.min(total, m));
-    svg += `<g class="${i + 1 === fresh.pin ? "pin-new" : ""}"><line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="7" fill="var(--pin)" stroke="var(--ink)" stroke-width="2"/></g>`;
-  });
-  fresh.pin = 0;
   const digits = String(big).replace(/\d/g, (d) => `<span class="d">${d}</span>`);
   $("#pillow").innerHTML = `<svg viewBox="0 0 380 380" aria-hidden="true" focusable="false">${svg}</svg>
     <div class="center"><div class="clock num${/\s/.test(big) ? " small" : ""}">${digits}</div><div class="phase">${phase}</div></div>`;

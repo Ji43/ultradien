@@ -1,6 +1,7 @@
 import { render } from "../app/render.js";
 import { setZen } from "../app/zen.js";
 import { MIN } from "../constants.js";
+import { toSession } from "../domain/session.js";
 import { formatDuration } from "../lib/time.js";
 import { ambient } from "../services/audio.js";
 import { DEVICE } from "../state/device.js";
@@ -43,10 +44,12 @@ export function checkOpenBlock() {
   if (!ui.stale && (now - seenWritten > 15000 || (a && seenWritten < a.start))) writeSeen();
 }
 
+/* Fins possibles : dernière activité, durée prévue (bloc profond dépassé), ou maintenant */
 export function staleEnds() {
   const a = state.active,
-    capEnd = a.light ? Infinity : a.start + a.cap * MIN;
-  return { at: Math.min(ui.stale.at, capEnd), now: Math.min(Date.now(), capEnd), full: Date.now() >= capEnd };
+    now = Date.now(),
+    planned = a.light ? Infinity : a.start + a.cap * MIN;
+  return { at: ui.stale.at, cap: planned < now ? planned : null, now };
 }
 
 export function closeStale(which) {
@@ -65,21 +68,7 @@ export function closeStale(which) {
     const end = e[which],
       ms = end - a.start;
     if (ms >= MIN) {
-      addSession(
-        a.light
-          ? { id: a.id, taskId: a.taskId, start: a.start, end, ms, recenters: a.recenters.length, mode: "light" }
-          : {
-              id: a.id,
-              taskId: a.taskId,
-              start: a.start,
-              end,
-              ms,
-              recenters: a.recenters.length,
-              cap: a.cap,
-              mode: "deep",
-              chained: (a.base || 0) > 0,
-            },
-      );
+      addSession(toSession(a, end));
       toast(`Bloc enregistré : ${formatDuration(ms)}.`);
     } else toast("Moins d'une minute : bloc non enregistré.");
   } else toast("Bloc non enregistré.");

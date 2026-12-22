@@ -1,7 +1,7 @@
 import { $ } from "../lib/dom.js";
 
 /* Confettis de papier en fin de bloc : petits bouts pastel bordés d'encre, qui jaillissent du cadran et retombent
-   en virevoltant (~2 s). Rien si l'utilisatrice demande de réduire les animations. */
+   en virevoltant (~2 s). Rien si le système demande de réduire les animations. */
 export function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   const old = document.getElementById("confetti");
@@ -20,9 +20,7 @@ export function confetti() {
   g.scale(dpr, dpr);
   const css = getComputedStyle(document.documentElement),
     v = (n) => css.getPropertyValue(n).trim();
-  const inks = ["--lav", "--butter", "--aqua", "--mauve", "--pista", "--sable", "--focus", "--rest", "--pin"]
-      .map(v)
-      .filter(Boolean),
+  const inks = ["--lav", "--butter", "--aqua", "--mauve", "--pista", "--sable", "--focus", "--rest"].map(v).filter(Boolean),
     ink = v("--ink") || "#1B1B1B";
   const pil = $("#pillow"),
     r = pil && pil.offsetParent ? pil.getBoundingClientRect() : null;

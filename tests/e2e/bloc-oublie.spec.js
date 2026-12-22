@@ -15,13 +15,17 @@ test("« Arrêté vers… » enregistre jusqu'à la fermeture, sans confettis", 
   await expect(page.locator("#confetti")).toHaveCount(0);
 });
 
-test("un bloc profond ne dépasse jamais sa durée choisie", async ({ page }) => {
-  await seed(page, { state: { active: deepBlock(3 * HOUR) }, seen: seenAfter(3 * HOUR, 30) });
-  await page.goto("/");
-  await expect(page.locator("#st-now")).toContainText("Bloc complet");
-  await page.click("#st-now");
-  expect((await storedSessions(page))[0].ms).toBe(90 * MIN);
-});
+for (const [button, minutes] of [
+  ["#st-at", 30],
+  ["#st-cap", 90],
+  ["#st-now", 180],
+])
+  test(`bloc profond oublié : ${button} enregistre ${minutes} min`, async ({ page }) => {
+    await seed(page, { state: { active: deepBlock(3 * HOUR) }, seen: seenAfter(3 * HOUR, 30) });
+    await page.goto("/");
+    await page.click(button);
+    expect(Math.round((await storedSessions(page))[0].ms / MIN)).toBe(minutes);
+  });
 
 test("« Ne pas l'enregistrer » ne compte rien", async ({ page }) => {
   await seed(page, { state: { active: lightBlock(5 * HOUR) }, seen: seenAfter(5 * HOUR, 20) });

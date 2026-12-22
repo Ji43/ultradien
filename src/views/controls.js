@@ -8,7 +8,7 @@ import {
   endDay,
   extendPause,
   lightPause,
-  recenter,
+  keepPlanned,
   startBlock,
   takePause,
 } from "../actions/blocks.js";
@@ -17,7 +17,7 @@ import { noteBlock } from "../actions/review.js";
 import { showTab } from "../app/navigation.js";
 import { refresh } from "../app/render.js";
 import { MIN, SERIES_MAX } from "../constants.js";
-import { canChain, pauseMinutes } from "../domain/rhythm.js";
+import { canChain, overtime, pauseMinutes } from "../domain/rhythm.js";
 import { $ } from "../lib/dom.js";
 import { atTime, formatDuration } from "../lib/time.js";
 import { liveNotes, sessionOf } from "../state/selectors.js";
@@ -40,11 +40,7 @@ export function renderControls() {
   if (ui.stale && state.active) {
     html = staleHTML();
   } else if (state.active && state.active.light) {
-    html = row(
-      `<button class="btn fill rose" id="b-rec" type="button">${ICON.pin}Je me recentre <span class="kbd" aria-hidden="true">R</span></button>
-      <button class="btn fill sage" id="b-lp" type="button">${ICON.pauseI}Faire une pause</button>`,
-      stopBtn,
-    );
+    html = row(`<button class="btn fill sage" id="b-lp" type="button">${ICON.pauseI}Faire une pause</button>`, stopBtn);
   } else if (state.rite) {
     html = row(
       `<button class="btn fill blue" id="b-go" type="button">${ICON.play}Commencer maintenant</button>`,
@@ -52,8 +48,7 @@ export function renderControls() {
     );
   } else if (state.active) {
     html = row(
-      `<button class="btn fill rose" id="b-rec" type="button">${ICON.pin}Je me recentre <span class="kbd" aria-hidden="true">R</span></button>
-      <button class="btn fill blue" id="b-end" type="button">${ICON.stop}Terminer le bloc</button>`,
+      `<button class="btn fill blue" id="b-end" type="button">${ICON.stop}Terminer le bloc</button>`,
       `<button class="btn quiet md" id="b-cancel" type="button">Annuler le bloc</button>`,
     );
   } else if (r) {
@@ -68,6 +63,7 @@ export function renderControls() {
       })()}
       ${chain && r.rating === 4 ? `<p class="hint">Tu es en flow : enchaîne tant que ça coule.</p>` : chain ? `<p class="hint">Bloc court : tu peux enchaîner sans pause.</p>` : ""}
       ${row(`${chain ? `<button class="btn fill blue" id="b-chain" type="button">${ICON.play}Enchaîner ${next} min</button>` : ""}<button class="btn fill sage" id="b-pause" type="button">${ICON.pauseI}Prendre la pause · ${pauseMinutes(r.total)} min</button>`, stopBtn)}
+      ${overtime(r) ? `<button type="button" class="link-btn" id="b-planned">Bloc oublié en route ? Ne compter que les ${formatDuration(r.cap * MIN)} prévues</button>` : ""}
       <button type="button" class="link-btn" id="b-discard">Bloc lancé par erreur ? Le supprimer</button></div>`;
   } else if (state.pause) {
     const over = Date.now() - state.pause.start >= state.pause.minutes * MIN;
@@ -87,15 +83,16 @@ export function renderControls() {
     const b = c.querySelector("#" + id);
     if (b) b.onclick = fn;
   };
-  on("b-rec", recenter);
+  on("b-planned", keepPlanned);
   on("b-lp", lightPause);
   on("b-stop", endDay);
   on("st-at", () => closeStale("at"));
+  on("st-cap", () => closeStale("cap"));
   on("st-now", () => closeStale("now"));
   on("st-drop", () => closeStale(null));
   on("b-go", startBlock);
   on("b-x", cancelRite);
-  on("b-end", () => endBlock(false));
+  on("b-end", endBlock);
   on("b-notes", () => showTab("notes", true));
   on("b-chain", chainNext);
   on("b-pause", takePause);
@@ -117,6 +114,7 @@ export function staleHTML() {
   return `<div class="stale" role="group" aria-labelledby="stale-h"><h3 id="stale-h">Ton bloc tournait encore</h3>
     <p>L'appli s'est fermée ou mise en veille ${atTime(ui.stale.at).includes(" à ") ? "le" : "vers"} ${atTime(ui.stale.at)}, pendant ${a.light ? "un bloc léger" : "un bloc"} commencé ${atTime(a.start).includes(" à ") ? "le" : "à"} ${atTime(a.start)}. Où l'arrêter ?</p>
     <div class="controls"><button class="btn fill blue md" id="st-at" type="button">Arrêté vers ${atTime(e.at)} · ${formatDuration(e.at - a.start)}</button>
-      <button class="btn md" id="st-now" type="button">${e.full ? "Bloc complet" : "Jusqu'à maintenant"} · ${formatDuration(e.now - a.start)}</button>
+      ${e.cap ? `<button class="btn md" id="st-cap" type="button">Durée prévue · ${formatDuration(e.cap - a.start)}</button>` : ""}
+      <button class="btn md" id="st-now" type="button">Jusqu'à maintenant · ${formatDuration(e.now - a.start)}</button>
       <button class="btn quiet md" id="st-drop" type="button">Ne pas l'enregistrer</button></div></div>`;
 }

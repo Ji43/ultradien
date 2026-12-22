@@ -17,8 +17,6 @@ colors:
   pause-survol: "#8FE3CE"
   pause-clair: "#DAFCF3"
   pause-accent: "#37D4AD"
-  recentrage: "#F4B9F5"
-  recentrage-survol: "#EFA6F0"
   leger: "#FDC79F"
   projet-lavande: "#C9B8E6"
   projet-beurre: "#FFDE75"
@@ -101,11 +99,6 @@ components:
     height: "52px"
   button-primary-hover:
     backgroundColor: "{colors.concentration-survol}"
-  button-recentrage:
-    backgroundColor: "{colors.recentrage}"
-    textColor: "{colors.encre}"
-  button-recentrage-hover:
-    backgroundColor: "{colors.recentrage-survol}"
   button-pause:
     backgroundColor: "{colors.pause}"
     textColor: "{colors.encre}"
@@ -282,7 +275,7 @@ L'interface est une maquette en noir et blanc. La couleur ne sert qu'à deux cho
 
 ## Colors
 
-Tout est en noir et blanc sauf l'essentiel. Les couleurs d'accent du kit, adoucies en pastel, marquent les phases du minuteur : jaune pour l'échauffement, bleu pour la concentration, vert d'eau pour la pause, rose pour le recentrage, orange pour le mode léger. Ces pastels colorent le cadran, le libellé de phase (gris 2 quand aucune phase n'est active) et les seuls boutons pleins de l'appli, ceux du minuteur, qui foncent d'un cran au survol. Les teintes claires du kit servent de fonds : bleu clair pour la tâche en cours et le premier chiffre clé, vert d'eau clair pour l'encadré de pause (cerclé de son accent). Chaque projet a un seul pastel, utilisé pour sa pastille, ses barres de progression (cerclées d'encre) et le graphique ; « sans projet » prend le gris 2. Le surlignage de sélection est jaune échauffement.
+Tout est en noir et blanc sauf l'essentiel. Les couleurs d'accent du kit, adoucies en pastel, marquent les phases du minuteur : jaune pour l'échauffement, bleu pour la concentration, vert d'eau pour la pause, orange pour le mode léger. Ces pastels colorent le cadran, le libellé de phase (gris 2 quand aucune phase n'est active) et les seuls boutons pleins de l'appli, ceux du minuteur, qui foncent d'un cran au survol. Les teintes claires du kit servent de fonds : bleu clair pour la tâche en cours et le premier chiffre clé, vert d'eau clair pour l'encadré de pause (cerclé de son accent). Chaque projet a un seul pastel, utilisé pour sa pastille, ses barres de progression (cerclées d'encre) et le graphique ; « sans projet » prend le gris 2. Le surlignage de sélection est jaune échauffement.
 
 ### Named Rules
 
@@ -329,7 +322,7 @@ Les boutons, onglets, pilules de filtre, étiquettes, interrupteur, réglages re
 - **Journal.** Une ligne par bloc, séparées par des filets gris 2 sous un trait encre ; méta en gris 5, puis le niveau, les causes et la note.
 - **Pilule d'état.** Pilule cerclée en haut à droite, pastille d'état et chevron ; elle ouvre l'accordéon de sauvegarde.
 
-Le cadran est propre à l'appli : un anneau gris comme une barre de progression, surligné au pastel de la phase, avec des graduations à l'encre. Ses deux bords sont tracés à main levée (léger tremblé), l'échauffement prévu est hachuré à l'encre et chaque recentrage est planté comme un petit drapeau rose. Le curseur reprend le bouton rond de l'interrupteur du kit. Le graphique de la semaine reprend le même vocabulaire : barres au pastel du projet, hachurées finement, cerclées d'encre 2 px, rayon 4 px, et le budget profond tracé en pointillé encre.
+Le cadran est propre à l'appli : un anneau gris comme une barre de progression, surligné au pastel de la phase, avec des graduations à l'encre. Ses deux bords sont tracés à main levée (léger tremblé) et l'échauffement prévu est hachuré à l'encre. Le curseur reprend le bouton rond de l'interrupteur du kit. Le graphique de la semaine reprend le même vocabulaire : barres au pastel du projet, hachurées finement, cerclées d'encre 2 px, rayon 4 px, et le budget profond tracé en pointillé encre.
 
 ## Dark theme
 

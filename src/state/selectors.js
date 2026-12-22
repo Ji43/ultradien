@@ -27,10 +27,9 @@ export function totals() {
   const out = {},
     ws = weekStart(0);
   for (const s of allSessions()) {
-    const o = out[s.taskId] || (out[s.taskId] = { total: 0, week: 0, blocks: 0, recenters: 0 });
+    const o = out[s.taskId] || (out[s.taskId] = { total: 0, week: 0, blocks: 0 });
     o.total += s.ms;
     o.blocks++;
-    o.recenters += s.recenters || 0;
     if (s.focus) {
       o.focus = (o.focus || 0) + s.focus;
       o.rated = (o.rated || 0) + 1;

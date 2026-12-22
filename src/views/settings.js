@@ -4,11 +4,34 @@ import { refresh } from "../app/render.js";
 import { CAPS, WARMS } from "../constants.js";
 import { $, escapeHtml } from "../lib/dom.js";
 import { ambient, unlockAudio } from "../services/audio.js";
+import { disableNotifications, enableNotifications, notify, notifyStatus } from "../services/notify.js";
 import { ownCauses } from "../state/selectors.js";
 import { saveState, state } from "../state/store.js";
 import { ui } from "../state/ui.js";
 import { ICON } from "../ui/icons.js";
 import { toast } from "../ui/toast.js";
+
+/* Commande et explication selon ce que permet cet appareil */
+function notifyControl() {
+  const s = notifyStatus();
+  if (s === "unsupported") return ["", "Ce navigateur ne les propose pas."];
+  if (s === "blocked")
+    return [
+      "",
+      "Bloquées par le navigateur. Autorise-les dans les réglages du site (icône à gauche de l'adresse), puis recharge.",
+    ];
+  const on = s === "on";
+  return [
+    `<span class="sw-row"><button type="button" class="switch" id="opt-notify" role="switch" aria-checked="${on}" aria-labelledby="l-notify"><span></span></button><span class="muted">${on ? "Activées sur cet appareil" : "Désactivées sur cet appareil"}</span></span>`,
+    "Fin de cycle et fin de pause, même derrière une autre fenêtre. L'appli doit rester ouverte.",
+  ];
+}
+
+async function toggleNotifications() {
+  if (notifyStatus() === "on") disableNotifications();
+  else if ((await enableNotifications()) === "on") notify("Notifications activées", "Voilà à quoi ressemblera l'alerte.");
+  refresh("controls");
+}
 
 /* Réglages du bloc : repliés, une rangée par réglage (libellé au-dessus, commande dessous) */
 export function renderSettings() {
@@ -48,13 +71,13 @@ export function renderSettings() {
           ? item("Mode léger", "", "Chrono qui monte, sans plafond. À l'arrêt, la pause vaut 1/4 du temps travaillé.")
           : `
       ${item(
-        "Durée maximale",
+        "Durée du cycle",
         seg(
           "cap",
           CAPS.map((v) => [v, v]),
           st.cap,
           lock,
-          "Durée maximale en minutes",
+          "Durée du cycle en minutes",
         ) + `<span class="unit">min</span>`,
         "5 ou 15 min pour démarrer en douceur",
       )}
@@ -115,6 +138,7 @@ export function renderSettings() {
             )
           : ""
       }
+      ${item("Notifications", ...notifyControl(), "l-notify")}
       ${item(
         "Causes de décrochage",
         `<span class="chips" style="justify-content:flex-start">${ownCauses()
@@ -165,6 +189,8 @@ export function renderSettings() {
     refresh("controls");
     toast(`Cause « ${c} » retirée de la liste. Les blocs déjà notés la gardent.`);
   });
+  const nt = $("#opt-notify");
+  if (nt) nt.onclick = toggleNotifications;
   const rt = $("#opt-rite");
   if (rt) rt.onclick = () => set("ritual", st.ritual === false);
   on("[data-amb]", (b) => {

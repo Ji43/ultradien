@@ -1,6 +1,6 @@
 # Ultradien
 
-Minuteur de concentration par blocs ultradiens (90 min au plus) d'après Andrew Huberman : échauffement, recentrages, pause de défocalisation, temps cumulé par tâche et par projet. Appli installable, hors ligne d'abord, synchronisation facultative.
+Minuteur de concentration par blocs ultradiens (90 min au plus) d'après Andrew Huberman : échauffement, pause de défocalisation, temps cumulé par tâche et par projet. Appli installable, hors ligne d'abord, synchronisation facultative.
 
 En ligne : https://ji43.github.io/ultradien/
 
