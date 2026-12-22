@@ -1,0 +1,92 @@
+/* Ultradien — Paper Wireframe Kit (Figma), valeurs relevées sur les composants du kit :
+   encre #1B1B1B, gris #EEEEEE/#D8D8D8/#B4B4B4/#929292/#696969/#454545, trait 2 px, rayons 6-8 px (pilules 32 px),
+   ombre « small » 0 4 4 rgba(0,0,0,.16), ombre « hard edge » 0 4 0 rgba(51,51,51,.16), Patrick Hand 14→64 px.
+   Couleur : pastels tirés des accents du kit, réservés au minuteur (phases) et aux projets.
+   Les autres actions restent en noir et blanc : contour (Outline), aplat encre (Solid) ou texte (Ghost).
+   Survol : jamais d'aplat gris ; on soulève l'élément (ombre hard edge) ou on souligne le texte. */
+:root {
+  --ground: #ffffff;
+  --ground-2: #eeeeee;
+  --gray-2: #d8d8d8;
+  --rule: #b4b4b4;
+  --dot: #e5e5e5;
+  --ink: #1b1b1b;
+  --ink-2: #696969;
+  /* phases : pastel (surligneur) / survol / teinte claire du kit (fond) / accent du kit (trait) */
+  --warm: #ffde75;
+  --focus: #a9c6f1;
+  --focus-h: #97b9ec;
+  --focus-l: #edf4ff;
+  --rest: #a5ebd9;
+  --rest-h: #8fe3ce;
+  --rest-l: #dafcf3;
+  --rest-a: #37d4ad;
+  --pin: #f4b9f5;
+  --pin-h: #efa6f0;
+  --lite: #fdc79f;
+  --rite: #d8d8d8;
+  /* projets */
+  --lav: #c9b8e6;
+  --butter: #ffde75;
+  --aqua: #a2e7e7;
+  --mauve: #f4b9f5;
+  --pista: #d7ec97;
+  --sable: #93ccd9;
+  --none: #d8d8d8;
+  --on-fill: #1b1b1b;
+  --danger: #c8204a;
+  --plan-op: 0.45;
+  --sh-s: 0 4px 4px rgba(0, 0, 0, 0.16);
+  --sh-hard: 0 4px 0 rgba(51, 51, 51, 0.16);
+  --sh-press: 0 1px 0 rgba(51, 51, 51, 0.16);
+  --f-display: "Patrick Hand", "Segoe Print", "Comic Neue", "Bradley Hand", cursive;
+  --f-body: "Patrick Hand", "Segoe Print", "Comic Neue", "Bradley Hand", cursive;
+  --r: 8px;
+  --r-s: 6px;
+  --gap: clamp(16px, 2.4vw, 28px);
+  --hit: 36px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ground: #1b1b1b;
+    --ground-2: #333333;
+    --gray-2: #454545;
+    --rule: #696969;
+    --dot: #2c2c2c;
+    --ink: #ffffff;
+    --ink-2: #b4b4b4;
+    --focus-l: #22293a;
+    --rest-l: #1f3631;
+    --none: #454545;
+    --danger: #ff8fa8;
+    --plan-op: 0.85;
+    --sh-s: 0 4px 4px rgba(0, 0, 0, 0.5);
+    --sh-hard: 0 4px 0 rgba(0, 0, 0, 0.6);
+    --sh-press: 0 1px 0 rgba(0, 0, 0, 0.6);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ground: #1b1b1b;
+  --ground-2: #333333;
+  --gray-2: #454545;
+  --rule: #696969;
+  --dot: #2c2c2c;
+  --ink: #ffffff;
+  --ink-2: #b4b4b4;
+  --focus-l: #22293a;
+  --rest-l: #1f3631;
+  --none: #454545;
+  --danger: #ff8fa8;
+  --plan-op: 0.85;
+  --sh-s: 0 4px 4px rgba(0, 0, 0, 0.5);
+  --sh-hard: 0 4px 0 rgba(0, 0, 0, 0.6);
+  --sh-press: 0 1px 0 rgba(0, 0, 0, 0.6);
+  color-scheme: dark;
+}
+/* Tablette, téléphone : cibles tactiles de 44 px */
+@media (pointer: coarse) {
+  :root {
+    --hit: 44px;
+  }
+}

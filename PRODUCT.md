@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-PWA installable : une seule page HTML/CSS/JS autonome (sans framework), assemblée par `build.py` depuis `src/`, hébergée sur GitHub Pages, fonctionnant hors ligne (service worker) ; données en localStorage avec synchronisation facultative et économe vers Supabase (PC et tablette). Historique : d'abord publiée comme artifact claude.ai.
+PWA installable, hors ligne d'abord : modules JavaScript sans framework construits par Vite, hébergée sur GitHub Pages ; données sur l'appareil, synchronisation facultative et économe vers Supabase (PC et tablette).
 
 ## Users
 

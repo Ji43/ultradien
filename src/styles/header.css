@@ -1,0 +1,162 @@
+/* Barre haute : onglets « Padded » du kit (gris #696969, actif = encre + filet bas 3 px) */
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 14px 22px;
+  flex-wrap: wrap;
+  padding-block: 16px 0;
+  border-bottom: 2px solid var(--ink);
+}
+.brand {
+  font-size: 34px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+}
+.brand svg {
+  width: 34px;
+  height: 34px;
+  flex: none;
+}
+.tabs {
+  display: flex;
+  align-self: stretch;
+  align-items: stretch;
+}
+.tab {
+  border: 0;
+  background: none;
+  padding: 12px 14px 13px;
+  font-size: 18px;
+  line-height: 24px;
+  color: var(--ink-2);
+  cursor: pointer;
+  margin-bottom: -2px;
+  border-bottom: 3px solid transparent;
+}
+.tab[aria-selected="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.status {
+  margin-left: auto;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink);
+  background: var(--ground);
+  border: 2px solid var(--ink);
+  border-radius: 32px;
+  padding: 5px 14px 5px 10px;
+  cursor: pointer;
+  text-align: left;
+  min-height: var(--hit);
+}
+.status::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  margin-left: 2px;
+  flex: none;
+}
+.install-btn {
+  margin-left: auto;
+  margin-bottom: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ground);
+  background: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 32px;
+  padding: 5px 14px 5px 10px;
+  cursor: pointer;
+  min-height: var(--hit);
+}
+.install-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.install-btn:not([hidden]) + .status {
+  margin-left: 0;
+}
+.pinhead {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex: none;
+  border: 2px solid var(--ink);
+  background: var(--c, var(--none));
+}
+@media (max-width: 620px) {
+  .bar {
+    border-bottom: 0;
+  }
+  .tabs {
+    order: 2;
+    width: 100%;
+    border-bottom: 2px solid var(--ink);
+  }
+  .status {
+    order: 3;
+    margin: 10px 0 0;
+    font-size: 16px;
+    max-width: 100%;
+  }
+  .install-btn {
+    order: 3;
+    margin: 10px 0 0;
+  }
+  .status span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+/* Survols (souris seulement : sur tablette, un survol resterait collé après le toucher) */
+@media (hover: hover) {
+  .tab:hover {
+    color: var(--ink);
+  }
+  .status:hover,
+  .chip:hover,
+  .ghost:hover,
+  .btn:not(.fill):not(.quiet):not(:disabled):hover {
+    box-shadow: var(--sh-hard);
+    transform: translateY(-1px);
+  }
+  .btn.blue:hover {
+    background: var(--focus-h);
+  }
+  .btn.rose:hover {
+    background: var(--pin-h);
+  }
+  .btn.sage:hover {
+    background: var(--rest-h);
+  }
+  .btn.quiet:hover,
+  .link-btn:hover {
+    text-decoration-color: currentColor;
+    color: var(--ink);
+  }
+  .icon-btn:hover {
+    box-shadow: inset 0 0 0 2px var(--ink);
+  }
+  .task:hover {
+    border-color: var(--rule);
+  }
+  .task.current:hover {
+    border-color: var(--ink);
+  }
+}

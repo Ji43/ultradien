@@ -1,0 +1,103 @@
+/* Mode zen : seul le minuteur reste (et la note rapide) */
+.dial {
+  position: relative;
+  align-self: center;
+  display: flex;
+  justify-content: center;
+}
+.zen-btn {
+  position: absolute;
+  top: 0;
+  right: -6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid var(--ink);
+  border-radius: 32px;
+  background: var(--ground);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 22px;
+  padding: 4px 12px 5px 9px;
+  min-height: var(--hit);
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+.zen-btn svg {
+  width: 18px;
+  height: 18px;
+}
+.zen-btn[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ground);
+}
+@media (hover: hover) {
+  .zen-btn:hover {
+    box-shadow: var(--sh-hard);
+    transform: translateY(-1px);
+  }
+}
+body.zen .bar,
+body.zen .picker,
+body.zen #controls,
+body.zen #rest-note,
+body.zen #settings,
+body.zen .panel,
+body.zen #view-hist,
+body.zen #view-notes {
+  display: none !important;
+}
+body.zen #view-focus {
+  display: block !important;
+}
+body.zen {
+  padding-bottom: 0;
+}
+body.zen .main {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+  align-content: center;
+  padding-block: 64px 24px;
+}
+body.zen .stage {
+  max-width: 620px;
+  width: 100%;
+  margin-inline: auto;
+  padding: 0;
+  gap: 28px;
+}
+body.zen .pillow {
+  width: min(560px, 92vw, calc(100vh - 250px));
+  width: min(560px, 92vw, calc(100dvh - 250px));
+  min-width: 240px;
+}
+body.zen .zen-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 0px));
+  right: max(16px, env(safe-area-inset-right, 0px));
+  z-index: 5;
+}
+body.zen .qnote {
+  max-width: 520px;
+  width: 100%;
+  align-self: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body.zen .stage {
+    animation: zen-in 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+@keyframes zen-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

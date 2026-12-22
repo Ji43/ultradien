@@ -1,0 +1,125 @@
+/* Bilan de bloc */
+.review {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 100%;
+}
+.review .controls {
+  justify-content: flex-start;
+}
+.review .hint {
+  text-align: left;
+}
+.review-notes .link-btn {
+  display: inline;
+  min-height: 0;
+  padding: 0;
+}
+.review .link-btn {
+  align-self: flex-start;
+}
+.review-q {
+  font-family: var(--f-display);
+  font-size: 24px;
+  line-height: 30px;
+}
+.rating {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.rating .chip {
+  font-size: 18px;
+  padding: 6px 14px;
+  border-radius: var(--r);
+}
+.review-more {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.cause-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cause-row .chips {
+  justify-content: flex-start;
+}
+.cause-add-form {
+  display: flex;
+  gap: 8px;
+  flex: 1 1 100%;
+  margin-top: 4px;
+}
+.cause-add-form .input {
+  flex: 1 1 180px;
+  min-height: var(--hit);
+  padding: 6px 12px;
+  border-style: dashed;
+  border-color: var(--rule);
+}
+.cause-add-form .input:focus {
+  border: 2px solid var(--ink);
+}
+.note-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hint {
+  margin: 0;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink-2);
+  text-align: center;
+}
+.muted {
+  color: var(--ink-2);
+}
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 8px 2px;
+  min-height: var(--hit);
+  font-size: 16px;
+  color: var(--ink-2);
+  text-decoration: underline;
+  text-decoration-color: var(--rule);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+  cursor: pointer;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.link-btn svg {
+  width: 12px;
+  height: 12px;
+}
+.armed,
+.armed:hover {
+  background: var(--ink) !important;
+  color: var(--ground) !important;
+  border: 2px solid var(--ink) !important;
+  text-decoration: none !important;
+}
+.push {
+  margin-left: auto;
+}
+/* Text Badge du kit */
+.badge {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--on-fill);
+  background: var(--lite);
+  border: 2px solid var(--on-fill);
+  border-radius: var(--r);
+  padding: 1px 6px 2px;
+  margin-left: 6px;
+  vertical-align: 2px;
+  white-space: nowrap;
+}

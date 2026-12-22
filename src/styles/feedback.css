@@ -1,0 +1,47 @@
+/* Toast du kit, style Dark : encre, rayon 8, 10/16, ombre small */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%) translateY(20px);
+  background: var(--ink);
+  color: var(--ground);
+  border: 2px solid var(--ink);
+  padding: 10px 16px;
+  border-radius: var(--r);
+  box-shadow: var(--sh-s);
+  font-size: 16px;
+  line-height: 22px;
+  opacity: 0;
+  transition:
+    opacity 0.25s,
+    transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  max-width: min(420px, calc(100vw - 32px));
+  z-index: 10;
+}
+.toast.on {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+@keyframes plant {
+  0% {
+    transform: translateY(-10px) scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: none;
+    opacity: 1;
+  }
+}
+.pin-new {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: plant 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

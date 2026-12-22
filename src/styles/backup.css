@@ -1,0 +1,68 @@
+/* Sauvegarde, synchro : rangées (texte à gauche, bouton à droite) dans un accordéon */
+.backup {
+  display: flex;
+  flex-direction: column;
+  padding: 0 16px 4px;
+}
+.brow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px 24px;
+  padding: 16px 0;
+}
+.brow + .brow {
+  border-top: 2px solid var(--ground-2);
+}
+.brow h3 {
+  font-size: 22px;
+  line-height: 28px;
+  margin-bottom: 4px;
+}
+.brow p {
+  margin: 0;
+  color: var(--ink-2);
+  font-size: 16px;
+  line-height: 22px;
+  max-width: 62ch;
+}
+.brow .row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.brow form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+}
+.brow form .input {
+  flex: 1 1 200px;
+}
+@media (max-width: 640px) {
+  .brow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .brow .row {
+    justify-content: flex-start;
+  }
+}
+.file-btn {
+  position: relative;
+  overflow: hidden;
+}
+.file-btn input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.file-btn:focus-within {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+.err {
+  color: var(--danger);
+}

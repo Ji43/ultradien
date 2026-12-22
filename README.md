@@ -1,27 +1,30 @@
 # Ultradien
 
-Minuteur de concentration par blocs ultradiens (≤ 90 min) d'après Andrew Huberman : échauffement, recentrages, pause de défocalisation, temps cumulé par tâche et par projet. Appli installable (PWA), hors ligne d'abord, synchronisation Supabase facultative.
+Minuteur de concentration par blocs ultradiens (90 min au plus) d'après Andrew Huberman : échauffement, recentrages, pause de défocalisation, temps cumulé par tâche et par projet. Appli installable, hors ligne d'abord, synchronisation facultative.
 
 En ligne : https://ji43.github.io/ultradien/
 
-## Travailler sur le projet
+## Développer
+
+Il faut [Node.js](https://nodejs.org) 22 ou plus récent.
 
 ```bash
-python3 build.py            # src/ -> index.html
-python3 tests/smoke.py      # test de fumée (pip install playwright ; Chrome requis)
-python3 build.py --bump     # avant de publier : rebuild + nouvelle version du cache (sw.js)
-python3 build.py --offline  # dist/ultradien-hors-ligne.html (un seul fichier, sans synchro)
-python3 -m http.server 8000 # puis http://localhost:8000/ (le service worker marche sur localhost)
+npm install
+npm run dev        # serveur local, rechargement immédiat
+npm run check      # tout vérifier : style, tests, construction, parcours
+npm run format     # mettre le code en forme
 ```
 
-On édite **`src/ultradien.src.html`** (et `src/pwa/*`), jamais `index.html`. Contexte complet pour l'assistant : `CLAUDE.md`.
+Au premier lancement des parcours : `npx playwright install chromium`.
 
-## Publier (GitHub Pages)
+Le plan du code est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
-1. `python3 build.py --bump` puis `python3 tests/smoke.py`.
-2. Commit de `index.html` + `sw.js` (+ le reste modifié) et push sur la branche principale.
-3. Les appareils récupèrent la nouvelle version à la prochaine ouverture (rechargement automatique).
+## Publier
 
-## Synchronisation
+Un push sur `main` lance les vérifications, puis la mise en ligne si tout passe. Les appareils installés se mettent à jour à l'ouverture suivante.
 
-Voir `docs/SUPABASE.md` (création du projet, SQL, compte, `config.js`).
+Réglage GitHub, une seule fois : *Settings › Pages › Source › GitHub Actions*.
+
+## Synchroniser
+
+Facultatif, voir [docs/SUPABASE.md](docs/SUPABASE.md).

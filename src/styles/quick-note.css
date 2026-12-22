@@ -1,0 +1,49 @@
+/* Note rapide pendant un bloc */
+.qnote {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.qnote-row {
+  display: flex;
+  gap: 10px;
+}
+.qnote-row .input {
+  flex: 1;
+  min-width: 0;
+}
+.qnote .input {
+  border-style: dashed;
+  border-color: var(--rule);
+}
+.qnote .input:focus {
+  border: 2px solid var(--ink);
+}
+#view-focus .qnote {
+  width: min(390px, 88vw);
+  max-width: 100%;
+  align-self: center;
+}
+.qnote-meta.flash {
+  color: var(--ink);
+}
+.qnote-meta {
+  margin: 0;
+  transition: color 0.4s;
+  font-size: 16px;
+  line-height: 22px;
+  color: var(--ink-2);
+  min-height: 22px;
+}
+.qnote-meta button {
+  all: unset;
+  cursor: pointer;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1.5px;
+}
+.qnote-meta button:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}

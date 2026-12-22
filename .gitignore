@@ -1,8 +1,9 @@
-dist/
-__pycache__/
-*.pyc
-.DS_Store
 node_modules/
-.env
-# fichiers de travail locaux de Claude Code
+dist/
+test-results/
+playwright-report/
+.DS_Store
+# Réglages propres à une machine (.env, lui, est public et versionné)
+.env.local
+.env.*.local
 .claude/settings.local.json
