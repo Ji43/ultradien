@@ -1,9 +1,16 @@
 import { $ } from "../lib/dom.js";
+import { read, write } from "../lib/storage.js";
+
+/* Réglage propre à cet appareil. Sans choix explicite, on suit le système : pas de confettis s'il réduit les animations. */
+const KEY = "ultradien.confetti";
+export const systemReduces = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+export const confettiOn = () => (read(KEY) ? read(KEY) === "on" : !systemReduces());
+export const setConfetti = (on) => write(KEY, on ? "on" : "off");
 
 /* Confettis de papier en fin de bloc : petits bouts pastel bordés d'encre, qui jaillissent du cadran et retombent
-   en virevoltant (~2 s). Rien si le système demande de réduire les animations. */
+   en virevoltant (~2 s). */
 export function confetti() {
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!confettiOn()) return;
   const old = document.getElementById("confetti");
   if (old) old.remove();
   const cv = document.createElement("canvas");
@@ -25,7 +32,8 @@ export function confetti() {
   const pil = $("#pillow"),
     r = pil && pil.offsetParent ? pil.getBoundingClientRect() : null;
   const ox = r ? r.left + r.width / 2 : W / 2,
-    oy = r ? r.top + r.height * 0.42 : H * 0.3;
+    // page défilée : le cadran est hors de l'écran, on part quand même d'un endroit visible
+    oy = Math.min(H * 0.7, Math.max(H * 0.35, r ? r.top + r.height * 0.42 : 0));
   const P = Array.from({ length: W < 600 ? 46 : 70 }, () => {
     const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.95,
       sp = 6 + Math.random() * 9;

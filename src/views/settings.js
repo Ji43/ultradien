@@ -8,6 +8,7 @@ import { disableNotifications, enableNotifications, notify, notifyStatus } from 
 import { ownCauses } from "../state/selectors.js";
 import { saveState, state } from "../state/store.js";
 import { ui } from "../state/ui.js";
+import { confetti, confettiOn, setConfetti, systemReduces } from "../ui/confetti.js";
 import { ICON } from "../ui/icons.js";
 import { toast } from "../ui/toast.js";
 
@@ -140,6 +141,14 @@ export function renderSettings() {
       }
       ${item("Notifications", ...notifyControl(), "l-notify")}
       ${item(
+        "Confettis",
+        `<span class="sw-row"><button type="button" class="switch" id="opt-confetti" role="switch" aria-checked="${confettiOn()}" aria-labelledby="l-confetti"><span></span></button><span class="muted">${confettiOn() ? "Activés sur cet appareil" : "Désactivés sur cet appareil"}</span></span>`,
+        confettiOn() || !systemReduces()
+          ? "À la fin de chaque bloc d'au moins une minute"
+          : "Ton système demande de réduire les animations. Tu peux les activer quand même.",
+        "l-confetti",
+      )}
+      ${item(
         "Causes de décrochage",
         `<span class="chips" style="justify-content:flex-start">${ownCauses()
           .map(
@@ -191,6 +200,13 @@ export function renderSettings() {
   });
   const nt = $("#opt-notify");
   if (nt) nt.onclick = toggleNotifications;
+  const ct = $("#opt-confetti");
+  if (ct)
+    ct.onclick = () => {
+      setConfetti(!confettiOn());
+      refresh("controls");
+      confetti(); // aperçu, seulement si on vient de les activer
+    };
   const rt = $("#opt-rite");
   if (rt) rt.onclick = () => set("ritual", st.ritual === false);
   on("[data-amb]", (b) => {

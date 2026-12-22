@@ -103,4 +103,18 @@ test.describe("confettis", () => {
     await expect(page.locator(".phase")).toHaveText("Bloc terminé");
     await expect(page.locator("#confetti")).toHaveCount(0);
   });
+
+  test("activés à la main, ils passent outre les animations réduites", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await seed(page, { state: { active: lightBlock(20) }, seen: Date.now() });
+    await page.goto("/");
+    await page.click("#set-panel summary");
+    await expect(page.locator("#settings")).toContainText("réduire les animations");
+    await page.click("#opt-confetti");
+    await expect(page.locator("#confetti")).toHaveCount(1); // aperçu
+    await expect(page.locator("#confetti")).toHaveCount(0);
+    await page.reload();
+    await page.click("#b-lp");
+    await expect(page.locator("#confetti")).toHaveCount(1);
+  });
 });
