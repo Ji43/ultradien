@@ -15,7 +15,8 @@ export default defineConfig({
     viewport: { width: 1180, height: 900 },
     serviceWorkers: "block",
     trace: "retain-on-failure",
-    launchOptions: process.env.CHROME ? { executablePath: process.env.CHROME } : {},
+    // Chromium complet : la version allégée (headless shell) refuse toujours les notifications
+    ...(process.env.CHROME ? { launchOptions: { executablePath: process.env.CHROME } } : { channel: "chromium" }),
   },
   webServer: {
     command: "npm run preview -- --port 4173 --strictPort",
