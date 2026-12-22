@@ -44,9 +44,9 @@ Pièges déjà rencontrés : le chiffre du minuteur (`.clock`) se dimensionne en
 - `npm run test:e2e` : parcours Playwright sur l'appli construite (lancer `npm run build` avant). Couvre blocs, bloc oublié, carnet, accueil, confettis, export/import, **synchro entre deux appareils** (faux Supabase en mémoire) et **hors ligne**. `CHROME=/usr/bin/google-chrome` pour utiliser un navigateur déjà installé.
 - Les tests bloquent toute requête extérieure : ils ne touchent jamais la vraie base.
 
-## Qualité d'interface — plugin Impeccable
+## Qualité d'interface
 
-L'interface a été auditée avec le plugin **impeccable** (pas seulement le skill) : critique, audit, relecture de fin de chantier. À chaque nouvelle fonctionnalité, rester cohérent avec cet audit (mêmes jetons, mêmes états, mêmes tailles de cible) et relancer le détecteur. À réinstaller dans Claude Code si besoin. Dossier `.impeccable/` non migré (config d'exclusions à régénérer : ombre « hard edge », `rgb(0,0,0)`, Patrick Hand et un faux positif de contraste ont été volontairement exclus, car dictés par le kit).
+À chaque nouvelle fonctionnalité, rester cohérent avec l'existant : mêmes jetons, mêmes états, mêmes tailles de cible. Vérifier le rendu sur PC, tablette et téléphone. Choix volontaires, dictés par le kit, à ne pas « corriger » : ombres « hard edge », noir pur des ombres, police Patrick Hand.
 
 ## Conventions de travail
 
